@@ -15,7 +15,12 @@
       "color.border": "#E2E6EC",
       "color.danger": "#D92D20",
       "color.disabledBg": "#E6E9EE",
-      "color.disabledText": "#9AA3AD"
+      "color.disabledText": "#9AA3AD",
+      "color.success": "#166534",
+      "color.successSoft": "#E6F4EA",
+      "color.warning": "#92400E",
+      "color.warningSoft": "#FEF3C7",
+      "color.dangerSoft": "#FDECEA"
     },
     "teal": {
       "color.primary": "#0F766E",
@@ -31,7 +36,12 @@
       "color.border": "#DCE5E3",
       "color.danger": "#D92D20",
       "color.disabledBg": "#E4EBE9",
-      "color.disabledText": "#97A3A0"
+      "color.disabledText": "#97A3A0",
+      "color.success": "#166534",
+      "color.successSoft": "#E6F4EA",
+      "color.warning": "#92400E",
+      "color.warningSoft": "#FEF3C7",
+      "color.dangerSoft": "#FDECEA"
     },
     "ink": {
       "color.primary": "#1F2933",
@@ -47,7 +57,12 @@
       "color.border": "#E4E0D8",
       "color.danger": "#D92D20",
       "color.disabledBg": "#E8E5DF",
-      "color.disabledText": "#A39E97"
+      "color.disabledText": "#A39E97",
+      "color.success": "#166534",
+      "color.successSoft": "#E6F4EA",
+      "color.warning": "#92400E",
+      "color.warningSoft": "#FEF3C7",
+      "color.dangerSoft": "#FDECEA"
     }
   }
 }
