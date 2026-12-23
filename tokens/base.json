@@ -28,12 +28,50 @@
     "input": 12,
     "card": 16,
     "dialog": 16,
-    "pill": 999
+    "pill": 999,
+    "nested": {
+      "rule": "inner = outer - gap",
+      "min": 4,
+      "note": "嵌套元素的内圆角 = 外层圆角 - 两者间距，最小 4；pill 仍为 999"
+    }
   },
   "motion": {
-    "durationMs": 220,
     "pressScale": 0.96,
-    "easing": "spring-soft",
-    "reducedMotion": "只改颜色，不缩放、不回弹"
+    "press": {
+      "durationMs": 120
+    },
+    "hover": {
+      "durationMs": 120
+    },
+    "enter": {
+      "durationMs": 200,
+      "easing": "ease-out",
+      "curve": "cubic-bezier(0.23, 1, 0.32, 1)，或平台等价曲线"
+    },
+    "exit": {
+      "durationMs": 150,
+      "easing": "ease-in",
+      "curve": "cubic-bezier(0.4, 0, 1, 1)，或平台等价曲线",
+      "note": "退场比入场短"
+    },
+    "move": {
+      "durationMs": 220,
+      "easing": "ease-in-out",
+      "curve": "cubic-bezier(0.4, 0, 0.2, 1)，或平台等价曲线"
+    },
+    "spring": {
+      "stiffness": 380,
+      "damping": 34,
+      "note": "轻回弹，不来回晃。只用于 Navigation 切换和小于 64 的小元素反馈；Dialog 和大面积表面不回弹"
+    },
+    "interruptible": true,
+    "interruptibleNote": "动画中途收到新操作时，从当前画面接管，不锁住输入",
+    "reducedMotion": "只改颜色或淡入淡出，淡入淡出约 150ms，不缩放、不回弹"
+  },
+  "focusRing": {
+    "width": 2,
+    "offset": 2,
+    "color": "color.focus",
+    "note": "焦点描边画在元素外侧，描边与元素之间留 2，不改变元素尺寸"
   }
 }
