@@ -1,0 +1,50 @@
+{
+  "default": "blue",
+  "themes": {
+    "blue": {
+      "color.primary": "#2563EB",
+      "color.primaryPressed": "#1D4ED8",
+      "color.primarySoft": "#E8F0FE",
+      "color.accent": "#2563EB",
+      "color.bg": "#F4F7FB",
+      "color.surface": "#FFFFFF",
+      "color.surfaceMuted": "#F7F9FC",
+      "color.text": "#1A1D21",
+      "color.textSecondary": "#5C6770",
+      "color.border": "#E2E6EC",
+      "color.danger": "#D92D20",
+      "color.disabledBg": "#E6E9EE",
+      "color.disabledText": "#9AA3AD"
+    },
+    "teal": {
+      "color.primary": "#0F766E",
+      "color.primaryPressed": "#0B5F59",
+      "color.primarySoft": "#E6F3F1",
+      "color.accent": "#0F766E",
+      "color.bg": "#F3F7F6",
+      "color.surface": "#FFFFFF",
+      "color.surfaceMuted": "#F7FAF9",
+      "color.text": "#1C2422",
+      "color.textSecondary": "#5E6B68",
+      "color.border": "#DCE5E3",
+      "color.danger": "#D92D20",
+      "color.disabledBg": "#E4EBE9",
+      "color.disabledText": "#97A3A0"
+    },
+    "ink": {
+      "color.primary": "#1F2933",
+      "color.primaryPressed": "#111827",
+      "color.primarySoft": "#EEECE8",
+      "color.accent": "#EA580C",
+      "color.bg": "#F6F5F2",
+      "color.surface": "#FFFFFF",
+      "color.surfaceMuted": "#FBFAF8",
+      "color.text": "#1F2933",
+      "color.textSecondary": "#6B6560",
+      "color.border": "#E4E0D8",
+      "color.danger": "#D92D20",
+      "color.disabledBg": "#E8E5DF",
+      "color.disabledText": "#A39E97"
+    }
+  }
+}

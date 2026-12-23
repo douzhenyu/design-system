@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "direction": "弹性切换",
+    "platform": "neutral",
+    "note": "颜色不在这里定义，见 themes.json"
+  },
+  "font": {
+    "family": "system-ui, sans-serif",
+    "weight": {
+      "regular": 400,
+      "semibold": 600
+    },
+    "size": {
+      "caption": { "size": 12, "lineHeight": 16 },
+      "label": { "size": 14, "lineHeight": 20 },
+      "body": { "size": 15, "lineHeight": 22 },
+      "title": { "size": 20, "lineHeight": 28 }
+    }
+  },
+  "space": {
+    "1": 4,
+    "2": 8,
+    "3": 12,
+    "4": 16,
+    "5": 24
+  },
+  "radius": {
+    "input": 12,
+    "card": 16,
+    "dialog": 16,
+    "pill": 999
+  },
+  "motion": {
+    "durationMs": 220,
+    "pressScale": 0.96,
+    "easing": "spring-soft",
+    "reducedMotion": "只改颜色，不缩放、不回弹"
+  }
+}
