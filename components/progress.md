@@ -8,7 +8,7 @@
 
 ## 状态
 
-- 确定进度：灯带里已完成的点是亮灯 `color.ledOn`，其余是熄灯 `color.ledOff`，亮灯数量随进度变化；深色亮灯带轻微静态白色光晕，不呼吸。线性进度条已完成段 `color.primary`，宽度随进度变化，过渡 220ms（`move`）。完成时保持亮灯；失败或中断时，当前那一颗点变为红灯 `color.ledAlert`，并带呼吸光晕（`glow.alertDot`）。
+- 确定进度：灯带里已完成的点是亮灯 `color.ledOn`，当前正在进行的那一颗是蓝灯 `color.ledInfo` 并带呼吸光晕（`glow.infoDot`），未到的点是熄灯 `color.ledOff`，亮灯数量随进度变化；深色亮灯带轻微静态白色光晕，不呼吸。整条进度不染成绿色。线性进度条已完成段 `color.primary`，宽度随进度变化，过渡 220ms（`move`）。全部完成后灯带保持亮灯，旁边的状态处可以用绿灯 `color.ledSuccess` 表示成功（带呼吸光晕 `glow.successDot`）；失败或中断时，当前那一颗点变为红灯 `color.ledAlert`，并带呼吸光晕（`glow.alertDot`）。
 - 不确定进度：灯带里一颗亮灯从左到右依次移动，循环播放；线性进度条则是一段高亮在轨道上来回移动。
 - 骨架屏：色块平缓地在 `color.surfaceMuted` 和 `color.border` 之间淡入淡出。减少动态时显示静止色块。
 - 减少动态：不确定进度改为静止的轨道加文字说明。

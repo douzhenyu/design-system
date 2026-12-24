@@ -10,11 +10,13 @@
 
 - 中性：背景 `color.surfaceMuted`，文字 `color.textSecondary`。
 - 主色：背景 `color.primary`，文字 `color.onPrimary`。
-- 成功：背景 `color.successSoft`，文字 `color.text`，左侧一颗 7px 亮灯 `color.ledOn`。
+- 成功、完成、在线：背景 `color.successSoft`，文字 `color.successText`，左侧一颗 7px 绿灯 `color.ledSuccess`。绿色标签带呼吸光晕（`glow.successComponent`）：周期 2.8s，只变光晕透明度；减少动态时停止呼吸，保留中间强度的静态光晕。
+- 进行中、同步、信息：背景 `color.infoSoft`，文字 `color.infoText`，左侧一颗 7px 蓝灯 `color.ledInfo`。蓝色标签带呼吸光晕（`glow.infoComponent`），参数同绿色标签。
+- 等待、未开始：中性背景，文字 `color.textSecondary`，左侧一颗 7px 熄灯 `color.ledOff`。
 - 警告：背景 `color.warningSoft`，文字 `color.text`，左侧一颗 7px 熄灯 `color.ledOff`，并写出文字说明。
 - 错误或警示：背景 `color.dangerSoft`，文字 `color.dangerText`，左侧一颗 7px 红灯 `color.ledAlert`。红色标签带呼吸光晕（`glow.alertComponent`）：周期 2.8s，只变光晕透明度；减少动态时停止呼吸，保留中间强度的静态光晕。
 
-只有错误或警示这类红色标签发光并呼吸，其他标签不发光。
+绿、蓝、红这三种彩色状态标签发光并呼吸，光晕参数相同，只是颜色不同。中性、主色、等待和警告标签不发光。
 
 ## 状态
 

@@ -1,7 +1,7 @@
 {
   "default": "dark",
   "modes": ["dark", "light"],
-  "note": "方向 K · 灯带状态，只有 dark 和 light 两套。原 blue、teal、ink 已删除，被方向 K 取代。颜色仍可配置：可以在这两套之外新增主题，但新主题要保留 K 的规则，即黑白灰为主、红色只做状态、只有彩色点发光。",
+  "note": "方向 K · 灯带状态，只有 dark 和 light 两套。原 blue、teal、ink 已删除，被方向 K 取代。颜色仍可配置：可以在这两套之外新增主题，但新主题要保留 K 的规则，即黑白灰为主，颜色只用于状态（绿 = 成功、完成、在线；蓝 = 进行中、同步、信息；红 = 错误、警示、录制、危险），只有彩色的点和彩色状态组件发光并呼吸。",
   "themes": {
     "dark": {
       "color.primary": "#FFFFFF",
@@ -24,11 +24,17 @@
       "color.ledOn": "#FFFFFF",
       "color.ledOff": "#2E2E2E",
       "color.ledAlert": "#FF3B30",
+      "color.ledSuccess": "#30D158",
+      "color.ledInfo": "#0A84FF",
       "color.danger": "#FF3B30",
       "color.dangerText": "#FF6B62",
       "color.dangerSoft": "rgba(255, 59, 48, 0.12)",
-      "color.success": "#FFFFFF",
-      "color.successSoft": "#1F1F1F",
+      "color.success": "#30D158",
+      "color.successText": "#5BE07E",
+      "color.successSoft": "rgba(48, 209, 88, 0.12)",
+      "color.info": "#0A84FF",
+      "color.infoText": "#5AA9FF",
+      "color.infoSoft": "rgba(10, 132, 255, 0.12)",
       "color.warning": "#F5F5F5",
       "color.warningSoft": "#1F1F1F",
       "glow.ledOn": "0 0 6px rgba(255, 255, 255, 0.55)",
@@ -46,6 +52,46 @@
       },
       "glow.alertComponent": {
         "shadow": "0 0 0 2px rgba(255, 59, 48, 0.18), 0 0 14px 3px rgba(255, 59, 48, 0.55)",
+        "opacityMin": 0.3,
+        "opacityMax": 0.7,
+        "reducedMotion": {
+          "opacity": 0.5
+        }
+      },
+      "glow.successDot": {
+        "color": "#30D158",
+        "spread": "radial-gradient，中心不透明约 95%，35% 处约 55%，70% 处透明",
+        "spreadMin": 1.6,
+        "spreadMax": 3.2,
+        "opacityMin": 0.35,
+        "opacityMax": 0.85,
+        "reducedMotion": {
+          "spread": 2.4,
+          "opacity": 0.6
+        }
+      },
+      "glow.successComponent": {
+        "shadow": "0 0 0 2px rgba(48, 209, 88, 0.18), 0 0 14px 3px rgba(48, 209, 88, 0.55)",
+        "opacityMin": 0.3,
+        "opacityMax": 0.7,
+        "reducedMotion": {
+          "opacity": 0.5
+        }
+      },
+      "glow.infoDot": {
+        "color": "#0A84FF",
+        "spread": "radial-gradient，中心不透明约 95%，35% 处约 55%，70% 处透明",
+        "spreadMin": 1.6,
+        "spreadMax": 3.2,
+        "opacityMin": 0.35,
+        "opacityMax": 0.85,
+        "reducedMotion": {
+          "spread": 2.4,
+          "opacity": 0.6
+        }
+      },
+      "glow.infoComponent": {
+        "shadow": "0 0 0 2px rgba(10, 132, 255, 0.18), 0 0 14px 3px rgba(10, 132, 255, 0.55)",
         "opacityMin": 0.3,
         "opacityMax": 0.7,
         "reducedMotion": {
@@ -74,11 +120,17 @@
       "color.ledOn": "#0A0A0A",
       "color.ledOff": "#BDBDBD",
       "color.ledAlert": "#D71921",
+      "color.ledSuccess": "#167A36",
+      "color.ledInfo": "#0B5FFF",
       "color.danger": "#D71921",
       "color.dangerText": "#B8121A",
       "color.dangerSoft": "rgba(215, 25, 33, 0.10)",
-      "color.success": "#0A0A0A",
-      "color.successSoft": "#EDEDED",
+      "color.success": "#167A36",
+      "color.successText": "#12652C",
+      "color.successSoft": "rgba(22, 122, 54, 0.10)",
+      "color.info": "#0B5FFF",
+      "color.infoText": "#0847C7",
+      "color.infoSoft": "rgba(11, 95, 255, 0.10)",
       "color.warning": "#0A0A0A",
       "color.warningSoft": "#EDEDED",
       "glow.ledOn": "none",
@@ -101,6 +153,46 @@
         "reducedMotion": {
           "opacity": 0.475
         }
+      },
+      "glow.successDot": {
+        "color": "#167A36",
+        "spread": "radial-gradient，中心不透明约 85%，35% 处约 45%，70% 处透明",
+        "spreadMin": 1.6,
+        "spreadMax": 3.4,
+        "opacityMin": 0.3,
+        "opacityMax": 0.72,
+        "reducedMotion": {
+          "spread": 2.5,
+          "opacity": 0.51
+        }
+      },
+      "glow.successComponent": {
+        "shadow": "0 0 0 2px rgba(22, 122, 54, 0.12), 0 0 12px 2px rgba(22, 122, 54, 0.38)",
+        "opacityMin": 0.25,
+        "opacityMax": 0.7,
+        "reducedMotion": {
+          "opacity": 0.475
+        }
+      },
+      "glow.infoDot": {
+        "color": "#0B5FFF",
+        "spread": "radial-gradient，中心不透明约 85%，35% 处约 45%，70% 处透明",
+        "spreadMin": 1.6,
+        "spreadMax": 3.4,
+        "opacityMin": 0.3,
+        "opacityMax": 0.72,
+        "reducedMotion": {
+          "spread": 2.5,
+          "opacity": 0.51
+        }
+      },
+      "glow.infoComponent": {
+        "shadow": "0 0 0 2px rgba(11, 95, 255, 0.12), 0 0 12px 2px rgba(11, 95, 255, 0.38)",
+        "opacityMin": 0.25,
+        "opacityMax": 0.7,
+        "reducedMotion": {
+          "opacity": 0.475
+        }
       }
     }
   },
@@ -108,10 +200,19 @@
     "color.primary": "主按钮、选中分段、选中导航、复选框选中底。深色是白块，浅色是黑块",
     "color.onPrimary": "画在 color.primary 上的文字和图标",
     "color.selected": "列表、表格、选择器选项的选中底，文字保持 color.text",
-    "color.accent": "唯一的彩色，只用于警示、录制等状态，等于 color.ledAlert",
-    "color.dangerText": "红色浅底上的红色文字",
-    "color.success / color.warning": "不用绿色和琥珀色。成功用亮灯表示，警告用中性色加文字说明，只有错误和警示用红色",
+    "color.accent": "红色，只用于错误、警示、录制、危险这类状态，等于 color.ledAlert 和 color.danger。不是唯一的彩色：状态还可以用绿色和蓝色",
+    "color.dangerText": "红色浅底上的红色文字，也用于红色状态字样",
+    "color.success": "绿色，成功、完成、在线。等于 color.ledSuccess",
+    "color.successText": "绿色浅底上的绿色文字，也用于绿色状态字样",
+    "color.successSoft": "绿色浅底，用于成功标签",
+    "color.info": "蓝色，进行中、同步、信息，以及进度灯带里当前正在进行的那一颗。等于 color.ledInfo",
+    "color.infoText": "蓝色浅底上的蓝色文字，也用于蓝色状态字样",
+    "color.infoSoft": "蓝色浅底，用于进行中或信息标签",
+    "color.warning / color.warningSoft": "警告不用黄色，保持中性色加文字说明",
+    "灯点": "亮灯 color.ledOn：进度灯带已完成的点（深色白、浅色黑）。熄灯 color.ledOff：等待、未开始。绿灯 color.ledSuccess：成功、完成、在线。蓝灯 color.ledInfo：进行中、同步、信息。红灯 color.ledAlert：错误、警示、录制",
     "glow.ledOn": "亮灯的静态光晕。深色是轻微白色光晕，不呼吸；浅色无光晕",
+    "glow.alertDot / glow.successDot / glow.infoDot": "红、绿、蓝灯点的呼吸光晕。绿、蓝的扩散、不透明度和 reducedMotion 与同模式红点相同，只换颜色",
+    "glow.alertComponent / glow.successComponent / glow.infoComponent": "红、绿、蓝状态标签的呼吸光晕。绿、蓝的阴影和不透明度与同模式红色标签相同，只换颜色",
     "glow.alertDot.spreadMin / spreadMax": "光晕层相对点直径的倍数"
   }
 }
