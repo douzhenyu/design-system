@@ -4,12 +4,15 @@
 
 ## 样式
 
-只用描边图标，不用填充图标。不引入外部图标库，只用本仓库这一套。
+只用描边图标。不引入外部图标库，只用本仓库这一套。
 
 - 网格 24×24。
 - 线宽 1.5。
 - 线端和转角都是圆的（round）。
-- 不填充（fill 为 none），描边颜色用 `currentColor`，跟随所在文字。
+- 线条不填充（fill 为 none），描边颜色用 `currentColor`，跟随所在文字。
+- 少数图标里的小圆点（info 的点、more 的三个点、calendar 的日期点、bell 的铃舌）按来源画法为实心，填充同样用 `currentColor`。
+
+22 个图标使用 Kubai Line Icons 的线性风格：24×24、线宽 1.5、outline 变体、静态 SVG，颜色为 `currentColor`。网页参照文件保持上面的统一写法。
 
 ## 尺寸
 
@@ -35,6 +38,8 @@
 ## 图标清单
 
 共 22 个，文件在 `src/icons/<名称>.svg`，网页参照里用 `src/components/icons.js` 的 `icon(名称, 尺寸)` 或 `iconHTML(名称, 尺寸)`。
+
+`src/components/icons.js` 输出的内容和对应的 SVG 文件一致。copy 用到遮罩，同一页面出现多个 copy 时，每个实例会使用各自的遮罩 id。
 
 bold、italic、underline、undo、redo、copy、trash、check、close、chevron、calendar、clock、folder、search、plus、minus、send、bell、info、upload、more、at。
 
