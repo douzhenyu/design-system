@@ -77,3 +77,28 @@ body.ds { min-height: 100vh; }
 .ex-icon-swap:hover { border-color: var(--color-textSecondary); }
 .ex-icon-swap:focus-visible { outline: 2px solid var(--color-focus, var(--focus)); outline-offset: 2px; }
 .ex-icon-swap[aria-pressed="true"] { color: var(--color-text); }
+
+/* Layout preview (examples only) */
+.ex-layout-controls { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-end; }
+.ex-layout-scroll { overflow-x: auto; margin-top: 8px; padding: 4px; }
+.ex-layout-stage { height: 440px; width: 100%; }
+.ex-shell-card {
+  padding: 12px; border: 1px solid var(--color-border); border-radius: 20px; background: var(--color-surface);
+}
+.ex-shell-card .ds-mono { color: var(--color-textSecondary); }
+.ex-shell-card-title { font-size: 14px; line-height: 20px; margin-top: 4px; }
+.ex-shell-card-num { font-size: 20px; line-height: 28px; font-weight: 300; font-variant-numeric: tabular-nums; margin-top: 4px; }
+.ex-shell-log { margin-top: 16px; border: 1px solid var(--color-border); border-radius: 20px; background: var(--color-surface); overflow: hidden; }
+.ex-shell-log-row {
+  display: flex; align-items: center; gap: 8px; padding: 10px 16px; font-size: 14px; line-height: 20px;
+  border-top: 1px solid var(--color-border);
+}
+.ex-shell-log-row:first-child { border-top: none; }
+.ex-shell-log-time { margin-left: auto; color: var(--color-textSecondary); font-variant-numeric: tabular-nums; font-size: 12px; }
+.ex-shell-prop {
+  display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; font-size: 14px; line-height: 20px;
+  border-bottom: 1px solid var(--color-border);
+}
+.ex-shell-prop > span:first-child { color: var(--color-textSecondary); }
+/* Let the layout preview use the full window width so the three-pane shell (≥ 1280) is visible */
+#layout { width: max(100%, min(1360px, calc(100vw - 48px))); }

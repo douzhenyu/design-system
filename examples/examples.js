@@ -155,3 +155,53 @@ document.querySelectorAll("[data-stream-demo]").forEach((demo) => {
   const ctl = mountStreamingText(stream, ["正在把", "组件样式", "收进", "各自的 CSS 文件", "，再逐个", "对照规范。"]);
   demo.querySelector("[data-stream-replay]")?.addEventListener("click", () => ctl.play());
 });
+
+// Layout preview: skeleton kind, simulated width, sidebar collapse, overlay drawers
+document.querySelectorAll("[data-layout-demo]").forEach((demo) => {
+  const shellEl = demo.querySelector("[data-layout-shell]");
+  const stage = demo.querySelector("[data-layout-stage]");
+  const status = demo.querySelector("[data-layout-status]");
+  const collapseBtn = demo.querySelector("[data-layout-collapse]");
+  const sideToggle = shellEl.querySelector("[data-layout-sidebar-toggle]");
+  const inspToggle = shellEl.querySelector("[data-layout-inspector-toggle]");
+  const checked = (sel) => demo.querySelector(sel + ' [aria-checked="true"]')?.getAttribute("data-value");
+  function update() {
+    const kind = checked("[data-layout-kind]") || "three";
+    const width = checked("[data-layout-width]") || "auto";
+    shellEl.classList.toggle("ds-shell-single", kind === "single");
+    shellEl.classList.toggle("ds-shell-no-inspector", kind === "two");
+    stage.style.width = width === "auto" ? "100%" : width + "px";
+    requestAnimationFrame(() => {
+      const w = Math.round(shellEl.getBoundingClientRect().width);
+      const band = w >= 1600 ? "xl" : w >= 1280 ? "lg" : w >= 960 ? "md" : w >= 640 ? "sm" : "紧凑";
+      const side = kind === "single" ? "无侧栏" : w < 640 ? "侧栏为左侧抽屉" : (w < 960 || shellEl.classList.contains("ds-shell-sidebar-collapsed")) ? "侧栏折叠 56" : "侧栏 240";
+      const insp = kind !== "three" ? "无检查器" : w < 1280 ? "检查器为右侧抽屉" : "检查器 320";
+      if (status) status.textContent = "骨架宽度 " + w + " · 档位 " + band + " · " + side + " · " + insp;
+    });
+  }
+  demo.querySelectorAll("[data-layout-kind] .ds-seg, [data-layout-width] .ds-seg").forEach((b) => b.addEventListener("click", update));
+  collapseBtn?.addEventListener("click", () => {
+    const on = collapseBtn.getAttribute("aria-pressed") !== "true";
+    collapseBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    collapseBtn.textContent = on ? "展开侧栏" : "折叠侧栏";
+    shellEl.classList.toggle("ds-shell-sidebar-collapsed", on);
+    update();
+  });
+  sideToggle?.addEventListener("click", () => {
+    const on = shellEl.classList.toggle("ds-shell-sidebar-open");
+    sideToggle.setAttribute("aria-expanded", on ? "true" : "false");
+  });
+  inspToggle?.addEventListener("click", () => {
+    const on = shellEl.classList.toggle("ds-shell-inspector-open");
+    inspToggle.setAttribute("aria-expanded", on ? "true" : "false");
+  });
+  shellEl.querySelectorAll(".ds-shell-nav-item").forEach((item) => {
+    item.addEventListener("click", () => {
+      shellEl.querySelectorAll(".ds-shell-nav-item").forEach((x) => x.removeAttribute("aria-current"));
+      item.setAttribute("aria-current", "page");
+      shellEl.classList.remove("ds-shell-sidebar-open");
+    });
+  });
+  window.addEventListener("resize", update);
+  update();
+});

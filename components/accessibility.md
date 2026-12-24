@@ -15,9 +15,10 @@
 | `text` / `bg` | `#F5F5F5` / `#0A0A0A` = **18.16:1** | `#0A0A0A` / `#F2F2F2` = **17.68:1** | AA 通过 |
 | `text` / `surface` | `#F5F5F5` / `#141414` = **16.90:1** | `#0A0A0A` / `#FFFFFF` = **19.80:1** | AA 通过 |
 | `text` / `surfaceMuted` | `#F5F5F5` / `#1F1F1F` = **15.12:1** | `#0A0A0A` / `#E6E6E6` = **15.86:1** | AA 通过 |
-| `textSecondary` / `bg` | `#8C8C8C` / `#0A0A0A` = **5.89:1** | `#6B6B6B` / `#F2F2F2` = **4.76:1** | AA 通过 |
-| `textSecondary` / `surface` | `#8C8C8C` / `#141414` = **5.48:1** | `#6B6B6B` / `#FFFFFF` = **5.33:1** | AA 通过 |
-| `textSecondary` / `surfaceMuted` | `#8C8C8C` / `#1F1F1F` = **4.90:1** | `#6B6B6B` / `#E6E6E6` = **4.27:1** | 深色通过；**浅色略低于 4.5:1**（见下注） |
+| `textSecondary` / `bg` | `#8C8C8C` / `#0A0A0A` = **5.89:1** | `#5F5F5F` / `#F2F2F2` = **5.70:1** | AA 通过 |
+| `textSecondary` / `surface` | `#8C8C8C` / `#141414` = **5.48:1** | `#5F5F5F` / `#FFFFFF` = **6.39:1** | AA 通过 |
+| `textSecondary` / `surfaceMuted` | `#8C8C8C` / `#1F1F1F` = **4.90:1** | `#5F5F5F` / `#E6E6E6` = **5.12:1** | AA 通过 |
+| `textSecondary` / `selected`（`primarySoft`） | `#8C8C8C` / `#1F1F1F` = **4.90:1** | `#5F5F5F` / `#EDEDED` = **5.45:1** | AA 通过 |
 | `onPrimary` / `primary` | `#0A0A0A` / `#FFFFFF` = **19.80:1** | `#FFFFFF` / `#0A0A0A` = **19.80:1** | AA 通过 |
 | `dangerText` / `surface`（`dangerSoft`） | **6.61:1**（`5.90:1`） | **6.69:1**（`5.68:1`） | AA 通过 |
 | `successText` / `surface`（`successSoft`） | **10.89:1**（`8.89:1`） | **7.18:1**（`6.25:1`） | AA 通过 |
@@ -27,7 +28,7 @@
 | `border` / `inputBorder` / `controlBorder` 于 `surface` | 1.22 / 1.46 / 1.62:1 | 1.27 / 1.56 / 1.74:1 | 低对比结构细线（见下注） |
 | `disabledText` / `disabledBg` | 2.39:1 | 2.10:1 | 禁用态豁免 |
 
-- **浅色 `textSecondary` on `surfaceMuted`（4.27:1）**：常规字号不要把次要文字直接放在浅色 `surfaceMuted` 上；改用 `color.text`，或把背景换回 `color.surface` / `color.bg`。
+- **浅色 `textSecondary`**：v0.1.0 由 `#6B6B6B` 改为 `#5F5F5F`，在浅色 `surfaceMuted` 上由 4.27:1 提升到 5.12:1，浅色各背景均 ≥ 4.5:1。
 - **结构细线**：`border`、`inputBorder`、`controlBorder` 属于低对比度分割线，交互控件不能只靠边框区分，必须同时具备清晰标签、背景层次与高对比度键盘焦点描边（`color.focus`）。
 
 ## 2. 颜色不单独表意

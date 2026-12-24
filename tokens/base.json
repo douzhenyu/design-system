@@ -2,6 +2,7 @@
   "meta": {
     "direction": "K · 灯带状态",
     "platform": "neutral",
+    "version": "0.1.0",
     "note": "颜色不在这里定义，见 themes.json。方向 K 参考 Nothing 的简约科技感，但不照搬其品牌。"
   },
   "font": {
@@ -125,5 +126,35 @@
     "overlay": "0 8px 24px rgba(0, 0, 0, 0.24)",
     "commandPalette": "0 12px 40px rgba(0, 0, 0, 0.35)",
     "note": "浮层阴影。overlay 用于对话输入栏菜单、通知、选择器、时间选择、日期选择、浮层菜单、悬浮资料卡、气泡确认；commandPalette 用于命令面板。深色和浅色相同"
+  },
+  "layout": {
+    "breakpoint": {
+      "sm": 640,
+      "md": 960,
+      "lg": 1280,
+      "xl": 1600
+    },
+    "container": {
+      "narrow": 720,
+      "default": 1120,
+      "wide": 1440
+    },
+    "grid": {
+      "columns": 12,
+      "columnsCompact": 4,
+      "columnsMedium": 8,
+      "gutter": 16,
+      "gutterCompact": 12
+    },
+    "shell": {
+      "topbarHeight": 48,
+      "sidebarWidth": 240,
+      "sidebarCollapsedWidth": 56,
+      "inspectorWidth": 320,
+      "mainMinWidth": 480,
+      "pagePadding": 24,
+      "pagePaddingCompact": 16
+    },
+    "note": "页面布局，平台无关，单位为逻辑像素。breakpoint 是可用宽度的下限：< 640 为紧凑，640–959 为 sm，960–1279 为 md，1280–1599 为 lg，≥ 1600 为 xl。container 是内容区最大宽度：narrow 用于设置和表单，default 用于常规页面，wide 用于表格和看板。grid 默认 12 列、间距 16；可用宽度 < 960 用 8 列，< 640 用 4 列、间距 12。shell 是工具软件骨架：顶栏 48，侧栏 240、折叠后 56（只显示图标），检查器 320，主区最小 480，页面内边距 24（< 640 时 16）。详见 components/layout.md"
   }
 }

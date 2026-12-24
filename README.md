@@ -2,6 +2,8 @@
 
 这是之后做工具类软件时共用的设计规范。目前不绑定平台。
 
+当前版本 `v0.1.0`，变更记录见 `CHANGELOG.md`。
+
 方向是「K · 灯带状态」：参考 Nothing 的科技感和简约，但不照搬它的品牌。黑白灰为主，颜色只做状态：绿色表示成功、完成、在线，蓝色表示进行中、同步、信息，红色表示错误、警示、录制、危险。界面保持扁平，状态用小灯点表示，进度灯带亮起的数量表示进度。
 
 视觉身份有两套：深色 `dark` 和浅色 `light`。结构、字体、圆角和灯带相同，只换颜色。默认是 `dark`。
@@ -38,9 +40,10 @@ node scripts/build-tokens.mjs
 
 ## 文件
 
-- `tokens/base.json`：固定数值，包括字体、间距、圆角、焦点描边、动效、文字提示延时、灯带、呼吸光晕、浮层阴影
+- `tokens/base.json`：固定数值，包括字体、间距、圆角、焦点描边、动效、文字提示延时、灯带、呼吸光晕、浮层阴影、页面布局，以及版本号 `meta.version`
 - `tokens/themes.json`：颜色配置。`dark` 和 `light` 两套方向 K，默认 `dark`
 - `components/`：44 个组件的状态，以及什么时候用、什么时候不用
+- `components/layout.md`：页面布局规范（断点、内容宽度、栅格、工具软件骨架、响应式收起、独立滚动）
 - `components/icons.md`：图标规范（描边、24×24 网格、线宽 1.5、尺寸 16 / 18 / 20、颜色和名称要求）
 - `components/typography.md`：字体规范（字族、字号、等宽数字与短标签、网页本地字体与中文子集说明）
 - `components/accessibility.md`：统一无障碍规范（对比度实测、焦点与键盘、语义、减弱动效、热区底线）
@@ -49,7 +52,8 @@ node scripts/build-tokens.mjs
 - `scripts/build-tokens.mjs`：从 JSON 生成 `dist/tokens.css` 与 `dist/tokens.js`
 - `dist/tokens.css` / `dist/tokens.js`：代码可直接读取的 token（由脚本生成，勿手改）
 - `src/components/`：网页参照实现（每组件一个 CSS，有交互的另有 JS）
-- `examples/index.html`：44 个组件的本地预览，末尾有图标一览，可切换深色 / 浅色
+- `examples/index.html`：44 个组件的本地预览，末尾有图标一览和页面布局预览，可切换深色 / 浅色
+- `CHANGELOG.md`：版本策略与各版本变更记录
 
 ## 组件
 
@@ -185,3 +189,11 @@ node scripts/build-tokens.mjs
 ## 文字提示延时
 
 `tooltipDelay`：首次悬停 400ms，同一组内切换 0ms，离开 400ms 后重置，移向提示本身留 200ms 宽限。
+
+## 页面布局
+
+见 `components/layout.md`。断点按可用宽度分为 640、960、1280、1600。内容最大宽度 720、1120、1440。栅格 12 列，间距 16。工具软件骨架：顶栏 48，侧栏 240，折叠后 56，检查器 320，主区最小宽 480，页面内边距 24。
+
+## 版本
+
+当前 `v0.1.0`。版本策略和变更记录见 `CHANGELOG.md`。

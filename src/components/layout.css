@@ -1,0 +1,143 @@
+/* layout — page layout reference: containers, grid, tool-software shell (see components/layout.md) */
+
+/* Content containers */
+.ds .ds-container {
+  width: 100%; max-width: var(--layout-container-default, 1120px); margin-inline: auto;
+  padding-inline: var(--layout-shell-pagePadding, 24px);
+}
+.ds .ds-container-narrow { max-width: var(--layout-container-narrow, 720px); }
+.ds .ds-container-wide { max-width: var(--layout-container-wide, 1440px); }
+
+/* Grid: 12 columns, 16 gutter */
+.ds .ds-grid {
+  display: grid; grid-template-columns: repeat(var(--layout-grid-columns, 12), minmax(0, 1fr));
+  gap: var(--layout-grid-gutter, 16px);
+}
+.ds .ds-col-1 { grid-column: span 1; } .ds .ds-col-2 { grid-column: span 2; }
+.ds .ds-col-3 { grid-column: span 3; } .ds .ds-col-4 { grid-column: span 4; }
+.ds .ds-col-5 { grid-column: span 5; } .ds .ds-col-6 { grid-column: span 6; }
+.ds .ds-col-7 { grid-column: span 7; } .ds .ds-col-8 { grid-column: span 8; }
+.ds .ds-col-9 { grid-column: span 9; } .ds .ds-col-10 { grid-column: span 10; }
+.ds .ds-col-11 { grid-column: span 11; } .ds .ds-col-12 { grid-column: span 12; }
+
+/* Tool-software shell */
+.ds .ds-shell {
+  container-type: inline-size; container-name: ds-shell;
+  display: flex; flex-direction: column; height: 100%; min-height: 0; overflow: hidden;
+  background: var(--color-bg, var(--bg)); color: var(--color-text, var(--text));
+  outline: 1px solid var(--color-border, var(--border)); outline-offset: -1px; border-radius: var(--radius-card, 20px);
+}
+.ds .ds-shell-topbar {
+  flex: none; height: var(--layout-shell-topbarHeight, 48px);
+  display: flex; align-items: center; gap: 8px; padding: 0 12px;
+  background: var(--color-surface, var(--surface)); border-bottom: 1px solid var(--color-border, var(--border));
+}
+.ds .ds-shell-title { font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; }
+.ds .ds-shell-spacer { flex: 1; }
+.ds .ds-shell-sidebar-toggle { display: none; }
+.ds .ds-shell-body { flex: 1; min-height: 0; display: flex; position: relative; }
+.ds .ds-shell-sidebar,
+.ds .ds-shell-inspector,
+.ds .ds-shell-main {
+  min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable;
+}
+.ds .ds-shell-sidebar {
+  flex: none; width: var(--layout-shell-sidebarWidth, 240px); padding: 12px 8px;
+  background: var(--color-surface, var(--surface)); border-right: 1px solid var(--color-border, var(--border));
+  transition: width 220ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.ds .ds-shell-inspector {
+  flex: none; width: var(--layout-shell-inspectorWidth, 320px); padding: 16px;
+  background: var(--color-surface, var(--surface)); border-left: 1px solid var(--color-border, var(--border));
+}
+.ds .ds-shell-main {
+  flex: 1; min-width: 0; padding: var(--layout-shell-pagePadding, 24px);
+  background: var(--color-bg, var(--bg));
+}
+.ds .ds-shell-pane-title {
+  font-family: var(--font-mono-family, "Space Mono", ui-monospace, monospace);
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--color-textSecondary, var(--textSecondary)); padding: 4px 8px 8px;
+}
+.ds .ds-shell-inspector .ds-shell-pane-title { padding-left: 0; padding-right: 0; }
+
+/* Sidebar items */
+.ds .ds-shell-nav-item {
+  display: flex; align-items: center; gap: 8px; width: 100%; height: 32px; padding: 0 8px;
+  border: none; border-radius: 999px; background: transparent; color: var(--color-textSecondary, var(--textSecondary));
+  font-size: 14px; line-height: 20px; text-align: left; cursor: pointer; white-space: nowrap; overflow: hidden;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.ds .ds-shell-nav-item:hover { background: var(--color-surfaceMuted, var(--surfaceMuted)); color: var(--color-text, var(--text)); }
+.ds .ds-shell-nav-item[aria-current="page"] { background: var(--color-selected, var(--selected)); color: var(--color-text, var(--text)); }
+.ds .ds-shell-nav-item svg { flex: none; }
+
+/* Collapsed sidebar: 56, icons only */
+.ds .ds-shell-sidebar-collapsed .ds-shell-sidebar { width: var(--layout-shell-sidebarCollapsedWidth, 56px); padding-inline: 8px; }
+.ds .ds-shell-sidebar-collapsed .ds-shell-sidebar .ds-shell-nav-item { justify-content: center; padding: 0; gap: 0; }
+.ds .ds-shell-sidebar-collapsed .ds-shell-sidebar .ds-shell-nav-label,
+.ds .ds-shell-sidebar-collapsed .ds-shell-sidebar .ds-shell-pane-title { display: none; }
+
+/* Single pane: no sidebar, no inspector. Sidebar + main: no inspector */
+.ds .ds-shell-single .ds-shell-sidebar,
+.ds .ds-shell-single .ds-shell-inspector,
+.ds .ds-shell-no-inspector .ds-shell-inspector { display: none; }
+.ds .ds-shell-single .ds-shell-sidebar-toggle,
+.ds .ds-shell-single .ds-shell-inspector-toggle,
+.ds .ds-shell-no-inspector .ds-shell-inspector-toggle { display: none; }
+
+/* Responsive collapse, based on the shell's own width.
+   < 1280: inspector becomes an overlay drawer (hidden until .ds-shell-inspector-open)
+   < 960:  sidebar collapses to 56
+   < 640:  sidebar becomes an overlay drawer; compact padding */
+@container ds-shell (max-width: 1279px) {
+  .ds .ds-shell-inspector, .ds-shell .ds-shell-inspector {
+    display: none; position: absolute; top: 0; right: 0; bottom: 0; z-index: 3;
+    box-shadow: var(--shadow-overlay);
+  }
+  .ds .ds-shell-inspector-open .ds-shell-inspector, .ds-shell-inspector-open .ds-shell-inspector { display: block; }
+}
+@container ds-shell (min-width: 1280px) {
+  .ds .ds-shell-inspector-toggle, .ds-shell .ds-shell-inspector-toggle { display: none; }
+}
+@container ds-shell (max-width: 959px) {
+  .ds .ds-shell-sidebar, .ds-shell .ds-shell-sidebar { width: var(--layout-shell-sidebarCollapsedWidth, 56px); padding-inline: 8px; }
+  .ds .ds-shell-sidebar .ds-shell-nav-item, .ds-shell .ds-shell-sidebar .ds-shell-nav-item { justify-content: center; padding: 0; gap: 0; }
+  .ds .ds-shell-sidebar .ds-shell-nav-label, .ds-shell .ds-shell-sidebar .ds-shell-nav-label,
+  .ds .ds-shell-sidebar .ds-shell-pane-title, .ds-shell .ds-shell-sidebar .ds-shell-pane-title { display: none; }
+  .ds .ds-shell-sidebar-toggle, .ds-shell .ds-shell-sidebar-toggle { display: none; }
+}
+@container ds-shell (max-width: 639px) {
+  .ds .ds-shell-sidebar, .ds-shell .ds-shell-sidebar {
+    display: none; position: absolute; top: 0; left: 0; bottom: 0; z-index: 3;
+    width: var(--layout-shell-sidebarWidth, 240px); box-shadow: var(--shadow-overlay);
+  }
+  .ds .ds-shell-sidebar .ds-shell-nav-item, .ds-shell .ds-shell-sidebar .ds-shell-nav-item { justify-content: flex-start; padding: 0 8px; gap: 8px; }
+  .ds .ds-shell-sidebar .ds-shell-nav-label, .ds-shell .ds-shell-sidebar .ds-shell-nav-label,
+  .ds .ds-shell-sidebar .ds-shell-pane-title, .ds-shell .ds-shell-sidebar .ds-shell-pane-title { display: revert; }
+  .ds .ds-shell-sidebar-open .ds-shell-sidebar, .ds-shell-sidebar-open .ds-shell-sidebar { display: block; }
+  .ds .ds-shell-sidebar-toggle, .ds-shell .ds-shell-sidebar-toggle { display: inline-flex; }
+  .ds .ds-shell-main, .ds-shell .ds-shell-main { padding: var(--layout-shell-pagePaddingCompact, 16px); }
+  .ds .ds-container, .ds-shell .ds-container { padding-inline: var(--layout-shell-pagePaddingCompact, 16px); }
+}
+
+/* Grid column counts by available width */
+@container ds-shell (max-width: 959px) {
+  .ds .ds-grid, .ds-shell .ds-grid { grid-template-columns: repeat(var(--layout-grid-columnsMedium, 8), minmax(0, 1fr)); }
+}
+@container ds-shell (max-width: 639px) {
+  .ds .ds-grid, .ds-shell .ds-grid { grid-template-columns: repeat(var(--layout-grid-columnsCompact, 4), minmax(0, 1fr)); gap: var(--layout-grid-gutterCompact, 12px); }
+  .ds .ds-grid > [class*="ds-col-"], .ds-shell .ds-grid > [class*="ds-col-"] { grid-column: span 4; }
+}
+@media (max-width: 959px) {
+  .ds .ds-grid { grid-template-columns: repeat(var(--layout-grid-columnsMedium, 8), minmax(0, 1fr)); }
+}
+@media (max-width: 639px) {
+  .ds .ds-grid { grid-template-columns: repeat(var(--layout-grid-columnsCompact, 4), minmax(0, 1fr)); gap: var(--layout-grid-gutterCompact, 12px); }
+  .ds .ds-container { padding-inline: var(--layout-shell-pagePaddingCompact, 16px); }
+}
+
+.ds.ds-reduced .ds-shell-sidebar { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ds .ds-shell-sidebar { transition: none; }
+}

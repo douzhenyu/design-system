@@ -238,6 +238,9 @@ for (const k of orderedBase) {
       v = v + "px";
     }
   }
+  if (k.startsWith("layout.") && typeof v === "number" && !k.startsWith("layout.grid.columns")) {
+    v = v + "px";
+  }
   if (k === "focusRing.color") v = "var(--color-focus)";
   baseLines.push(`  ${toCssVar(k)}: ${v};`);
 }
