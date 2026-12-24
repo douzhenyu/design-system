@@ -56,6 +56,8 @@ export const tokens = {
     "radius.nested.min": 4,
     "radius.pill": 999,
     "radius.tag": 999,
+    "shadow.commandPalette": "0 12px 40px rgba(0, 0, 0, 0.35)",
+    "shadow.overlay": "0 8px 24px rgba(0, 0, 0, 0.24)",
     "space.1": 4,
     "space.2": 8,
     "space.3": 12,

@@ -48,6 +48,8 @@
   --radius-nested-min: 4px;
   --radius-pill: 999px;
   --radius-tag: 999px;
+  --shadow-commandPalette: 0 12px 40px rgba(0, 0, 0, 0.35);
+  --shadow-overlay: 0 8px 24px rgba(0, 0, 0, 0.24);
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;

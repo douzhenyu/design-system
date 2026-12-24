@@ -74,7 +74,8 @@ function flattenBase(obj, prefix, out) {
         path.startsWith("radius.") ||
         path.startsWith("space.") ||
         path.startsWith("motion.") ||
-        path.startsWith("glow.breath.")
+        path.startsWith("glow.breath.") ||
+        path.startsWith("shadow.")
       ) {
         if (
           !path.endsWith(".note") &&

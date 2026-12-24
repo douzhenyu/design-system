@@ -52,3 +52,21 @@ body.ds { min-height: 100vh; }
 .ds-field > span, .ds-field-area > .ex-caption { display: block; margin-bottom: 4px; }
 .ex-upload-state { margin-left: auto; font-size: 11px; }
 .ex-msg-thread { max-width: 520px; }
+
+/* Icon overview (examples only) */
+.ex-icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.ex-icon-cell {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 4px;
+  border: 1px solid var(--color-border); border-radius: 12px; color: var(--color-textSecondary);
+  font-family: var(--font-mono-family, "Space Mono", ui-monospace, monospace); font-size: 11px;
+}
+.ex-icon-label { font-family: inherit; font-size: 11px; color: var(--color-textSecondary); }
+.ex-icon-cell .ex-icon-label { font-family: Inter, "Noto Sans SC", sans-serif; }
+.ex-icon-size, .ex-icon-state { display: inline-flex; align-items: center; gap: 8px; color: var(--color-textSecondary); font-size: 12px; }
+.ex-icon-size { flex-direction: column; min-width: 120px; padding: 12px; border: 1px solid var(--color-border); border-radius: 12px; }
+.ex-icon-sizes, .ex-icon-states { gap: 12px; }
+.ex-icon-state > span:first-child { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; }
+.ex-icon-default { color: var(--color-textSecondary); }
+.ex-icon-hover { color: var(--color-text); background: var(--color-surfaceMuted); }
+.ex-icon-selected { color: var(--color-onPrimary); background: var(--color-primary); }
+.ex-icon-disabled { color: var(--color-disabledText); }

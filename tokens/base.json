@@ -120,5 +120,10 @@
     "staticWhiteGlow": "深色模式的白色亮灯可保留轻微静态白色光晕，不呼吸，见 themes.json 的 glow.ledOn",
     "implementation": "光晕画在元素背后的独立一层，不占布局，不挤动旁边内容",
     "reducedMotion": "停止呼吸，保留最弱和最强之间的静态光晕（不透明度和扩散都取中间值）"
+  },
+  "shadow": {
+    "overlay": "0 8px 24px rgba(0, 0, 0, 0.24)",
+    "commandPalette": "0 12px 40px rgba(0, 0, 0, 0.35)",
+    "note": "浮层阴影。overlay 用于对话输入栏菜单、通知、选择器、时间选择、日期选择、浮层菜单、悬浮资料卡、气泡确认；commandPalette 用于命令面板。深色和浅色相同"
   }
 }

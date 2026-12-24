@@ -6,7 +6,7 @@
 .ds .ds-notif-panel {
   position: absolute; z-index: 40; top: calc(100% + 8px); right: 0; width: 320px;
   padding: 16px; border-radius: 20px; border: 1px solid var(--border); background: var(--surface);
-  box-shadow: 0 8px 24px rgba(0,0,0,0.24);
+  box-shadow: var(--shadow-overlay);
 }
 .ds .ds-notif-panel[hidden] { display: none !important; }
 .ds .ds-notif-item {

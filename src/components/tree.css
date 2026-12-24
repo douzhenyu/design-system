@@ -10,3 +10,7 @@
 .ds .ds-tree-children[hidden] { display: none !important; }
 .ds .ds-tree-node[aria-selected="true"] { background: var(--selected); }
 .ds .ds-tree-node[aria-disabled="true"] { color: var(--disabledText); cursor: not-allowed; }
+.ds button.ds-tree-toggle { display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+.ds .ds-tree-toggle svg { transition: transform 200ms ease; }
+.ds .ds-tree-toggle[aria-expanded="false"] svg { transform: rotate(-90deg); }
+.ds.ds-reduced .ds-tree-toggle svg { transition: none; }

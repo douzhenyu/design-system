@@ -1,4 +1,4 @@
-/** Inline stroke icons used by the reference demos. */
+/** Inline stroke icons used by the reference demos. See components/icons.md and src/icons/*.svg. */
 const PATHS = {
   bold: "M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z",
   italic: "M10 5h8M6 19h8M14 5l-4 14",
@@ -15,6 +15,7 @@ const PATHS = {
   folder: "M3 7h6l2 2h10v10H3z",
   search: "M11 5a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM20 20l-3.5-3.5",
   plus: "M12 5v14M5 12h14",
+  minus: "M5 12h14",
   send: "M4 12l16-8-6 16-2-6-8-2z",
   bell: "M6 9a6 6 0 1 1 12 0c0 4 2 5 2 5H4s2-1 2-5M10 19a2 2 0 0 0 4 0",
   info: "M12 8h.01M11 12h1v5h1M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16z",

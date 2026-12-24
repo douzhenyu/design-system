@@ -15,3 +15,5 @@
 .ds .ds-acc-panel[hidden] { display: none !important; }
 .ds .ds-acc-caret { transition: transform 200ms ease; color: var(--textSecondary); }
 .ds .ds-acc-head[aria-expanded="true"] .ds-acc-caret { transform: rotate(180deg); }
+.ds .ds-acc-caret { display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.ds.ds-reduced .ds-acc-caret { transition: none; }

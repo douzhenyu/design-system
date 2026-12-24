@@ -13,7 +13,7 @@
   position: absolute; z-index: 40; top: calc(100% + 8px); left: 0;
   display: flex; gap: 4px; padding: 4px; border-radius: 20px;
   border: 1px solid var(--border); background: var(--surface);
-  box-shadow: 0 8px 24px rgba(0,0,0,0.24);
+  box-shadow: var(--shadow-overlay);
 }
 .ds .ds-time-panel[hidden] { display: none !important; }
 .ds .ds-time-col { width: 72px; max-height: 192px; overflow-y: auto; }

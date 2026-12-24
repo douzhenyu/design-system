@@ -37,13 +37,15 @@ node scripts/build-tokens.mjs
 
 ## 文件
 
-- `tokens/base.json`：固定数值，包括字体、间距、圆角、焦点描边、动效、文字提示延时、灯带、呼吸光晕
+- `tokens/base.json`：固定数值，包括字体、间距、圆角、焦点描边、动效、文字提示延时、灯带、呼吸光晕、浮层阴影
 - `tokens/themes.json`：颜色配置。`dark` 和 `light` 两套方向 K，默认 `dark`
 - `components/`：44 个组件的状态，以及什么时候用、什么时候不用
+- `components/icons.md`：图标规范（描边、24×24 网格、线宽 1.5、尺寸 16 / 18 / 20、颜色和名称要求）
+- `src/icons/`：22 个描边图标 SVG，网页参照用
 - `scripts/build-tokens.mjs`：从 JSON 生成 `dist/tokens.css` 与 `dist/tokens.js`
 - `dist/tokens.css` / `dist/tokens.js`：代码可直接读取的 token（由脚本生成，勿手改）
 - `src/components/`：网页参照实现（每组件一个 CSS，有交互的另有 JS）
-- `examples/index.html`：44 个组件的本地预览，可切换深色 / 浅色
+- `examples/index.html`：44 个组件的本地预览，末尾有图标一览，可切换深色 / 浅色
 
 ## 组件
 
@@ -117,6 +119,10 @@ node scripts/build-tokens.mjs
 - `components/thinking-trace.md`：Thinking Trace 思考过程
 - `components/streaming-text.md`：Streaming Text 流式文本
 - `components/approval-card.md`：Approval Card 审批卡片
+
+## 图标
+
+见 `components/icons.md`。只用描边图标，网格 24×24，线宽 1.5；尺寸只用 16、18、20。
 
 ## 怎么用颜色
 

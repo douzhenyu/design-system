@@ -7,7 +7,7 @@ import {
   mountAccordion, mountTree, mountNumberInput, mountTagInput, mountOtp, mountDatePicker,
   mountTimePicker, mountCommandPalette, mountNotification, mountPopconfirm, mountHoverCard,
   mountUpload, mountComposer, mountApproval, mountDialog, mountSteps,
-  mountCodeBlock, mountChart,
+  mountCodeBlock, mountChart, mountStreamingText,
 } from "../src/components/interactions.js";
 
 // Theme + reduced motion
@@ -35,7 +35,7 @@ document.querySelectorAll("[data-icon]").forEach((el) => {
     const svg = icon(name, size);
     const rot = el.getAttribute("data-rotate");
     if (rot) svg.style.transform = "rotate(" + rot + "deg)";
-    if (el.tagName === "SPAN" && el.childNodes.length === 0) el.replaceWith(svg);
+    if (el.tagName === "SPAN" && el.childNodes.length === 0 && !el.className) el.replaceWith(svg);
     else el.appendChild(svg);
   }
 });
@@ -121,3 +121,10 @@ console.info("[design-system] examples ready");
 
 document.querySelectorAll("[data-code-block]").forEach(mountCodeBlock);
 document.querySelectorAll("[data-chart]").forEach(mountChart);
+
+// Streaming text demo
+document.querySelectorAll("[data-stream-demo]").forEach((demo) => {
+  const stream = demo.querySelector("[data-stream]");
+  const ctl = mountStreamingText(stream, ["正在把", "组件样式", "收进", "各自的 CSS 文件", "，再逐个", "对照规范。"]);
+  demo.querySelector("[data-stream-replay]")?.addEventListener("click", () => ctl.play());
+});

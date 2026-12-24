@@ -17,7 +17,7 @@
 .ds .ds-select-menu {
   position: absolute; z-index: 40; top: calc(100% + 8px); left: 0; right: 0;
   padding: 4px; border-radius: 20px; border: 1px solid var(--border); background: var(--surface);
-  box-shadow: 0 8px 24px rgba(0,0,0,0.24); max-height: 240px; overflow: auto;
+  box-shadow: var(--shadow-overlay); max-height: 240px; overflow: auto;
 }
 .ds .ds-select-menu[hidden] { display: none !important; }
 .ds .ds-option {

@@ -140,7 +140,7 @@ export function mountTree(root) {
       const open = !kids.hidden;
       kids.hidden = open;
       btn.setAttribute("aria-expanded", open ? "false" : "true");
-      btn.textContent = open ? "▸" : "▾";
+      btn.setAttribute("aria-label", open ? "展开" : "收起");
     });
   });
   root.querySelectorAll(".ds-tree-node").forEach((node) => {
@@ -176,7 +176,7 @@ export function mountTagInput(root) {
     if (!t) return;
     const tag = document.createElement("span");
     tag.className = "ds-tag ds-tag-neutral";
-    tag.innerHTML = '<span>' + t + '</span><button type="button" class="ds-tag-x" aria-label="移除">×</button>';
+    tag.innerHTML = '<span>' + t + '</span><button type="button" class="ds-tag-x" aria-label="移除">' + iconHTML("close", 16) + '</button>';
     tag.querySelector(".ds-tag-x").addEventListener("click", () => tag.remove());
     box.insertBefore(tag, input);
     input.value = "";
@@ -650,4 +650,43 @@ export function mountChart(root) {
     hit?.addEventListener("focus", () => show(pt));
     hit?.addEventListener("blur", hide);
   });
+}
+
+// Streaming text: segments appear one by one, each fades in 150ms (ds-fadein).
+// Reduced motion shows the full text immediately. Not character by character.
+export function mountStreamingText(root, segments, { intervalMs = 650, loopPauseMs = 0 } = {}) {
+  const out = root.querySelector("[data-stream-text]") || root;
+  let timers = [];
+  const clear = () => { timers.forEach(clearTimeout); timers = []; };
+  function showAll() {
+    clear();
+    out.textContent = "";
+    segments.forEach((seg) => {
+      const s = document.createElement("span");
+      s.textContent = seg;
+      out.appendChild(s);
+    });
+  }
+  function play() {
+    clear();
+    if (reduced(root)) { showAll(); return; }
+    out.textContent = "";
+    segments.forEach((seg, i) => {
+      timers.push(setTimeout(() => {
+        if (reduced(root)) { showAll(); return; }
+        const s = document.createElement("span");
+        s.className = "ds-fadein";
+        s.textContent = seg;
+        out.appendChild(s);
+      }, i * intervalMs));
+    });
+    if (loopPauseMs > 0) {
+      timers.push(setTimeout(play, segments.length * intervalMs + loopPauseMs));
+    }
+  }
+  // If reduced motion is switched on mid-stream, show the full text at once.
+  const host = root.closest(".ds") || document.body;
+  new MutationObserver(() => { if (reduced(root)) showAll(); }).observe(host, { attributes: true, attributeFilter: ["class"] });
+  play();
+  return { play, showAll };
 }

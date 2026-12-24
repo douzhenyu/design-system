@@ -10,3 +10,4 @@
   margin-left: auto; width: 24px; height: 24px; border: none; border-radius: 8px; background: transparent;
   color: var(--textSecondary); cursor: pointer;
 }
+.ds .ds-toast-x { display: inline-flex; align-items: center; justify-content: center; padding: 0; }

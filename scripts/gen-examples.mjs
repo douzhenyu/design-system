@@ -151,9 +151,9 @@ demos["segmented-control"] = () =>
 
 demos.toast = () =>
   '<div class="ds-toast-stack">' +
-  '<div class="ds-toast">' + led("success") + '<span>已保存</span><button class="ds-toast-x ds-focus" aria-label="关闭">×</button></div>' +
-  '<div class="ds-toast">' + led("info") + '<span>正在同步</span><button class="ds-toast-x ds-focus" aria-label="关闭">×</button></div>' +
-  '<div class="ds-toast">' + led("alert") + '<span>同步失败</span><button class="ds-toast-x ds-focus" aria-label="关闭">×</button></div>' +
+  '<div class="ds-toast">' + led("success") + '<span>已保存</span><button class="ds-toast-x ds-focus" aria-label="关闭" data-icon="close" data-size="16"></button></div>' +
+  '<div class="ds-toast">' + led("info") + '<span>正在同步</span><button class="ds-toast-x ds-focus" aria-label="关闭" data-icon="close" data-size="16"></button></div>' +
+  '<div class="ds-toast">' + led("alert") + '<span>同步失败</span><button class="ds-toast-x ds-focus" aria-label="关闭" data-icon="close" data-size="16"></button></div>' +
   "</div>";
 
 demos.tooltip = () =>
@@ -173,7 +173,7 @@ demos.badge = () =>
   '<span class="ds-tag ds-tag-info ds-cglow ds-cglow-info">' + led("info") + "进行中</span>" +
   '<span class="ds-tag ds-tag-danger ds-cglow">' + led("alert") + "错误</span>" +
   '<span class="ds-tag ds-tag-neutral">中性</span>' +
-  '<span class="ds-tag ds-tag-neutral">可关闭<button class="ds-tag-x" aria-label="关闭">×</button></span>' +
+  '<span class="ds-tag ds-tag-neutral">可关闭<button class="ds-tag-x" aria-label="关闭" data-icon="close" data-size="16"></button></span>' +
   "</div>";
 
 demos.progress = () =>
@@ -243,15 +243,15 @@ demos.textarea = () =>
 
 demos["number-input"] = () =>
   '<div class="ex-row">' +
-  '<div class="ds-num" data-numfield><input class="ds-focus" value="3" /><button type="button" class="ds-numbtn" data-num-dec aria-label="减">−</button><button type="button" class="ds-numbtn" data-num-inc aria-label="加">+</button></div>' +
-  '<div class="ds-num ds-error" data-numfield><input class="ds-focus" value="0" /><button type="button" class="ds-numbtn" data-num-dec>−</button><button type="button" class="ds-numbtn" data-num-inc>+</button></div>' +
-  '<div class="ds-num ds-disabled"><input value="1" disabled /><button type="button" class="ds-numbtn" disabled>−</button><button type="button" class="ds-numbtn" disabled>+</button></div>' +
+  '<div class="ds-num" data-numfield><input class="ds-focus" value="3" /><button type="button" class="ds-numbtn" data-num-dec aria-label="减" data-icon="minus" data-size="18"></button><button type="button" class="ds-numbtn" data-num-inc aria-label="加" data-icon="plus" data-size="18"></button></div>' +
+  '<div class="ds-num ds-error" data-numfield><input class="ds-focus" value="0" /><button type="button" class="ds-numbtn" data-num-dec aria-label="减" data-icon="minus" data-size="18"></button><button type="button" class="ds-numbtn" data-num-inc aria-label="加" data-icon="plus" data-size="18"></button></div>' +
+  '<div class="ds-num ds-disabled"><input value="1" disabled /><button type="button" class="ds-numbtn" disabled aria-label="减" data-icon="minus" data-size="18"></button><button type="button" class="ds-numbtn" disabled aria-label="加" data-icon="plus" data-size="18"></button></div>' +
   "</div>";
 
 demos["tag-input"] = () =>
   '<div class="ds-tagbox" data-tagbox>' +
-  '<span class="ds-tag ds-tag-neutral">design<button class="ds-tag-x" aria-label="移除">×</button></span>' +
-  '<span class="ds-tag ds-tag-neutral">system<button class="ds-tag-x" aria-label="移除">×</button></span>' +
+  '<span class="ds-tag ds-tag-neutral">design<button class="ds-tag-x" aria-label="移除" data-icon="close" data-size="16"></button></span>' +
+  '<span class="ds-tag ds-tag-neutral">system<button class="ds-tag-x" aria-label="移除" data-icon="close" data-size="16"></button></span>' +
   '<input class="ds-focus" placeholder="添加标签，回车确认" />' +
   "</div>";
 
@@ -342,19 +342,19 @@ demos.accordion = () =>
   '<div class="ds-acc" data-accordion>' +
   [["Tokens","颜色、字体、圆角、动效。"],["组件","按钮到审批卡片共 44 个。"],["平台","规范不绑定平台；本页是网页参照。"]].map(([t,b],i) =>
     '<div class="ds-acc-item">' +
-    '<button type="button" class="ds-acc-head ds-focus" aria-expanded="' + (i===0) + '"><span>' + t + '</span><span class="ds-acc-caret">▾</span></button>' +
+    '<button type="button" class="ds-acc-head ds-focus" aria-expanded="' + (i===0) + '"><span>' + t + '</span><span class="ds-acc-caret" data-icon="chevron" data-size="18"></span></button>' +
     '<div class="ds-acc-panel"' + (i===0?"":" hidden") + '>' + b + "</div></div>"
   ).join("") + "</div>";
 
 demos.tree = () =>
   '<div class="ds-tree" data-tree>' +
-  '<div><div class="ds-tree-row"><button type="button" class="ds-tree-toggle" data-tree-toggle aria-expanded="true">▾</button>' +
+  '<div><div class="ds-tree-row"><button type="button" class="ds-tree-toggle" data-tree-toggle aria-expanded="true" aria-label="收起" data-icon="chevron" data-size="16"></button>' +
   '<button type="button" class="ds-tree-node ds-focus" aria-selected="true">' + icon("folder",16) + " src</button></div>" +
   '<div class="ds-tree-children">' +
   '<div class="ds-tree-row"><span class="ds-tree-toggle"></span><button type="button" class="ds-tree-node ds-focus" aria-selected="false">components</button></div>' +
   '<div class="ds-tree-row"><span class="ds-tree-toggle"></span><button type="button" class="ds-tree-node ds-focus" aria-selected="false">tokens</button></div>' +
   "</div></div>" +
-  '<div><div class="ds-tree-row"><button type="button" class="ds-tree-toggle" data-tree-toggle aria-expanded="false">▸</button>' +
+  '<div><div class="ds-tree-row"><button type="button" class="ds-tree-toggle" data-tree-toggle aria-expanded="false" aria-label="展开" data-icon="chevron" data-size="16"></button>' +
   '<button type="button" class="ds-tree-node ds-focus" aria-selected="false">' + icon("folder",16) + " examples</button></div>" +
   '<div class="ds-tree-children" hidden>' +
   '<div class="ds-tree-row"><span class="ds-tree-toggle"></span><button type="button" class="ds-tree-node ds-focus">index.html</button></div>' +
@@ -475,11 +475,14 @@ demos.composer = () =>
 demos["thinking-trace"] = () =>
   '<div class="ds-trace" data-trace>' +
   '<button type="button" class="ds-trace-head ds-focus" aria-expanded="true" data-trace-toggle>' +
-  led("info") + '<span>思考过程</span><span class="ex-flex"></span><span class="ds-acc-caret">▾</span></button>' +
+  led("info") + '<span>思考过程</span><span class="ex-flex"></span><span class="ds-acc-caret" data-icon="chevron" data-size="18"></span></button>' +
   '<div class="ds-trace-body">1. 对照 one-time-code.md<br/>2. 格子保持 40×40<br/>3. 成功只改说明行</div></div>';
 
 demos["streaming-text"] = () =>
-  '<div class="ds-stream">正在把组件样式收进各自的 CSS 文件<span class="ds-caret" aria-hidden="true"></span></div>';
+  '<div class="ex-col" data-stream-demo>' +
+  '<div class="ds-stream" data-stream aria-live="polite"><span data-stream-text></span><span class="ds-caret" aria-hidden="true"></span></div>' +
+  '<div class="ex-row"><button type="button" class="ds-btn ds-btn-secondary ds-focus" data-stream-replay>重新播放</button><span class="ex-caption" style="margin:0">逐段出现，每段约 150ms 淡入；减少动态时直接显示全文</span></div>' +
+  "</div>";
 
 demos["approval-card"] = () =>
   '<div class="ds-approval" data-approval>' +
@@ -494,14 +497,45 @@ demos["approval-card"] = () =>
   '<div class="ex-caption ex-gap">等待与拒绝都用熄灯；拒绝不是错误</div>' +
   "</div>";
 
-const nav = groups.map((g) => '<a href="#' + g.id + '">' + g.title.replace(/（\d+）/, "") + "</a>").join("");
+
+const ICON_NAMES = [
+  ["bold", "加粗"], ["italic", "斜体"], ["underline", "下划线"], ["undo", "撤销"], ["redo", "重做"],
+  ["copy", "复制"], ["trash", "删除"], ["check", "确认"], ["close", "关闭"], ["chevron", "展开"],
+  ["calendar", "日期"], ["clock", "时间"], ["folder", "文件夹"], ["search", "搜索"], ["plus", "添加"],
+  ["minus", "减少"], ["send", "发送"], ["bell", "通知"], ["info", "信息"], ["upload", "上传"],
+  ["more", "更多"], ["at", "提及"],
+];
+const iconOverview =
+  '<section class="ex-group" id="icons"><h2>图标</h2>' +
+  '<section class="ex-panel" id="c-icons" data-component="icons"><header class="ex-panel-h"><h3>Icons 图标</h3><code>components/icons.md</code></header>' +
+  '<div class="ex-panel-b">' +
+  '<div class="ex-caption">全部 22 个描边图标，24×24 网格，线宽 1.5，默认 18</div>' +
+  '<div class="ex-icon-grid">' +
+  ICON_NAMES.map(([n, label]) => '<div class="ex-icon-cell">' + icon(n, 18) + '<span>' + n + '</span><span class="ex-icon-label">' + label + '</span></div>').join("") +
+  "</div>" +
+  '<div class="ex-caption ex-gap">三档尺寸</div>' +
+  '<div class="ex-row ex-icon-sizes">' +
+  [[16, "输入框内、树节点"], [18, "默认"], [20, "上传、空状态等单独出现"]].map(([sz, use]) =>
+    '<div class="ex-icon-size">' + icon("search", sz) + '<span class="ds-mono ex-tiny">' + sz + '</span><span class="ex-icon-label">' + use + "</span></div>"
+  ).join("") +
+  "</div>" +
+  '<div class="ex-caption ex-gap">颜色状态</div>' +
+  '<div class="ex-row ex-icon-states">' +
+  '<span class="ex-icon-state"><span class="ex-icon-default">' + icon("bell", 18) + '</span>默认 · 次要文字色</span>' +
+  '<span class="ex-icon-state"><span class="ex-icon-hover">' + icon("bell", 18) + '</span>悬停 · 正文色</span>' +
+  '<span class="ex-icon-state"><span class="ex-icon-selected">' + icon("bold", 18) + '</span>选中 · onPrimary</span>' +
+  '<span class="ex-icon-state"><span class="ex-icon-disabled">' + icon("bell", 18) + '</span>禁用 · disabledText</span>' +
+  "</div>" +
+  "</div></section></section>";
+
+const nav = groups.map((g) => '<a href="#' + g.id + '">' + g.title.replace(/（\d+）/, "") + "</a>").join("") + '<a href="#icons">图标</a>';
 const main = groups.map((g) => {
   const panels = g.items.map((id) => {
     if (!demos[id]) throw new Error("missing demo " + id);
     return panel(id, demos[id]());
   }).join("");
   return '<section class="ex-group" id="' + g.id + '"><h2>' + g.title + "</h2>" + panels + "</section>";
-}).join("");
+}).join("") + iconOverview;
 
 const html = `<!DOCTYPE html>
 <html lang="zh-CN" data-theme="dark">

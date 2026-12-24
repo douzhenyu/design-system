@@ -10,7 +10,7 @@
 .ds .ds-cmd-panel {
   position: absolute; left: 50%; top: 48px; transform: translateX(-50%);
   width: min(560px, calc(100% - 32px)); border-radius: 20px; border: 1px solid var(--border);
-  background: var(--surface); box-shadow: 0 12px 40px rgba(0,0,0,0.35); overflow: hidden;
+  background: var(--surface); box-shadow: var(--shadow-commandPalette); overflow: hidden;
 }
 .ds .ds-cmd-panel[hidden] { display: none !important; }
 .ds .ds-cmd-search {
