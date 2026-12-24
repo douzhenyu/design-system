@@ -54,6 +54,7 @@ node scripts/build-tokens.mjs
 - `src/components/`：网页参照实现（每组件一个 CSS，有交互的另有 JS）
 - `examples/index.html`：44 个组件的本地预览，末尾有图标一览和页面布局预览，可切换深色 / 浅色
 - `CHANGELOG.md`：版本策略与各版本变更记录
+- `AGENTS.md`：给其他 agent 的接入指南与缺项自绘规则
 
 ## 组件
 
