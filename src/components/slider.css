@@ -1,0 +1,30 @@
+/* slider — reference styles; colors from dist/tokens.css */
+.ds .ds-slider-thumb { width: 18px; height: 18px; border-radius: 999px; padding: 0; background: var(--ledOn); border: none; box-shadow: var(--ledGlow); cursor: grab; pointer-events: none; transition: transform 120ms ease, background-color 120ms ease; }
+
+.ds .ds-slider-thumb:hover:not(:disabled) { background: var(--primaryPressed); }
+
+.ds .ds-slider-thumb:active:not(:disabled) { transform: scale(0.96); cursor: grabbing; }
+
+.ds .ds-slider-thumb:disabled { background: var(--disabledText); box-shadow: none; cursor: not-allowed; }
+
+.ds.ds-reduced .ds-iconbtn:active:not(:disabled), .ds.ds-reduced .ds-slider-thumb:active:not(:disabled) { transform: none; }
+
+.ds .ds-slider-track {
+  position: relative; flex: 1; height: 28px; cursor: pointer; touch-action: none;
+}
+.ds .ds-slider-rail {
+  position: absolute; left: 0; right: 0; top: 12px; height: 4px; border-radius: 999px; background: var(--color-ledOff);
+}
+.ds .ds-slider-fill {
+  position: absolute; left: 0; top: 12px; height: 4px; border-radius: 999px; background: var(--color-primary);
+}
+.ds .ds-slider-thumb {
+  width: 18px; height: 18px; border-radius: 999px; padding: 0; background: var(--color-ledOn);
+  border: none; box-shadow: var(--glow-ledOn); cursor: grab; pointer-events: none;
+  transition: transform var(--motion-press-durationMs) ease, background-color var(--motion-hover-durationMs) ease;
+  position: absolute; top: 5px;
+}
+.ds .ds-slider-track:hover .ds-slider-thumb:not(:disabled) { background: var(--color-primaryPressed); }
+.ds .ds-slider-thumb:active:not(:disabled) { transform: scale(var(--motion-pressScale)); cursor: grabbing; }
+.ds .ds-slider-thumb:disabled { background: var(--color-disabledText); box-shadow: none; cursor: not-allowed; }
+.ds.ds-reduced .ds-slider-thumb:active:not(:disabled) { transform: none; }

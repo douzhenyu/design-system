@@ -1,0 +1,15 @@
+/* accordion — reference styles; colors from dist/tokens.css */
+.ds .ds-acc-head { width: 100%; height: 44px; padding: 0 16px; border: none; background: transparent; color: var(--text); font-size: 14px; line-height: 20px; font-weight: 400; display: flex; align-items: center; justify-content: space-between; cursor: pointer; text-align: left; transition: background-color 120ms ease; }
+
+.ds .ds-acc-head:hover:not(:disabled) { background: var(--surfaceMuted); }
+
+.ds .ds-acc-head:disabled { color: var(--disabledText); cursor: not-allowed; }
+
+.ds .ds-acc { display: flex; flex-direction: column; gap: 4px; }
+.ds .ds-acc-item { border-radius: 12px; background: var(--color-surface); border: 1px solid var(--color-border); overflow: hidden; }
+.ds .ds-acc-trigger {
+  width: 100%; height: 44px; padding: 0 12px; border: none; background: transparent; color: var(--color-text);
+  font-size: 15px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; text-align: left;
+}
+.ds .ds-acc-trigger:hover { background: var(--color-surfaceMuted); }
+.ds .ds-acc-panel { padding: 0 12px 12px; color: var(--color-textSecondary); font-size: 14px; line-height: 20px; }

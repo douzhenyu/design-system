@@ -1,0 +1,14 @@
+/* select — reference styles; colors from dist/tokens.css */
+.ds .ds-select-trigger { height: 40px; width: 100%; padding: 0 12px; border-radius: 12px; border: 1px solid var(--inputBorder); background: var(--inputBg); color: var(--text); font-size: 15px; line-height: 22px; font-weight: 400; display: flex; align-items: center; justify-content: space-between; cursor: pointer; text-align: left; transition: border-color 120ms ease; }
+
+.ds .ds-select-trigger:hover:not(:disabled) { border-color: var(--textSecondary); }
+
+.ds .ds-select-trigger[aria-expanded="true"] { border-color: var(--focus); }
+
+.ds .ds-select-trigger.ds-error { border-color: var(--danger); }
+
+.ds .ds-select-trigger:disabled { background: var(--disabledBg); color: var(--disabledText); cursor: not-allowed; }
+
+.ds .ds-option { position: relative; z-index: 1; width: 100%; height: 36px; padding: 0 12px; border: none; background: transparent; border-radius: 16px; font-size: 14px; line-height: 20px; font-weight: 400; text-align: left; cursor: pointer; display: flex; align-items: center; justify-content: space-between; }
+
+.ds .ds-option:disabled { color: var(--disabledText); cursor: not-allowed; }

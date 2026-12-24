@@ -1,0 +1,16 @@
+/* badge — reference styles; colors from dist/tokens.css */
+.ds .ds-tag { height: 20px; padding: 0 6px; border-radius: 999px; font-size: 12px; line-height: 16px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-variant-numeric: tabular-nums; transition: opacity 120ms ease, filter 120ms ease; }
+
+.ds .ds-tag-x { width: 20px; height: 20px; margin-right: -6px; padding: 0; border: none; background: transparent; color: inherit; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 999px; }
+
+.ds .ds-tagbox { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-height: 40px; padding: 4px; border-radius: 12px; border: 1px solid var(--inputBorder); background: var(--inputBg); cursor: text; transition: border-color 120ms ease, box-shadow 120ms ease; }
+
+.ds .ds-tagbox:focus-within { border-color: var(--focus); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--focus); }
+
+.ds .ds-tagbox.ds-error { border-color: var(--danger); }
+
+.ds .ds-tagbox.ds-disabled { background: var(--disabledBg); border-color: var(--border); cursor: not-allowed; }
+
+.ds .ds-tagbox input { flex: 1 1 80px; min-width: 80px; height: 30px; border: none; outline: none; background: transparent; color: var(--text); font-size: 15px; line-height: 22px; padding: 0 8px; }
+
+.ds .ds-tagbox input:disabled { color: var(--disabledText); cursor: not-allowed; }

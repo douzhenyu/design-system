@@ -1,0 +1,13 @@
+/* code-block — reference styles; colors from dist/tokens.css */
+.ds .ds-code { font-family: var(--font-mono-family); text-transform: none; letter-spacing: 0; font-size: 12px; line-height: 18px; }
+
+.ds .ds-code {
+  border-radius: var(--radius-card); border: 1px solid var(--color-border); background: var(--color-surface);
+  overflow: hidden; font-family: var(--font-mono-family); font-size: 12px; line-height: 18px;
+}
+.ds .ds-code pre { margin: 0; padding: 12px 16px; overflow: auto; color: var(--color-text); text-transform: none; letter-spacing: normal; }
+.ds .ds-code-bar {
+  display: flex; align-items: center; justify-content: space-between; padding: 8px 12px;
+  border-bottom: 1px solid var(--color-border); color: var(--color-textSecondary); font-size: 11px;
+  letter-spacing: 0.12em; text-transform: uppercase; font-family: var(--font-mono-family);
+}

@@ -1,0 +1,10 @@
+/* steps — reference styles; colors from dist/tokens.css */
+.ds .ds-step-btn { background: none; border: none; padding: 0; font: inherit; color: inherit; text-align: left; cursor: default; border-radius: 4px; }
+
+.ds .ds-step-btn.ds-clickable { cursor: pointer; }
+
+.ds .ds-steps { display: flex; flex-direction: column; gap: 12px; }
+.ds .ds-step { display: flex; align-items: flex-start; gap: 12px; }
+.ds .ds-step-body { flex: 1; min-width: 0; }
+.ds .ds-step-title { font-size: 14px; line-height: 20px; color: var(--color-text); }
+.ds .ds-step-desc { font-size: 12px; line-height: 16px; color: var(--color-textSecondary); margin-top: 2px; }

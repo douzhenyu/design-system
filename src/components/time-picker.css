@@ -1,0 +1,10 @@
+/* time-picker — reference styles; colors from dist/tokens.css */
+.ds .ds-time-cols { display: flex; gap: var(--space-1); }
+.ds .ds-time-col { display: flex; flex-direction: column; gap: 2px; max-height: 192px; overflow: auto; padding: 4px; border-radius: 16px; }
+.ds .ds-time-opt {
+  height: 32px; padding: 0 12px; border: none; border-radius: 16px; background: transparent;
+  color: var(--color-text); font-size: 14px; font-variant-numeric: tabular-nums; cursor: pointer;
+  display: flex; align-items: center; gap: 8px; text-align: left;
+}
+.ds .ds-time-opt[aria-selected="true"] { background: var(--color-selected); }
+.ds .ds-time-opt:disabled { color: var(--color-disabledText); cursor: not-allowed; }

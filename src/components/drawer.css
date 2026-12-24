@@ -1,0 +1,15 @@
+/* drawer — reference styles; colors from dist/tokens.css */
+.ds .ds-drawer-host {
+  position: relative; height: 320px; border-radius: var(--radius-card); overflow: hidden;
+  background: var(--color-surface); border: 1px solid var(--color-border); padding: 16px;
+}
+.ds .ds-drawer {
+  position: absolute; background: var(--color-surface); color: var(--color-text); padding: 16px;
+  transition: transform 240ms ease-out, opacity var(--motion-exit-durationMs) ease;
+}
+.ds .ds-drawer-right { top: 0; right: 0; bottom: 0; width: min(280px, 80%); border-radius: 20px 0 0 20px; border-left: 1px solid var(--color-border); }
+.ds .ds-drawer-bottom { left: 0; right: 0; bottom: 0; border-radius: 20px 20px 0 0; border-top: 1px solid var(--color-border); }
+.ds .ds-drawer[data-open="false"].ds-drawer-right { transform: translateX(100%); }
+.ds .ds-drawer[data-open="false"].ds-drawer-bottom { transform: translateY(100%); }
+.ds.ds-reduced .ds-drawer { transition: opacity 150ms ease; transform: none !important; }
+.ds.ds-reduced .ds-drawer[data-open="false"] { opacity: 0; }

@@ -1,0 +1,6 @@
+/* empty-state — reference styles; colors from dist/tokens.css */
+.ds .ds-empty {
+  min-height: 208px; border-radius: var(--radius-card); background: var(--color-surface);
+  border: 1px solid var(--color-border); display: flex; align-items: center; justify-content: center;
+  padding: 24px 16px; text-align: center; flex-direction: column;
+}

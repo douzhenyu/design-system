@@ -1,0 +1,4 @@
+/* navigation — reference styles; colors from dist/tokens.css */
+.ds .ds-nav-item { position: relative; z-index: 1; height: 32px; padding: 0 14px; border: none; background: transparent; border-radius: 999px; font-size: 14px; line-height: 20px; font-weight: 400; cursor: pointer; transition: color 220ms ease-in-out; }
+
+.ds.ds-reduced .ds-nav-item { transition: color 150ms ease; }

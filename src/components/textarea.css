@@ -1,0 +1,22 @@
+/* textarea — reference styles; colors from dist/tokens.css */
+.ds .ds-textarea { display: block; width: 100%; min-height: 66px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--inputBorder); background: var(--inputBg); color: var(--text); font-size: 15px; line-height: 22px; outline: none; resize: vertical; transition: border-color 120ms ease, box-shadow 120ms ease; }
+
+.ds .ds-textarea:focus { border-color: var(--focus); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--focus); }
+
+.ds .ds-textarea.ds-error { border-color: var(--danger); }
+
+.ds .ds-textarea.ds-error:focus { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--danger); }
+
+.ds .ds-textarea:disabled { background: var(--disabledBg); color: var(--disabledText); border-color: var(--border); cursor: not-allowed; resize: none; box-shadow: none; }
+
+.ds .ds-textarea[readonly] { background: var(--surfaceMuted); }
+
+.ds .ds-textarea {
+  width: 100%; min-height: 88px; padding: 10px 12px; border-radius: var(--radius-input);
+  border: 1px solid var(--color-inputBorder); background: var(--color-surface); color: var(--color-text);
+  font-size: var(--font-size-body-size); line-height: var(--font-size-body-lineHeight);
+  outline: none; resize: vertical; transition: border-color var(--motion-hover-durationMs) ease;
+}
+.ds .ds-textarea:focus { border-color: var(--color-focus); box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--color-focus); }
+.ds .ds-textarea:disabled { background: var(--color-disabledBg); color: var(--color-disabledText); cursor: not-allowed; }
+.ds .ds-textarea.ds-error { border-color: var(--color-danger); }

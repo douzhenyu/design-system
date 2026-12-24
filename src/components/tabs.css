@@ -1,0 +1,4 @@
+/* tabs — reference styles; colors from dist/tokens.css */
+.ds .ds-tab { position: relative; height: 36px; padding: 0 12px; border: none; background: transparent; border-radius: 8px; font-size: 14px; line-height: 20px; font-weight: 400; cursor: pointer; transition: color 120ms ease; }
+
+.ds .ds-tab:disabled { cursor: not-allowed; }

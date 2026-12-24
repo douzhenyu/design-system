@@ -1,0 +1,12 @@
+/* message-bubble — reference styles; colors from dist/tokens.css */
+.ds .ds-msg-act { opacity: 0; transition: opacity 120ms ease; }
+
+.ds .ds-msg:hover .ds-msg-act, .ds .ds-msg:focus-within .ds-msg-act { opacity: 1; }
+
+.ds .ds-msg { display: flex; gap: 8px; align-items: flex-end; max-width: 520px; }
+.ds .ds-msg-user { flex-direction: row-reverse; margin-left: auto; }
+.ds .ds-bubble {
+  padding: 10px 12px; border-radius: 16px; background: var(--color-surfaceMuted); color: var(--color-text);
+  font-size: 15px; line-height: 22px; max-width: 100%;
+}
+.ds .ds-msg-user .ds-bubble { background: var(--color-primary); color: var(--color-onPrimary); }

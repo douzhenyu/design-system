@@ -1,0 +1,20 @@
+/* command-palette — reference styles; colors from dist/tokens.css */
+.ds .ds-cmd { position: relative; z-index: 1; width: 100%; height: 36px; padding: 0 12px; border: none; border-radius: 16px; background: transparent; color: var(--text); font-size: 14px; line-height: 20px; display: flex; align-items: center; gap: 8px; cursor: pointer; text-align: left; }
+
+.ds .ds-cmd:disabled { color: var(--disabledText); cursor: not-allowed; }
+
+.ds .ds-cmd-panel {
+  border-radius: var(--radius-card); border: 1px solid var(--color-border); background: var(--color-surface);
+  overflow: hidden; display: flex; flex-direction: column; max-height: 360px;
+}
+.ds .ds-cmd-panel input {
+  height: 44px; padding: 0 16px; border: none; border-bottom: 1px solid var(--color-border);
+  background: transparent; color: var(--color-text); font-size: 15px; outline: none;
+}
+.ds .ds-cmd {
+  width: 100%; height: 36px; padding: 0 12px; border: none; border-radius: 16px;
+  background: transparent; color: var(--color-text); font-size: 14px; text-align: left; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.ds .ds-cmd[aria-selected="true"], .ds .ds-cmd:hover:not(:disabled) { background: var(--color-selected); }
+.ds .ds-cmd:disabled { color: var(--color-disabledText); cursor: not-allowed; }

@@ -1,0 +1,10 @@
+/* dialog — reference styles; colors from dist/tokens.css */
+.ds .ds-backdrop {
+  position: absolute; inset: 0; background: rgba(0,0,0,0.32);
+  transition: opacity var(--motion-exit-durationMs) ease;
+}
+.ds .ds-dialog {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: min(400px, calc(100% - 32px)); padding: 16px; border-radius: var(--radius-dialog);
+  background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-border);
+}

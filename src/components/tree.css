@@ -1,0 +1,13 @@
+/* tree — reference styles; colors from dist/tokens.css */
+.ds .ds-tree-node { position: relative; z-index: 1; height: 32px; border-radius: 12px; display: flex; align-items: center; gap: 8px; padding: 0 8px; font-size: 14px; line-height: 20px; font-weight: 400; cursor: pointer; background: transparent; border: none; width: 100%; text-align: left; color: var(--text); }
+
+.ds .ds-tree-node:hover:not([aria-disabled="true"]):not([aria-selected="true"]) { background: var(--surfaceMuted); }
+
+.ds .ds-tree { display: flex; flex-direction: column; gap: 2px; }
+.ds .ds-tree-row {
+  display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px; border-radius: 8px;
+  border: none; background: transparent; color: var(--color-text); font-size: 14px; cursor: pointer; text-align: left; width: 100%;
+}
+.ds .ds-tree-row:hover { background: var(--color-surfaceMuted); }
+.ds .ds-tree-row[aria-selected="true"] { background: var(--color-selected); }
+.ds .ds-tree-children { padding-left: 20px; display: flex; flex-direction: column; gap: 2px; }

@@ -10,11 +10,40 @@
 
 颜色仍可以配置，但默认外观是方向 K。原来的 `blue`、`teal`、`ink` 已删除，被 K 取代。
 
+## 怎么在工具里引用
+
+仓库里的 `src/components/` 和 `examples/` 是**网页参照实现**：用原生 HTML / CSS / JS，不依赖 React 或 Vue。规范本身仍然不绑定平台。如果你的工具不是网页，把这里当作对照标准，在目标平台按同样的 token 和状态去实现。
+
+1. 改 `tokens/base.json` 或 `tokens/themes.json` 后，在仓库根目录运行：
+
+```bash
+node scripts/build-tokens.mjs
+```
+
+会生成（并应提交）`dist/tokens.css` 和 `dist/tokens.js`。不要手改 `dist/`。
+
+2. 在网页工具里引入：
+
+```html
+<link rel="stylesheet" href="path/to/design-system/dist/tokens.css" />
+<link rel="stylesheet" href="path/to/design-system/src/components/index.css" />
+```
+
+深色是默认（`:root`）。浅色给根节点加 `data-theme="light"`。减少动态效果时，给宿主加 class `ds-reduced`（或跟随系统 `prefers-reduced-motion`）。
+
+3. 组件 class 以 `ds-` 开头，例如 `ds-btn ds-btn-primary`。交互脚本在同名的 `.js` 里（如 `slider.js`、`drawer.js`），按需用 ES module 引入。
+
+4. 本地预览：用任意静态服务器打开 `examples/index.html`，或直接用浏览器打开该文件。页内可切换深色 / 浅色和减少动态。
+
 ## 文件
 
 - `tokens/base.json`：固定数值，包括字体、间距、圆角、焦点描边、动效、文字提示延时、灯带、呼吸光晕
 - `tokens/themes.json`：颜色配置。`dark` 和 `light` 两套方向 K，默认 `dark`
 - `components/`：44 个组件的状态，以及什么时候用、什么时候不用
+- `scripts/build-tokens.mjs`：从 JSON 生成 `dist/tokens.css` 与 `dist/tokens.js`
+- `dist/tokens.css` / `dist/tokens.js`：代码可直接读取的 token（由脚本生成，勿手改）
+- `src/components/`：网页参照实现（每组件一个 CSS，有交互的另有 JS）
+- `examples/index.html`：44 个组件的本地预览，可切换深色 / 浅色
 
 ## 组件
 

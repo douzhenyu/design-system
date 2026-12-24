@@ -1,0 +1,8 @@
+/* toast — reference styles; colors from dist/tokens.css */
+.ds .ds-toast-x { border: none; background: transparent; font-size: 12px; line-height: 16px; font-weight: 400; cursor: pointer; padding: 2px 4px; border-radius: 999px; }
+
+.ds .ds-toast {
+  display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px;
+  border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-text);
+  border: 1px solid var(--color-border); box-shadow: 0 8px 24px rgba(0,0,0,0.24); font-size: 14px;
+}

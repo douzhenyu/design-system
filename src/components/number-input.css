@@ -1,0 +1,14 @@
+/* number-input — reference styles; colors from dist/tokens.css */
+.ds .ds-numfield {
+  display: inline-flex; align-items: stretch; height: 40px; border-radius: var(--radius-input);
+  border: 1px solid var(--color-inputBorder); background: var(--color-surface); overflow: hidden;
+}
+.ds .ds-numfield input {
+  width: 72px; border: none; outline: none; background: transparent; color: var(--color-text);
+  text-align: center; font-size: var(--font-size-body-size); font-variant-numeric: tabular-nums;
+}
+.ds .ds-numfield button {
+  width: 36px; border: none; background: transparent; color: var(--color-textSecondary); cursor: pointer;
+}
+.ds .ds-numfield button:hover:not(:disabled) { background: var(--color-surfaceMuted); color: var(--color-text); }
+.ds .ds-numfield button:disabled { color: var(--color-disabledText); cursor: not-allowed; }

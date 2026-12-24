@@ -1,0 +1,20 @@
+/* date-picker — reference styles; colors from dist/tokens.css */
+.ds .ds-date-trigger, .ds .ds-time-trigger {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 8px;
+  height: 40px; min-width: 180px; padding: 0 12px; border-radius: var(--radius-input);
+  border: 1px solid var(--color-inputBorder); background: var(--color-surface); color: var(--color-text);
+  font-size: var(--font-size-label-size); cursor: pointer;
+}
+.ds .ds-date-panel, .ds .ds-time-panel {
+  margin-top: 8px; padding: var(--space-1); border-radius: var(--radius-card);
+  border: 1px solid var(--color-border); background: var(--color-surface);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.24);
+}
+.ds .ds-date-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.ds .ds-date-cell {
+  height: 32px; border: none; border-radius: 8px; background: transparent; color: var(--color-text);
+  font-size: 14px; cursor: pointer;
+}
+.ds .ds-date-cell:hover:not(:disabled) { background: var(--color-surfaceMuted); }
+.ds .ds-date-cell[aria-selected="true"] { background: var(--color-selected); }
+.ds .ds-date-cell:disabled { color: var(--color-disabledText); cursor: not-allowed; }

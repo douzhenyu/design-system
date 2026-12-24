@@ -1,0 +1,42 @@
+/* Examples page layout only — not part of the design system */
+html, body { margin: 0; min-height: 100%; }
+body.ds { background: var(--color-bg); color: var(--color-text); }
+.ex-top {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+  padding: 24px 32px 16px; border-bottom: 1px solid var(--color-border);
+  position: sticky; top: 0; z-index: 50; background: var(--color-bg);
+}
+.ex-top h1 { margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; }
+.ex-top p { margin: 4px 0 0; font-size: 13px; color: var(--color-textSecondary); }
+.ex-controls { display: flex; gap: 16px; align-items: center; font-size: 14px; }
+.ex-controls label { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+.ex-nav {
+  display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 32px;
+  border-bottom: 1px solid var(--color-border);
+}
+.ex-nav a {
+  color: var(--color-textSecondary); text-decoration: none; font-size: 13px;
+  padding: 6px 10px; border-radius: 999px;
+}
+.ex-nav a:hover { background: var(--color-surfaceMuted); color: var(--color-text); }
+.ex-main { padding: 24px 32px 64px; max-width: 1100px; }
+.ex-group { margin-bottom: 40px; }
+.ex-group h2 { margin: 0 0 16px; font-size: 16px; font-weight: 600; }
+.ex-panel {
+  margin-bottom: 16px; border: 1px solid var(--color-border); border-radius: 20px;
+  background: var(--color-surface); overflow: hidden;
+}
+.ex-panel-h {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  padding: 12px 16px; border-bottom: 1px solid var(--color-border);
+}
+.ex-panel-h h3 { margin: 0; font-size: 14px; font-weight: 600; }
+.ex-panel-h code { font-size: 12px; color: var(--color-textSecondary); }
+.ex-panel-b { padding: 16px; }
+.ex-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ex-col { display: flex; flex-direction: column; gap: 12px; }
+.ex-field { display: block; max-width: 320px; }
+.ex-field > span { display: block; font-size: 14px; margin-bottom: 4px; }
+.ex-hint { height: 16px; margin-top: 4px; font-size: 12px; }
+.ex-check { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px; }
+.ex-stage { background: var(--color-surface); }

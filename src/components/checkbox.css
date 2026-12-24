@@ -1,0 +1,8 @@
+/* checkbox — reference styles; colors from dist/tokens.css */
+.ds .ds-check { width: 18px; height: 18px; padding: 0; border-radius: 6px; border: 1.5px solid var(--controlBorder); background: var(--surface); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex: none; transition: border-color 120ms ease, background-color 120ms ease; }
+
+.ds .ds-check:hover:not(:disabled) { border-color: var(--primary); }
+
+.ds .ds-check[aria-checked="true"], .ds .ds-check[aria-checked="mixed"] { background: var(--primary); border-color: var(--primary); }
+
+.ds .ds-check:disabled { background: var(--disabledBg); border-color: var(--disabledText); cursor: not-allowed; }

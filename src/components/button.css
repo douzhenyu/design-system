@@ -1,0 +1,34 @@
+/* button — reference styles; colors from dist/tokens.css */
+.ds .ds-btn { height: 36px; padding: 0 16px; border-radius: 999px; border: none; font-size: 14px; line-height: 20px; font-weight: 400; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; transition: background-color 120ms ease, color 120ms ease, transform 120ms ease; }
+
+.ds .ds-btn-primary { background: var(--primary); color: var(--onPrimary); }
+
+.ds .ds-btn-primary:hover:not(:disabled) { background: var(--primaryPressed); }
+
+.ds .ds-btn-primary:active:not(:disabled) { background: var(--primaryPressed); transform: scale(0.96); }
+
+.ds .ds-btn-secondary { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--controlBorder); }
+
+.ds .ds-btn-secondary:hover:not(:disabled) { background: var(--surfaceMuted); }
+
+.ds .ds-btn-secondary:active:not(:disabled) { transform: scale(0.96); }
+
+.ds .ds-btn-danger { background: transparent; color: var(--danger); box-shadow: inset 0 0 0 1px var(--danger); }
+
+.ds .ds-btn-danger:active:not(:disabled) { transform: scale(0.96); }
+
+.ds .ds-btn:disabled { background: var(--disabledBg); color: var(--disabledText); box-shadow: none; cursor: not-allowed; transform: none; }
+
+.ds .ds-btn-loading:disabled { cursor: progress; }
+
+.ds .ds-force-hover.ds-btn-primary { background: var(--primaryPressed); }
+
+.ds .ds-force-press.ds-btn-primary { background: var(--primaryPressed); transform: scale(0.96); }
+
+.ds.ds-reduced .ds-btn { transition: background-color 150ms ease, color 150ms ease; }
+
+.ds.ds-reduced .ds-btn:active:not(:disabled), .ds.ds-reduced .ds-force-press.ds-btn-primary { transform: none; }
+
+.ds .ds-spin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--onPrimary) 40%, transparent); border-top-color: var(--onPrimary); animation: ds-spin 700ms linear infinite; }
+
+.ds.ds-reduced .ds-spin { animation: none; border-top-color: color-mix(in srgb, var(--onPrimary) 40%, transparent); }

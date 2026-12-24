@@ -1,0 +1,11 @@
+/* tag-input — reference styles; colors from dist/tokens.css */
+.ds .ds-taginput {
+  display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; min-height: 40px;
+  padding: 4px 8px; border-radius: var(--radius-input); border: 1px solid var(--color-inputBorder);
+  background: var(--color-surface);
+}
+.ds .ds-taginput:focus-within { border-color: var(--color-focus); box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--color-focus); }
+.ds .ds-taginput input {
+  flex: 1; min-width: 80px; border: none; outline: none; background: transparent;
+  color: var(--color-text); font-size: var(--font-size-label-size); height: 28px;
+}

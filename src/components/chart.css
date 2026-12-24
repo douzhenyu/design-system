@@ -1,0 +1,10 @@
+/* chart — reference styles; colors from dist/tokens.css */
+.ds .ds-chart {
+  border-radius: var(--radius-card); border: 1px solid var(--color-border); background: var(--color-surface);
+  padding: 16px;
+}
+.ds .ds-chart-bars { display: flex; align-items: flex-end; gap: 8px; height: 120px; }
+.ds .ds-chart-bar {
+  flex: 1; border-radius: 6px 6px 0 0; background: var(--color-primary); min-width: 12px;
+  transition: height var(--motion-move-durationMs) var(--motion-move-easing);
+}

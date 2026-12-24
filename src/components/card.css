@@ -1,0 +1,9 @@
+/* card — reference styles; colors from dist/tokens.css */
+.ds .ds-card {
+  display: block; width: 100%; text-align: left; padding: var(--space-3);
+  border-radius: var(--radius-card); border: 1px solid var(--color-border);
+  background: var(--color-surface); color: var(--color-text); cursor: pointer;
+  transition: background-color var(--motion-hover-durationMs) ease, border-color var(--motion-hover-durationMs) ease;
+}
+.ds .ds-card:hover { background: var(--color-surfaceMuted); }
+.ds .ds-card[aria-pressed="true"], .ds .ds-card.ds-selected { background: var(--color-selected); }

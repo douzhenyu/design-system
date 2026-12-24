@@ -1,0 +1,7 @@
+/* notification — reference styles; colors from dist/tokens.css */
+.ds .ds-notif {
+  display: flex; gap: 12px; padding: 12px; border-radius: var(--radius-card);
+  border: 1px solid var(--color-border); background: var(--color-surface); max-width: 360px;
+}
+.ds .ds-notif-title { font-size: 14px; line-height: 20px; font-weight: 600; }
+.ds .ds-notif-body { font-size: 13px; line-height: 18px; color: var(--color-textSecondary); margin-top: 4px; }

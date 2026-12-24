@@ -1,0 +1,6 @@
+/* approval-card — reference styles; colors from dist/tokens.css */
+.ds .ds-approval {
+  border-radius: var(--radius-card); border: 1px solid var(--color-border);
+  background: var(--color-surface); padding: 16px; max-width: 420px;
+}
+.ds .ds-approval-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }

@@ -1,6 +1,9 @@
 {
   "default": "dark",
-  "modes": ["dark", "light"],
+  "modes": [
+    "dark",
+    "light"
+  ],
   "note": "方向 K · 灯带状态，只有 dark 和 light 两套。原 blue、teal、ink 已删除，被方向 K 取代。颜色仍可配置：可以在这两套之外新增主题，但新主题要保留 K 的规则，即黑白灰为主，颜色只用于状态（绿 = 成功、完成、在线；蓝 = 进行中、同步、信息；红 = 错误、警示、录制、危险），只有彩色的点和彩色状态组件发光并呼吸。",
   "themes": {
     "dark": {
@@ -40,7 +43,6 @@
       "glow.ledOn": "0 0 6px rgba(255, 255, 255, 0.55)",
       "glow.alertDot": {
         "color": "#FF3B30",
-        "spread": "radial-gradient，中心不透明约 95%，35% 处约 55%，70% 处透明",
         "spreadMin": 1.6,
         "spreadMax": 3.2,
         "opacityMin": 0.35,
@@ -48,7 +50,21 @@
         "reducedMotion": {
           "spread": 2.4,
           "opacity": 0.6
-        }
+        },
+        "spreadStops": [
+          {
+            "offset": 0,
+            "opacity": 0.95
+          },
+          {
+            "offset": 0.35,
+            "opacity": 0.55
+          },
+          {
+            "offset": 0.7,
+            "opacity": 0
+          }
+        ]
       },
       "glow.alertComponent": {
         "shadow": "0 0 0 2px rgba(255, 59, 48, 0.18), 0 0 14px 3px rgba(255, 59, 48, 0.55)",
@@ -60,7 +76,6 @@
       },
       "glow.successDot": {
         "color": "#30D158",
-        "spread": "radial-gradient，中心不透明约 95%，35% 处约 55%，70% 处透明",
         "spreadMin": 1.6,
         "spreadMax": 3.2,
         "opacityMin": 0.35,
@@ -68,7 +83,21 @@
         "reducedMotion": {
           "spread": 2.4,
           "opacity": 0.6
-        }
+        },
+        "spreadStops": [
+          {
+            "offset": 0,
+            "opacity": 0.95
+          },
+          {
+            "offset": 0.35,
+            "opacity": 0.55
+          },
+          {
+            "offset": 0.7,
+            "opacity": 0
+          }
+        ]
       },
       "glow.successComponent": {
         "shadow": "0 0 0 2px rgba(48, 209, 88, 0.18), 0 0 14px 3px rgba(48, 209, 88, 0.55)",
@@ -80,7 +109,6 @@
       },
       "glow.infoDot": {
         "color": "#0A84FF",
-        "spread": "radial-gradient，中心不透明约 95%，35% 处约 55%，70% 处透明",
         "spreadMin": 1.6,
         "spreadMax": 3.2,
         "opacityMin": 0.35,
@@ -88,7 +116,21 @@
         "reducedMotion": {
           "spread": 2.4,
           "opacity": 0.6
-        }
+        },
+        "spreadStops": [
+          {
+            "offset": 0,
+            "opacity": 0.95
+          },
+          {
+            "offset": 0.35,
+            "opacity": 0.55
+          },
+          {
+            "offset": 0.7,
+            "opacity": 0
+          }
+        ]
       },
       "glow.infoComponent": {
         "shadow": "0 0 0 2px rgba(10, 132, 255, 0.18), 0 0 14px 3px rgba(10, 132, 255, 0.55)",
@@ -136,7 +178,6 @@
       "glow.ledOn": "none",
       "glow.alertDot": {
         "color": "#D71921",
-        "spread": "radial-gradient，中心不透明约 85%，35% 处约 45%，70% 处透明",
         "spreadMin": 1.6,
         "spreadMax": 3.4,
         "opacityMin": 0.3,
@@ -144,7 +185,21 @@
         "reducedMotion": {
           "spread": 2.5,
           "opacity": 0.51
-        }
+        },
+        "spreadStops": [
+          {
+            "offset": 0,
+            "opacity": 0.85
+          },
+          {
+            "offset": 0.35,
+            "opacity": 0.45
+          },
+          {
+            "offset": 0.7,
+            "opacity": 0
+          }
+        ]
       },
       "glow.alertComponent": {
         "shadow": "0 0 0 2px rgba(215, 25, 33, 0.12), 0 0 12px 2px rgba(215, 25, 33, 0.38)",
@@ -156,7 +211,6 @@
       },
       "glow.successDot": {
         "color": "#167A36",
-        "spread": "radial-gradient，中心不透明约 85%，35% 处约 45%，70% 处透明",
         "spreadMin": 1.6,
         "spreadMax": 3.4,
         "opacityMin": 0.3,
@@ -164,7 +218,21 @@
         "reducedMotion": {
           "spread": 2.5,
           "opacity": 0.51
-        }
+        },
+        "spreadStops": [
+          {
+            "offset": 0,
+            "opacity": 0.85
+          },
+          {
+            "offset": 0.35,
+            "opacity": 0.45
+          },
+          {
+            "offset": 0.7,
+            "opacity": 0
+          }
+        ]
       },
       "glow.successComponent": {
         "shadow": "0 0 0 2px rgba(22, 122, 54, 0.12), 0 0 12px 2px rgba(22, 122, 54, 0.38)",
@@ -176,7 +244,6 @@
       },
       "glow.infoDot": {
         "color": "#0B5FFF",
-        "spread": "radial-gradient，中心不透明约 85%，35% 处约 45%，70% 处透明",
         "spreadMin": 1.6,
         "spreadMax": 3.4,
         "opacityMin": 0.3,
@@ -184,7 +251,21 @@
         "reducedMotion": {
           "spread": 2.5,
           "opacity": 0.51
-        }
+        },
+        "spreadStops": [
+          {
+            "offset": 0,
+            "opacity": 0.85
+          },
+          {
+            "offset": 0.35,
+            "opacity": 0.45
+          },
+          {
+            "offset": 0.7,
+            "opacity": 0
+          }
+        ]
       },
       "glow.infoComponent": {
         "shadow": "0 0 0 2px rgba(11, 95, 255, 0.12), 0 0 12px 2px rgba(11, 95, 255, 0.38)",

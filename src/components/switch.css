@@ -1,0 +1,10 @@
+/* switch — reference styles; colors from dist/tokens.css */
+.ds .ds-switch { width: 44px; height: 24px; padding: 0; border: 1px solid var(--controlBorder); border-radius: 999px; position: relative; cursor: pointer; flex: none; background: var(--border); transition: background-color 220ms ease, filter 120ms ease; }
+
+.ds .ds-switch:hover:not(:disabled) { filter: brightness(0.94); }
+
+.ds .ds-switch[aria-checked="true"] { background: var(--primary); }
+
+.ds .ds-switch:disabled { background: var(--disabledBg); cursor: not-allowed; filter: none; }
+
+.ds.ds-reduced .ds-switch { transition: background-color 150ms ease; }

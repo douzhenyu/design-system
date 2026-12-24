@@ -1,0 +1,8 @@
+/* tooltip — reference styles; colors from dist/tokens.css */
+.ds .ds-tip-btn { width: 36px; height: 36px; border-radius: 8px; }
+
+.ds .ds-tip {
+  position: absolute; z-index: 20; padding: 6px 10px; border-radius: var(--radius-control);
+  background: var(--color-primary); color: var(--color-onPrimary); font-size: 12px; line-height: 16px;
+  white-space: nowrap; pointer-events: none;
+}

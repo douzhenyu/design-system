@@ -1,0 +1,20 @@
+/* upload — reference styles; colors from dist/tokens.css */
+.ds .ds-drop { border-radius: 20px; border: 1px dashed var(--inputBorder); background: var(--surface); padding: 24px; text-align: center; transition: border-color 120ms ease, background-color 120ms ease; }
+
+.ds .ds-drop:hover { border-color: var(--textSecondary); }
+
+.ds .ds-drop.ds-dragover { border-color: var(--focus); background: var(--surfaceMuted); }
+
+.ds .ds-drop.ds-disabled { background: var(--disabledBg); border-color: var(--border); }
+
+.ds .ds-drop {
+  border-radius: var(--radius-card); border: 1px dashed var(--color-inputBorder);
+  background: var(--color-surface); padding: var(--space-5); text-align: center;
+  transition: border-color var(--motion-hover-durationMs) ease, background-color var(--motion-hover-durationMs) ease;
+}
+.ds .ds-drop:hover, .ds .ds-drop.ds-drag { border-color: var(--color-textSecondary); }
+.ds .ds-upload-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.ds .ds-upload-row {
+  display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px;
+  border-radius: 12px; background: var(--color-surfaceMuted); font-size: 14px;
+}
