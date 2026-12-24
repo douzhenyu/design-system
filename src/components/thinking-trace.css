@@ -1,16 +1,11 @@
-/* thinking-trace — reference styles; colors from dist/tokens.css */
-.ds .ds-trace-head { width: 100%; height: 32px; padding: 0 8px; border: none; border-radius: 8px; background: transparent; color: var(--text); font-size: 14px; line-height: 20px; display: flex; align-items: center; gap: 8px; cursor: pointer; text-align: left; transition: background-color 120ms ease; }
-
-.ds .ds-trace-head:hover { background: var(--surfaceMuted); }
-
+/* thinking-trace — reference styles from preview + layout extras */
+.ds .ds-trace {
+  border-radius: 16px; border: 1px solid var(--border); background: var(--surface); padding: 12px;
+  max-width: 520px;
+}
 .ds .ds-trace-head {
-  width: 100%; height: 32px; padding: 0 8px; border: none; border-radius: 8px;
-  background: transparent; color: var(--color-text); font-size: 14px; line-height: 20px;
-  display: flex; align-items: center; gap: 8px; cursor: pointer; text-align: left;
-  transition: background-color var(--motion-hover-durationMs) ease;
+  display: flex; align-items: center; gap: 8px; width: 100%; border: none; background: transparent;
+  color: var(--text); font-size: 14px; cursor: pointer; padding: 0; text-align: left;
 }
-.ds .ds-trace-head:hover { background: var(--color-surfaceMuted); }
-.ds .ds-trace-body {
-  margin-top: 4px; padding: 8px 12px; border-radius: 12px; background: var(--color-surfaceMuted);
-  color: var(--color-textSecondary); font-size: 13px; line-height: 18px;
-}
+.ds .ds-trace-body { margin-top: 8px; font-size: 13px; line-height: 20px; color: var(--textSecondary); }
+.ds .ds-trace-body[hidden] { display: none !important; }

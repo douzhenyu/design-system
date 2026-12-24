@@ -1,4 +1,4 @@
-/* streaming-text — reference styles; colors from dist/tokens.css */
+/* streaming-text — reference styles from preview + layout extras */
 .ds .ds-caret { display: inline-block; width: 2px; height: 18px; vertical-align: -3px; margin-left: 2px; background: var(--text); animation: ds-caret 1000ms steps(1, end) infinite; }
 
 .ds.ds-reduced .ds-caret { animation: none; opacity: 1; }
@@ -7,11 +7,10 @@
 
 .ds.ds-reduced .ds-fadein { animation: none; }
 
-.ds .ds-stream { font-size: 15px; line-height: 22px; color: var(--color-text); }
-.ds .ds-caret {
-  display: inline-block; width: 2px; height: 1em; margin-left: 2px; background: var(--color-text);
-  vertical-align: text-bottom; animation: ds-caret 1s step-end infinite;
+@keyframes ds-caret { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+@keyframes ds-fadein { from { opacity: 0; } to { opacity: 1; } }
+
+.ds .ds-stream {
+  max-width: 520px; font-size: 15px; line-height: 22px; color: var(--text);
 }
-.ds.ds-reduced .ds-caret { animation: none; opacity: 1; }
-.ds .ds-fadein { animation: ds-fadein 150ms ease-out; }
-.ds.ds-reduced .ds-fadein { animation: none; }

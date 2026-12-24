@@ -1,6 +1,9 @@
-/* approval-card — reference styles; colors from dist/tokens.css */
+/* approval-card — reference styles from preview + layout extras */
 .ds .ds-approval {
-  border-radius: var(--radius-card); border: 1px solid var(--color-border);
-  background: var(--color-surface); padding: 16px; max-width: 420px;
+  max-width: 420px; border-radius: 20px; border: 1px solid var(--border); background: var(--surface);
+  padding: 16px;
 }
-.ds .ds-approval-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.ds .ds-approval-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.ds .ds-approval-title { font-size: 15px; font-weight: 600; }
+.ds .ds-approval-body { font-size: 14px; line-height: 20px; color: var(--textSecondary); }
+.ds .ds-approval-actions { display: flex; gap: 8px; margin-top: 12px; }

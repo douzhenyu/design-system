@@ -1,4 +1,4 @@
-/* button — reference styles; colors from dist/tokens.css */
+/* button — reference styles from preview + layout extras */
 .ds .ds-btn { height: 36px; padding: 0 16px; border-radius: 999px; border: none; font-size: 14px; line-height: 20px; font-weight: 400; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; transition: background-color 120ms ease, color 120ms ease, transform 120ms ease; }
 
 .ds .ds-btn-primary { background: var(--primary); color: var(--onPrimary); }
@@ -32,3 +32,5 @@
 .ds .ds-spin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--onPrimary) 40%, transparent); border-top-color: var(--onPrimary); animation: ds-spin 700ms linear infinite; }
 
 .ds.ds-reduced .ds-spin { animation: none; border-top-color: color-mix(in srgb, var(--onPrimary) 40%, transparent); }
+
+@keyframes ds-spin { to { transform: rotate(360deg); } }

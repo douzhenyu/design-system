@@ -1,12 +1,25 @@
-/* message-bubble — reference styles; colors from dist/tokens.css */
+/* message-bubble — reference styles from preview + layout extras */
 .ds .ds-msg-act { opacity: 0; transition: opacity 120ms ease; }
 
 .ds .ds-msg:hover .ds-msg-act, .ds .ds-msg:focus-within .ds-msg-act { opacity: 1; }
 
-.ds .ds-msg { display: flex; gap: 8px; align-items: flex-end; max-width: 520px; }
+/* Message bubble: radius 20, padding 10/14 per spec. */
+.ds .ds-msg { display: flex; gap: 8px; align-items: flex-start; max-width: 80%; }
+.ds .ds-msg + .ds-msg { margin-top: 4px; }
+.ds .ds-msg.ds-msg-other + .ds-msg-user,
+.ds .ds-msg.ds-msg-user + .ds-msg-other { margin-top: 12px; }
 .ds .ds-msg-user { flex-direction: row-reverse; margin-left: auto; }
-.ds .ds-bubble {
-  padding: 10px 12px; border-radius: 16px; background: var(--color-surfaceMuted); color: var(--color-text);
-  font-size: 15px; line-height: 22px; max-width: 100%;
+.ds .ds-msg-other { margin-right: auto; }
+.ds .ds-msg-system {
+  display: block; max-width: 100%; margin: 8px auto; text-align: center;
+  font-size: 12px; line-height: 16px; color: var(--textSecondary);
 }
-.ds .ds-msg-user .ds-bubble { background: var(--color-primary); color: var(--color-onPrimary); }
+.ds .ds-bubble {
+  padding: 10px 14px; border-radius: 20px; font-size: 15px; line-height: 22px; max-width: 100%;
+}
+.ds .ds-msg-user .ds-bubble { background: var(--primary); color: var(--onPrimary); }
+.ds .ds-msg-other .ds-bubble {
+  background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 1px var(--border);
+}
+.ds .ds-msg-meta { font-size: 12px; line-height: 16px; color: var(--textSecondary); font-variant-numeric: tabular-nums; margin-top: 4px; }
+.ds .ds-msg-side { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: none; min-width: 24px; }

@@ -1,0 +1,590 @@
+import { icon, iconHTML } from "./icons.js";
+import { ledHTML } from "./_shared.js";
+
+function reduced(root) {
+  return document.documentElement.classList.contains("ds-reduced")
+    || root?.closest?.(".ds")?.classList.contains("ds-reduced")
+    || window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+}
+
+/** Sliding pill for nav / segmented / tabs */
+export function mountPillGroup(root, { itemSel, selectedAttr = "aria-selected", pillClass = "ds-nav-pill", onChange } = {}) {
+  let pill = root.querySelector("." + pillClass.split(" ").join("."));
+  if (!pill) {
+    pill = document.createElement("span");
+    pill.className = pillClass;
+    pill.setAttribute("aria-hidden", "true");
+    root.insertBefore(pill, root.firstChild);
+  }
+  const items = () => [...root.querySelectorAll(itemSel)];
+  function layout(animate) {
+    const sel = items().find((el) => el.getAttribute(selectedAttr) === "true") || items()[0];
+    if (!sel) return;
+    const pr = root.getBoundingClientRect();
+    const sr = sel.getBoundingClientRect();
+    const left = sr.left - pr.left;
+    const width = sr.width;
+    if (!animate || reduced(root)) pill.style.transition = "none";
+    else pill.style.transition = "";
+    pill.style.left = left + "px";
+    pill.style.width = width + "px";
+  }
+  items().forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (btn.disabled) return;
+      items().forEach((b) => b.setAttribute(selectedAttr, b === btn ? "true" : "false"));
+      layout(true);
+      onChange?.(btn);
+    });
+  });
+  layout(false);
+  window.addEventListener("resize", () => layout(false));
+  return { layout };
+}
+
+export function mountSwitch(btn) {
+  btn.addEventListener("click", () => {
+    if (btn.disabled) return;
+    const on = btn.getAttribute("aria-checked") === "true";
+    btn.setAttribute("aria-checked", on ? "false" : "true");
+  });
+}
+
+export function mountCheckbox(btn) {
+  btn.addEventListener("click", () => {
+    if (btn.disabled) return;
+    const cur = btn.getAttribute("aria-checked");
+    const next = cur === "true" ? "false" : cur === "mixed" ? "true" : "true";
+    btn.setAttribute("aria-checked", next === "false" ? "false" : "true");
+    btn.innerHTML = next === "true"
+      ? '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.3l2.6 2.6L11 4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+      : "";
+  });
+}
+
+export function mountRadioGroup(root) {
+  const radios = [...root.querySelectorAll(".ds-radio")];
+  radios.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (btn.disabled) return;
+      radios.forEach((r) => r.setAttribute("aria-checked", r === btn ? "true" : "false"));
+    });
+  });
+}
+
+export function mountSelect(root) {
+  const trigger = root.querySelector(".ds-select-trigger");
+  const menu = root.querySelector(".ds-select-menu");
+  if (!trigger || !menu) return;
+  const label = trigger.querySelector("[data-select-label]");
+  function setOpen(v) {
+    trigger.setAttribute("aria-expanded", v ? "true" : "false");
+    menu.hidden = !v;
+  }
+  trigger.addEventListener("click", () => {
+    if (trigger.disabled) return;
+    setOpen(menu.hidden);
+  });
+  menu.querySelectorAll(".ds-option").forEach((opt) => {
+    opt.addEventListener("click", () => {
+      if (opt.disabled) return;
+      menu.querySelectorAll(".ds-option").forEach((o) => o.setAttribute("aria-selected", o === opt ? "true" : "false"));
+      if (label) label.textContent = opt.textContent.trim();
+      setOpen(false);
+    });
+  });
+  document.addEventListener("click", (e) => {
+    if (!root.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setOpen(false);
+  });
+}
+
+export function mountTabs(root) {
+  const tabs = [...root.querySelectorAll('[role="tab"]')];
+  const panels = [...root.querySelectorAll('[role="tabpanel"]')];
+  const list = root.querySelector(".ds-tabs") || root;
+  mountPillGroup(list, {
+    itemSel: '[role="tab"]',
+    selectedAttr: "aria-selected",
+    pillClass: "ds-tab-ink",
+    onChange: (tab) => {
+      const id = tab.getAttribute("aria-controls");
+      panels.forEach((p) => { p.hidden = p.id !== id; });
+    },
+  });
+}
+
+export function mountAccordion(root) {
+  root.querySelectorAll(".ds-acc-item").forEach((item) => {
+    const head = item.querySelector(".ds-acc-head");
+    const panel = item.querySelector(".ds-acc-panel");
+    if (!head || !panel) return;
+    head.addEventListener("click", () => {
+      if (head.disabled) return;
+      const open = head.getAttribute("aria-expanded") === "true";
+      head.setAttribute("aria-expanded", open ? "false" : "true");
+      panel.hidden = open;
+    });
+  });
+}
+
+export function mountTree(root) {
+  root.querySelectorAll("[data-tree-toggle]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const row = btn.closest(".ds-tree-row");
+      const kids = row?.parentElement?.querySelector(":scope > .ds-tree-children");
+      if (!kids) return;
+      const open = !kids.hidden;
+      kids.hidden = open;
+      btn.setAttribute("aria-expanded", open ? "false" : "true");
+      btn.textContent = open ? "▸" : "▾";
+    });
+  });
+  root.querySelectorAll(".ds-tree-node").forEach((node) => {
+    node.addEventListener("click", () => {
+      if (node.getAttribute("aria-disabled") === "true") return;
+      root.querySelectorAll(".ds-tree-node").forEach((n) => n.setAttribute("aria-selected", n === node ? "true" : "false"));
+    });
+  });
+}
+
+export function mountNumberInput(root) {
+  const input = root.querySelector("input");
+  const min = Number(root.getAttribute("data-min") ?? input?.min ?? 0);
+  const max = Number(root.getAttribute("data-max") ?? input?.max ?? 999);
+  const step = Number(root.getAttribute("data-step") ?? input?.step ?? 1);
+  function clamp(v) { return Math.min(max, Math.max(min, v)); }
+  root.querySelector("[data-num-dec]")?.addEventListener("click", () => {
+    if (root.classList.contains("ds-disabled") || input.disabled) return;
+    input.value = String(clamp(Number(input.value || 0) - step));
+  });
+  root.querySelector("[data-num-inc]")?.addEventListener("click", () => {
+    if (root.classList.contains("ds-disabled") || input.disabled) return;
+    input.value = String(clamp(Number(input.value || 0) + step));
+  });
+}
+
+export function mountTagInput(root) {
+  const box = root.classList.contains("ds-tagbox") ? root : root.querySelector(".ds-tagbox");
+  const input = box?.querySelector("input");
+  if (!box || !input) return;
+  function addTag(text) {
+    const t = text.trim();
+    if (!t) return;
+    const tag = document.createElement("span");
+    tag.className = "ds-tag ds-tag-neutral";
+    tag.innerHTML = '<span>' + t + '</span><button type="button" class="ds-tag-x" aria-label="移除">×</button>';
+    tag.querySelector(".ds-tag-x").addEventListener("click", () => tag.remove());
+    box.insertBefore(tag, input);
+    input.value = "";
+  }
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === ",") {
+      e.preventDefault();
+      addTag(input.value.replace(/,/g, ""));
+    } else if (e.key === "Backspace" && !input.value) {
+      const tags = box.querySelectorAll(".ds-tag");
+      tags[tags.length - 1]?.remove();
+    }
+  });
+  box.addEventListener("click", () => input.focus());
+}
+
+export function mountOtp(root) {
+  const inputs = [...root.querySelectorAll(".ds-otp")];
+  const hint = root.querySelector(".ds-otp-hint");
+  let state = "idle";
+  let timer = null;
+  function setState(s, msg) {
+    state = s;
+    inputs.forEach((inp) => {
+      inp.classList.toggle("ds-error", s === "error");
+      // cells themselves never turn green on success
+    });
+    if (!hint) return;
+    hint.className = "ds-otp-hint" + (s === "ok" ? " ds-ok" : s === "error" ? " ds-error" : s === "checking" ? " ds-info" : "");
+    const led = s === "checking" ? "info" : s === "ok" ? "success" : s === "error" ? "alert" : null;
+    hint.innerHTML = (led ? ledHTML(led) : "") + (msg || "");
+  }
+  function verify() {
+    if (inputs.some((i) => !i.value)) return;
+    setState("checking", "正在校验");
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      const code = inputs.map((i) => i.value).join("");
+      if (code === "123456") setState("ok", "验证通过");
+      else setState("error", "验证码不正确，请重新输入");
+    }, 900);
+  }
+  function focusAt(i) { inputs[Math.max(0, Math.min(inputs.length - 1, i))]?.focus(); }
+  inputs.forEach((inp, i) => {
+    inp.addEventListener("focus", () => inp.select());
+    inp.addEventListener("input", () => {
+      const digits = inp.value.replace(/\D/g, "");
+      if (digits.length > 1) {
+        for (let k = 0; k < digits.length && i + k < inputs.length; k++) inputs[i + k].value = digits[k];
+        focusAt(i + digits.length);
+        setState("idle", "输入 6 位验证码，试试 123456");
+        verify();
+        return;
+      }
+      inp.value = digits.slice(-1);
+      setState("idle", "输入 6 位验证码，试试 123456");
+      if (digits) focusAt(i + 1);
+      verify();
+    });
+    inp.addEventListener("keydown", (e) => {
+      if (e.key === "Backspace") {
+        e.preventDefault();
+        if (inp.value) inp.value = "";
+        else if (i > 0) { inputs[i - 1].value = ""; focusAt(i - 1); }
+        setState("idle", "输入 6 位验证码，试试 123456");
+      } else if (e.key === "ArrowLeft") { e.preventDefault(); focusAt(i - 1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); focusAt(i + 1); }
+    });
+  });
+  root.querySelector("[data-otp-clear]")?.addEventListener("click", () => {
+    inputs.forEach((i) => (i.value = ""));
+    setState("idle", "输入 6 位验证码，试试 123456");
+    focusAt(0);
+  });
+}
+
+function monthCells(y, m) {
+  // Monday-first calendar, always 6 rows
+  const first = new Date(y, m, 1);
+  const lead = (first.getDay() + 6) % 7;
+  const start = new Date(y, m, 1 - lead);
+  const cells = [];
+  for (let i = 0; i < 42; i++) {
+    const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+    cells.push({ y: d.getFullYear(), m: d.getMonth(), d: d.getDate(), inMonth: d.getMonth() === m });
+  }
+  return cells;
+}
+function dayKey(c) {
+  return c.y + "-" + String(c.m + 1).padStart(2, "0") + "-" + String(c.d).padStart(2, "0");
+}
+
+export function mountDatePicker(root) {
+  const trigger = root.querySelector(".ds-date-trigger");
+  const panel = root.querySelector(".ds-date-panel");
+  const grid = root.querySelector(".ds-date-grid");
+  const label = root.querySelector(".ds-date-month-label");
+  const valueEl = root.querySelector("[data-date-value]");
+  if (!trigger || !panel || !grid) return;
+  const today = new Date();
+  let ym = { y: today.getFullYear(), m: today.getMonth() };
+  let selected = null;
+  const mode = root.getAttribute("data-mode") || "single";
+  let rangeStart = null, rangeEnd = null;
+
+  function setOpen(v) {
+    trigger.setAttribute("aria-expanded", v ? "true" : "false");
+    panel.hidden = !v;
+  }
+  function render() {
+    label.textContent = ym.y + " 年 " + (ym.m + 1) + " 月";
+    grid.innerHTML = "";
+    monthCells(ym.y, ym.m).forEach((cell) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ds-day ds-focus";
+      btn.textContent = String(cell.d);
+      btn.disabled = !cell.inMonth;
+      const k = dayKey(cell);
+      const isToday = dayKey({ y: today.getFullYear(), m: today.getMonth(), d: today.getDate() }) === k;
+      if (isToday) btn.classList.add("ds-today");
+      let isSel = false, inRange = false;
+      if (mode === "single") isSel = selected && dayKey(selected) === k;
+      else {
+        isSel = (rangeStart && dayKey(rangeStart) === k) || (rangeEnd && dayKey(rangeEnd) === k);
+        if (rangeStart && rangeEnd) {
+          const a = dayKey(rangeStart), b = dayKey(rangeEnd);
+          inRange = k > a && k < b;
+        }
+      }
+      if (isSel) btn.setAttribute("aria-pressed", "true");
+      else btn.setAttribute("aria-pressed", "false");
+      if (inRange) btn.classList.add("ds-in-range");
+      btn.addEventListener("click", () => {
+        if (mode === "single") {
+          selected = cell;
+          if (valueEl) { valueEl.textContent = dayKey(cell); valueEl.classList.remove("ds-ph"); }
+          setOpen(false);
+        } else {
+          if (!rangeStart || (rangeStart && rangeEnd)) { rangeStart = cell; rangeEnd = null; }
+          else {
+            if (dayKey(cell) < dayKey(rangeStart)) { rangeEnd = rangeStart; rangeStart = cell; }
+            else rangeEnd = cell;
+            if (valueEl) {
+              valueEl.textContent = dayKey(rangeStart) + " → " + dayKey(rangeEnd);
+              valueEl.classList.remove("ds-ph");
+            }
+            setOpen(false);
+          }
+        }
+        render();
+      });
+      grid.appendChild(btn);
+    });
+  }
+  trigger.addEventListener("click", () => {
+    if (trigger.disabled) return;
+    setOpen(panel.hidden);
+  });
+  root.querySelector('[data-date-shift="-1"]')?.addEventListener("click", () => {
+    ym = { y: ym.m === 0 ? ym.y - 1 : ym.y, m: ym.m === 0 ? 11 : ym.m - 1 };
+    render();
+  });
+  root.querySelector('[data-date-shift="1"]')?.addEventListener("click", () => {
+    ym = { y: ym.m === 11 ? ym.y + 1 : ym.y, m: ym.m === 11 ? 0 : ym.m + 1 };
+    render();
+  });
+  document.addEventListener("click", (e) => { if (!root.contains(e.target)) setOpen(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+  render();
+}
+
+export function mountTimePicker(root) {
+  const trigger = root.querySelector(".ds-time-trigger");
+  const panel = root.querySelector(".ds-time-panel");
+  const valueEl = root.querySelector("[data-time-value]");
+  if (!trigger || !panel) return;
+  let hour = 14, minute = 30;
+  function setOpen(v) {
+    trigger.setAttribute("aria-expanded", v ? "true" : "false");
+    panel.hidden = !v;
+  }
+  function sync() {
+    const t = String(hour).padStart(2, "0") + ":" + String(minute).padStart(2, "0");
+    if (valueEl) valueEl.textContent = t;
+    panel.querySelectorAll("[data-hour]").forEach((b) => b.setAttribute("aria-selected", Number(b.getAttribute("data-hour")) === hour ? "true" : "false"));
+    panel.querySelectorAll("[data-minute]").forEach((b) => b.setAttribute("aria-selected", Number(b.getAttribute("data-minute")) === minute ? "true" : "false"));
+  }
+  trigger.addEventListener("click", () => { if (!trigger.disabled) setOpen(panel.hidden); });
+  panel.querySelectorAll("[data-hour]").forEach((b) => b.addEventListener("click", () => { hour = Number(b.getAttribute("data-hour")); sync(); }));
+  panel.querySelectorAll("[data-minute]").forEach((b) => b.addEventListener("click", () => { minute = Number(b.getAttribute("data-minute")); sync(); setOpen(false); }));
+  document.addEventListener("click", (e) => { if (!root.contains(e.target)) setOpen(false); });
+  sync();
+}
+
+export function mountCommandPalette(host) {
+  const openBtn = host.querySelector("[data-cmd-open]");
+  const panel = host.querySelector(".ds-cmd-panel");
+  const input = host.querySelector(".ds-cmd-search");
+  const list = host.querySelector(".ds-cmd-list");
+  if (!panel || !list) return;
+  const items = [...list.querySelectorAll(".ds-cmd")];
+  function setOpen(v) {
+    panel.hidden = !v;
+    if (v) { input.value = ""; filter(""); input.focus(); }
+  }
+  function filter(q) {
+    const qq = q.trim().toLowerCase();
+    let first = null;
+    items.forEach((it) => {
+      const show = !qq || it.textContent.toLowerCase().includes(qq);
+      it.hidden = !show;
+      it.setAttribute("aria-selected", "false");
+      if (show && !first) first = it;
+    });
+    if (first) first.setAttribute("aria-selected", "true");
+    const empty = host.querySelector("[data-cmd-empty]");
+    if (empty) empty.hidden = !!first;
+  }
+  openBtn?.addEventListener("click", () => setOpen(true));
+  host.querySelector("[data-cmd-backdrop]")?.addEventListener("click", () => setOpen(false));
+  input?.addEventListener("input", () => filter(input.value));
+  input?.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setOpen(false);
+    if (e.key === "Enter") {
+      const sel = list.querySelector('.ds-cmd[aria-selected="true"]');
+      if (sel) setOpen(false);
+    }
+  });
+  items.forEach((it) => it.addEventListener("click", () => setOpen(false)));
+}
+
+export function mountNotification(root) {
+  const btn = root.querySelector("[data-notif-toggle]");
+  const panel = root.querySelector(".ds-notif-panel");
+  if (!btn || !panel) return;
+  btn.addEventListener("click", () => { panel.hidden = !panel.hidden; });
+  document.addEventListener("click", (e) => { if (!root.contains(e.target)) panel.hidden = true; });
+}
+
+export function mountPopconfirm(root) {
+  const btn = root.querySelector("[data-popconfirm-open]");
+  const panel = root.querySelector(".ds-popconfirm-panel");
+  if (!btn || !panel) return;
+  btn.addEventListener("click", () => { panel.hidden = !panel.hidden; });
+  root.querySelectorAll("[data-popconfirm-close]").forEach((b) => b.addEventListener("click", () => { panel.hidden = true; }));
+  document.addEventListener("click", (e) => { if (!root.contains(e.target)) panel.hidden = true; });
+}
+
+export function mountHoverCard(root) {
+  const panel = root.querySelector(".ds-hovercard-panel");
+  if (!panel) return;
+  let t = null;
+  function show() { clearTimeout(t); panel.hidden = false; }
+  function hide() { t = setTimeout(() => { panel.hidden = true; }, 200); }
+  root.addEventListener("mouseenter", show);
+  root.addEventListener("mouseleave", hide);
+  root.addEventListener("focusin", show);
+  root.addEventListener("focusout", hide);
+}
+
+export function mountUpload(root) {
+  const drop = root.querySelector(".ds-drop");
+  const input = root.querySelector('input[type="file"]');
+  const list = root.querySelector(".ds-upload-list");
+  if (!drop) return;
+  function addFiles(files) {
+    [...files].forEach((f) => {
+      const row = document.createElement("div");
+      row.className = "ds-upload-row";
+      row.innerHTML = ledHTML("info") + "<span>" + f.name + "</span><span class=\"ds-mono\" style=\"margin-left:auto;font-size:11px\">UPLOADING</span>";
+      list?.appendChild(row);
+      setTimeout(() => {
+        row.innerHTML = ledHTML("success") + "<span>" + f.name + "</span><span class=\"ds-mono\" style=\"margin-left:auto;font-size:11px\">DONE</span>";
+      }, 900);
+    });
+  }
+  drop.addEventListener("click", () => input?.click());
+  drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("ds-dragover"); });
+  drop.addEventListener("dragleave", () => drop.classList.remove("ds-dragover"));
+  drop.addEventListener("drop", (e) => {
+    e.preventDefault();
+    drop.classList.remove("ds-dragover");
+    addFiles(e.dataTransfer.files);
+  });
+  input?.addEventListener("change", () => addFiles(input.files || []));
+}
+
+export function mountComposer(root) {
+  const ta = root.querySelector("textarea");
+  const menu = root.querySelector(".ds-composer-menu");
+  root.querySelector("[data-composer-more]")?.addEventListener("click", () => {
+    if (menu) menu.hidden = !menu.hidden;
+  });
+  document.addEventListener("click", (e) => {
+    if (menu && !root.contains(e.target)) menu.hidden = true;
+  });
+  ta?.addEventListener("input", () => {
+    ta.style.height = "auto";
+    ta.style.height = Math.min(120, ta.scrollHeight) + "px";
+  });
+}
+
+export function mountApproval(root) {
+  const status = root.querySelector("[data-approval-status]");
+  const actions = root.querySelector(".ds-approval-actions");
+  function set(s, text) {
+    if (status) {
+      status.className = "ds-led ds-led-" + s;
+    }
+    const title = root.querySelector("[data-approval-label]");
+    if (title) title.textContent = text;
+    if (actions) actions.hidden = s !== "off";
+  }
+  root.querySelector("[data-approval-ok]")?.addEventListener("click", () => set("success", "已批准"));
+  root.querySelector("[data-approval-no]")?.addEventListener("click", () => set("off", "已拒绝"));
+}
+
+export function mountDialog(stage) {
+  const root = stage.querySelector("[data-dialog-root]");
+  const dialog = stage.querySelector(".ds-dialog");
+  const backdrop = stage.querySelector(".ds-backdrop");
+  function setOpen(v) {
+    if (root) root.hidden = !v;
+    dialog?.setAttribute("data-open", v ? "true" : "false");
+    backdrop?.setAttribute("data-open", v ? "true" : "false");
+  }
+  stage.querySelectorAll("[data-open-dialog]").forEach((b) => b.addEventListener("click", () => setOpen(true)));
+  stage.querySelectorAll("[data-close-dialog]").forEach((b) => b.addEventListener("click", () => setOpen(false)));
+}
+
+export function mountSteps(root) {
+  const titles = ["选择方向", "配置 Tokens", "补齐组件", "发布"];
+  const descs = ["确定视觉方向", "颜色、字体、圆角", "状态与用法", "写入仓库"];
+  let scenario = root.getAttribute("data-scenario") || "running";
+  const mountEl = root.querySelector("[data-steps-mount]");
+  const view = root.querySelector("[data-steps-view]");
+
+  function stateOf(i) {
+    if (scenario === "done") return i === 3 ? "success" : "done";
+    if (i < 2) return "done";
+    if (i === 2) return scenario === "failed" ? "failed" : scenario === "warning" ? "warning" : "active";
+    return "todo";
+  }
+  function ledOf(s) {
+    return s === "done" ? "on" : s === "success" ? "success" : s === "active" ? "info" : s === "failed" ? "alert" : "off";
+  }
+  function render(vertical) {
+    const wrap = document.createElement("div");
+    wrap.className = "ds-steps " + (vertical ? "ds-steps-v" : "ds-steps-h");
+    titles.forEach((t, i) => {
+      const s = stateOf(i);
+      const clickable = s === "done" || s === "success";
+      const next = i < titles.length - 1 ? stateOf(i + 1) : null;
+      const passed = i < titles.length - 1 && (s === "done" || s === "success") && next !== "todo";
+      const step = document.createElement("div");
+      step.className = "ds-step";
+      const rail = document.createElement("div");
+      rail.className = "ds-step-rail";
+      rail.innerHTML = ledHTML(ledOf(s));
+      if (i < titles.length - 1) {
+        const line = document.createElement("span");
+        line.className = "ds-step-line" + (passed ? " ds-passed" : "");
+        line.setAttribute("aria-hidden", "true");
+        rail.appendChild(line);
+      }
+      const body = document.createElement("div");
+      body.className = "ds-step-body";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ds-step-btn ds-focus" + (clickable ? " ds-clickable" : "");
+      btn.innerHTML = '<span class="ds-mono" style="font-size:11px;color:var(--textSecondary);margin-right:6px">0' + (i + 1) + '</span>' +
+        '<span class="ds-step-title' + (s === "todo" ? " ds-todo" : "") + '">' + t + "</span>";
+      if (clickable) btn.addEventListener("click", () => { if (view) view.textContent = "查看：" + t; });
+      const desc = document.createElement("div");
+      desc.className = "ds-step-desc" + (s === "failed" ? " ds-failed" : "");
+      desc.textContent = s === "failed" ? "失败：组件说明缺少状态" : s === "warning" ? "注意：有 2 处待确认" : descs[i];
+      body.appendChild(btn);
+      body.appendChild(desc);
+      step.appendChild(rail);
+      step.appendChild(body);
+      wrap.appendChild(step);
+    });
+    return wrap;
+  }
+  function refresh() {
+    if (!mountEl) return;
+    mountEl.innerHTML = "";
+    const capH = document.createElement("div");
+    capH.className = "ex-caption";
+    capH.textContent = "横向";
+    mountEl.appendChild(capH);
+    mountEl.appendChild(render(false));
+    const capV = document.createElement("div");
+    capV.className = "ex-caption";
+    capV.style.marginTop = "24px";
+    capV.textContent = "纵向";
+    mountEl.appendChild(capV);
+    mountEl.appendChild(render(true));
+  }
+  root.querySelectorAll("[data-steps-scenario]").forEach((b) => {
+    b.addEventListener("click", () => {
+      scenario = b.getAttribute("data-steps-scenario");
+      root.querySelectorAll("[data-steps-scenario]").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+      refresh();
+    });
+  });
+  refresh();
+}
+
+export { icon, iconHTML, reduced };

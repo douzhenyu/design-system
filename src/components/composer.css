@@ -1,4 +1,4 @@
-/* composer — reference styles; colors from dist/tokens.css */
+/* composer — reference styles from preview + layout extras */
 .ds .ds-composer { border-radius: 20px; border: 1px solid var(--inputBorder); background: var(--surface); padding: 12px; transition: border-color 120ms ease, box-shadow 120ms ease; }
 
 .ds .ds-composer:focus-within { border-color: var(--focus); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--focus); }
@@ -17,26 +17,11 @@
 
 .ds.ds-reduced .ds-round:active:not(:disabled) { transform: none; }
 
-.ds .ds-composer {
-  border-radius: var(--radius-card); border: 1px solid var(--color-inputBorder);
-  background: var(--color-surface); padding: 12px;
-  transition: border-color var(--motion-hover-durationMs) ease, box-shadow var(--motion-hover-durationMs) ease;
+.ds .ds-composer-actions { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.ds .ds-composer-menu {
+  position: absolute; z-index: 30; bottom: calc(100% + 8px); left: 0; min-width: 180px;
+  padding: 4px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.24);
 }
-.ds .ds-composer:focus-within {
-  border-color: var(--color-focus);
-  box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--color-focus);
-}
-.ds .ds-composer.ds-error { border-color: var(--color-danger); }
-.ds .ds-composer.ds-disabled { background: var(--color-disabledBg); border-color: var(--color-border); }
-.ds .ds-composer textarea {
-  display: block; width: 100%; border: none; outline: none; resize: none; background: transparent;
-  color: var(--color-text); font-size: 15px; line-height: 22px; padding: 0; overflow-y: auto;
-}
-.ds .ds-composer textarea:disabled { color: var(--color-disabledText); }
-.ds .ds-round {
-  width: 32px; height: 32px; padding: 0; border: none; border-radius: 999px;
-  display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex: none;
-  transition: background-color var(--motion-hover-durationMs) ease, transform var(--motion-press-durationMs) ease;
-}
-.ds .ds-round:active:not(:disabled) { transform: scale(var(--motion-pressScale)); }
-.ds.ds-reduced .ds-round:active:not(:disabled) { transform: none; }
+.ds .ds-composer-menu[hidden] { display: none !important; }
+.ds .ds-composer-wrap { position: relative; max-width: 520px; }

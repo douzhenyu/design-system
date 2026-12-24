@@ -1,4 +1,4 @@
-/* badge — reference styles; colors from dist/tokens.css */
+/* badge — reference styles from preview + layout extras */
 .ds .ds-tag { height: 20px; padding: 0 6px; border-radius: 999px; font-size: 12px; line-height: 16px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-variant-numeric: tabular-nums; transition: opacity 120ms ease, filter 120ms ease; }
 
 .ds .ds-tag-x { width: 20px; height: 20px; margin-right: -6px; padding: 0; border: none; background: transparent; color: inherit; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 999px; }
@@ -14,3 +14,16 @@
 .ds .ds-tagbox input { flex: 1 1 80px; min-width: 80px; height: 30px; border: none; outline: none; background: transparent; color: var(--text); font-size: 15px; line-height: 22px; padding: 0 8px; }
 
 .ds .ds-tagbox input:disabled { color: var(--disabledText); cursor: not-allowed; }
+
+.ds .ds-tag {
+  display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px;
+  border-radius: 999px; font-size: 12px; line-height: 16px;
+}
+.ds .ds-tag-success { background: var(--successSoft); color: var(--successText); }
+.ds .ds-tag-info { background: var(--infoSoft); color: var(--infoText); }
+.ds .ds-tag-danger { background: var(--dangerSoft); color: var(--dangerText); }
+.ds .ds-tag-neutral { background: var(--surfaceMuted); color: var(--textSecondary); }
+.ds .ds-tag-x {
+  width: 16px; height: 16px; border: none; border-radius: 999px; background: transparent;
+  color: inherit; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0;
+}

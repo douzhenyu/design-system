@@ -1,5 +1,8 @@
-/* hover-card — reference styles; colors from dist/tokens.css */
-.ds .ds-hovercard {
-  padding: 12px; border-radius: var(--radius-card); border: 1px solid var(--color-border);
-  background: var(--color-surface); box-shadow: 0 8px 24px rgba(0,0,0,0.24); min-width: 220px;
+/* hover-card — reference styles from preview + layout extras */
+.ds .ds-hovercard { position: relative; display: inline-block; }
+.ds .ds-hovercard-panel {
+  position: absolute; z-index: 40; top: calc(100% + 8px); left: 0; width: 260px;
+  padding: 12px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.24);
 }
+.ds .ds-hovercard-panel[hidden] { display: none !important; }

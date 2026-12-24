@@ -1,4 +1,4 @@
-/* table — reference styles; colors from dist/tokens.css */
+/* table — reference styles from preview + layout extras */
 .ds table { margin-top: 0 !important; }
 
 .ds .ds-tr { transition: background-color 120ms ease; }
@@ -15,20 +15,11 @@
 
 .ds .ds-trace-head:hover { background: var(--surfaceMuted); }
 
-/* Host pages sometimes add margin-top to native table; kill the empty band */
-.ds table { margin-top: 0 !important; border-collapse: collapse; width: 100%; }
-.ds .ds-table-wrap {
-  border-radius: var(--radius-card); border: 1px solid var(--color-border);
-  background: var(--color-surface); overflow: hidden;
+/* Table: no empty band above first header — collapse default spacing. */
+.ds table { width: 100%; border-collapse: collapse; border-spacing: 0; }
+.ds thead th {
+  text-align: left; font-size: 12px; line-height: 16px; font-weight: 400; color: var(--textSecondary);
+  padding: 8px 12px; border-bottom: 1px solid var(--border);
 }
-.ds .ds-table-wrap table { margin-top: 0 !important; }
-.ds th, .ds td {
-  padding: 8px 12px; height: 40px; text-align: left; border-bottom: 1px solid var(--color-border);
-  font-size: 14px; line-height: 20px; vertical-align: middle;
-}
-.ds th { font-size: 12px; line-height: 16px; color: var(--color-textSecondary); font-weight: 400; }
-.ds .ds-tr { transition: background-color var(--motion-hover-durationMs) ease; }
-.ds .ds-tr:hover { background: var(--color-surfaceMuted); }
-.ds .ds-tr[aria-selected='true'] { background: var(--color-selected); }
-.ds .ds-tr .ds-rowact { opacity: 0; transition: opacity var(--motion-hover-durationMs) ease; }
-.ds .ds-tr:hover .ds-rowact, .ds .ds-tr:focus-within .ds-rowact { opacity: 1; }
+.ds tbody td { padding: 10px 12px; font-size: 14px; line-height: 20px; border-bottom: 1px solid var(--border); }
+.ds .ds-tr:hover { background: var(--surfaceMuted); }

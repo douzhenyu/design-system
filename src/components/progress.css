@@ -1,4 +1,4 @@
-/* progress — reference styles; colors from dist/tokens.css */
+/* progress — reference styles from preview + layout extras */
 .ds .ds-skel { background: var(--surfaceMuted); border-radius: 6px; animation: ds-skel 1400ms ease-in-out infinite; }
 
 .ds.ds-reduced .ds-skel { animation: none; }
@@ -6,3 +6,16 @@
 .ds .ds-indet { position: absolute; top: 0; bottom: 0; width: 35%; border-radius: 999px; animation: ds-indet 1400ms cubic-bezier(0.4, 0, 0.2, 1) infinite; }
 
 @keyframes ds-indet { 0% { left: -35%; } 100% { left: 100%; } }
+
+@keyframes ds-skel { 0%, 100% { background: var(--surfaceMuted); } 50% { background: var(--border); } }
+
+.ds .ds-progress-row { display: flex; align-items: center; gap: 8px; }
+.ds .ds-skel {
+  display: block; height: 12px; border-radius: 999px; background: var(--surfaceMuted);
+  position: relative; overflow: hidden;
+}
+
+@keyframes ds-chase {
+  0%, 8.2% { background: var(--ledOn); box-shadow: var(--ledGlow); }
+  8.3%, 100% { background: var(--ledOff); box-shadow: none; }
+}

@@ -1,20 +1,53 @@
-/* date-picker — reference styles; colors from dist/tokens.css */
-.ds .ds-date-trigger, .ds .ds-time-trigger {
+/* date-picker — reference styles from preview + layout extras */
+.ds .ds-day { width: 32px; height: 32px; padding: 0; border: none; border-radius: 999px; background: transparent; color: var(--text); font-size: 13px; font-weight: 300; font-variant-numeric: tabular-nums; cursor: pointer; position: relative; display: inline-flex; align-items: center; justify-content: center; transition: background-color 120ms ease; }
+
+.ds .ds-day:hover:not(:disabled):not([aria-pressed="true"]) { background: var(--surfaceMuted); }
+
+.ds .ds-day:disabled { color: var(--disabledText); cursor: not-allowed; }
+
+/* Date picker layout — day cell base styles live in preview (.ds-day). */
+.ds .ds-date { position: relative; display: inline-block; }
+.ds .ds-date-trigger {
   display: inline-flex; align-items: center; justify-content: space-between; gap: 8px;
-  height: 40px; min-width: 180px; padding: 0 12px; border-radius: var(--radius-input);
-  border: 1px solid var(--color-inputBorder); background: var(--color-surface); color: var(--color-text);
-  font-size: var(--font-size-label-size); cursor: pointer;
+  height: 40px; min-width: 200px; padding: 0 12px; border-radius: var(--radius-input, 12px);
+  border: 1px solid var(--inputBorder); background: var(--inputBg); color: var(--text);
+  font-size: 15px; line-height: 22px; cursor: pointer; font-variant-numeric: tabular-nums;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
 }
-.ds .ds-date-panel, .ds .ds-time-panel {
-  margin-top: 8px; padding: var(--space-1); border-radius: var(--radius-card);
-  border: 1px solid var(--color-border); background: var(--color-surface);
+.ds .ds-date-trigger:hover:not(:disabled) { border-color: var(--textSecondary); }
+.ds .ds-date-trigger[aria-expanded="true"] { border-color: var(--focus); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--focus); }
+.ds .ds-date-trigger.ds-error { border-color: var(--danger); }
+.ds .ds-date-trigger:disabled { background: var(--disabledBg); color: var(--disabledText); cursor: not-allowed; }
+.ds .ds-date-trigger .ds-ph { color: var(--textSecondary); }
+.ds .ds-date-panel {
+  position: absolute; z-index: 40; top: calc(100% + 8px); left: 0;
+  width: calc(7 * 32px + 6 * 4px + 24px); padding: 12px; border-radius: 20px;
+  border: 1px solid var(--border); background: var(--surface);
   box-shadow: 0 8px 24px rgba(0,0,0,0.24);
 }
-.ds .ds-date-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
-.ds .ds-date-cell {
-  height: 32px; border: none; border-radius: 8px; background: transparent; color: var(--color-text);
-  font-size: 14px; cursor: pointer;
+.ds .ds-date-panel[hidden] { display: none !important; }
+.ds .ds-date-month {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;
 }
-.ds .ds-date-cell:hover:not(:disabled) { background: var(--color-surfaceMuted); }
-.ds .ds-date-cell[aria-selected="true"] { background: var(--color-selected); }
-.ds .ds-date-cell:disabled { color: var(--color-disabledText); cursor: not-allowed; }
+.ds .ds-date-month-label {
+  width: 96px; text-align: center; font-size: 14px; line-height: 20px;
+  font-variant-numeric: tabular-nums; color: var(--text);
+}
+.ds .ds-date-week,
+.ds .ds-date-grid {
+  display: grid; grid-template-columns: repeat(7, 32px); gap: 4px;
+}
+.ds .ds-date-week { margin-bottom: 4px; }
+.ds .ds-date-week span {
+  text-align: center; font-size: 12px; line-height: 16px; color: var(--textSecondary);
+}
+.ds .ds-date-grid { min-height: calc(6 * 32px + 5 * 4px); }
+.ds .ds-day[aria-pressed="true"] { background: var(--primary); color: var(--onPrimary); }
+.ds .ds-day.ds-in-range:not([aria-pressed="true"]) { background: var(--selected); color: var(--text); }
+.ds .ds-day.ds-today::after {
+  content: ""; position: absolute; left: 50%; bottom: 3px; transform: translateX(-50%);
+  width: 7px; height: 7px; border-radius: 999px; background: var(--ledOn); box-shadow: var(--ledGlow);
+}
+.ds .ds-day[aria-pressed="true"].ds-today::after { background: var(--onPrimary); box-shadow: none; }
+.ds .ds-date-hint { height: 16px; margin-top: 4px; font-size: 12px; line-height: 16px; color: var(--textSecondary); }
+.ds .ds-date-hint.ds-error { color: var(--dangerText); }

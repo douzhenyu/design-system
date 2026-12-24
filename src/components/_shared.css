@@ -1,96 +1,69 @@
 /* Shared: host, focus, LED, breath glow, reduced motion */
-.ds {
-  font-family: var(--font-family);
-  color: var(--color-text);
-  background: var(--color-bg);
-}
-.ds *, .ds *::before, .ds *::after { box-sizing: border-box; }
-.ds button, .ds input, .ds textarea, .ds select {
-  font-family: var(--font-family);
-  box-sizing: border-box;
-}
+.ds { font-family: Inter, 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; }
+
+.ds button, .ds input { font-family: Inter, 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; box-sizing: border-box; }
+
 .ds button { -webkit-tap-highlight-color: transparent; }
+
 .ds .ds-focus:focus { outline: none; }
-.ds .ds-focus:focus-visible {
-  outline: var(--focusRing-width) solid var(--color-focus);
-  outline-offset: var(--focusRing-offset);
-}
-.ds .ds-force-focus {
-  outline: var(--focusRing-width) solid var(--color-focus);
-  outline-offset: var(--focusRing-offset);
-}
-.ds .ds-mono {
-  font-family: var(--font-mono-family);
-  text-transform: var(--font-mono-transform);
-  letter-spacing: var(--font-mono-letterSpacing);
-  font-weight: 400;
-}
-.ds .ds-num {
-  font-weight: var(--font-numeric-weight);
-  font-variant-numeric: var(--font-numeric-variant);
-}
-.ds .ds-noscroll { scrollbar-width: none; }
-.ds .ds-noscroll::-webkit-scrollbar { display: none; }
 
-.ds .ds-led {
-  position: relative;
-  width: var(--led-dotSize);
-  height: var(--led-dotSize);
-  border-radius: 50%;
-  flex: none;
-  display: inline-block;
-  background: var(--color-ledOff);
-  isolation: isolate;
-}
-.ds .ds-led-on { background: var(--color-ledOn); box-shadow: var(--glow-ledOn); }
-.ds .ds-led-off { background: var(--color-ledOff); box-shadow: none; }
-.ds .ds-led-alert { background: var(--color-ledAlert); }
-.ds .ds-led-success { background: var(--color-ledSuccess); --dotGlow: var(--glow-successDot-gradient); }
-.ds .ds-led-info { background: var(--color-ledInfo); --dotGlow: var(--glow-infoDot-gradient); }
-.ds .ds-led-strip { display: inline-flex; align-items: center; gap: var(--led-gap); }
+.ds .ds-focus:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
-.ds .ds-led-alert::after,
-.ds .ds-led-success::after,
-.ds .ds-led-info::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  z-index: -1;
-  pointer-events: none;
-  background: var(--dotGlow, var(--glow-alertDot-gradient));
-  animation: ds-breath-dot var(--glow-breath-durationMs) var(--glow-breath-easing) infinite;
-  animation-delay: var(--breathDelay, 0ms);
+.ds, .ds * { box-sizing: border-box; }
+
+.ds .ds-led { position: relative; display: inline-block; width: 7px; height: 7px; border-radius: 50%; flex: none; isolation: isolate; }
+
+.ds .ds-led-on { background: var(--ledOn); box-shadow: var(--ledGlow); }
+
+.ds .ds-led-off { background: var(--ledOff); }
+
+.ds .ds-led-alert { background: var(--ledAlert); }
+
+.ds .ds-led-success { background: var(--ledSuccess); --dotGlow: var(--dotGlowSuccess); }
+
+.ds .ds-led-info { background: var(--ledInfo); --dotGlow: var(--dotGlowInfo); }
+
+.ds .ds-led-strip { display: inline-flex; align-items: center; gap: 5px; }
+
+.ds .ds-led-alert::after, .ds .ds-led-success::after, .ds .ds-led-info::after { content: ""; position: absolute; inset: 0; border-radius: 50%; z-index: -1; pointer-events: none; background: var(--dotGlow); animation: ds-breath-dot 2800ms ease-in-out infinite; animation-delay: var(--breathDelay, 0ms); }
+
+@keyframes ds-breath-dot {
+  0%, 100% { opacity: var(--dotOpMin); transform: scale(var(--dotMin)); }
+  50% { opacity: var(--dotOpMax); transform: scale(var(--dotMax)); }
 }
 
 .ds .ds-cglow { position: relative; isolation: isolate; }
-.ds .ds-cglow::after {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  z-index: -1;
-  pointer-events: none;
-  box-shadow: var(--compShadow, var(--glow-alertComponent-shadow));
-  animation: ds-breath-comp var(--glow-breath-durationMs) var(--glow-breath-easing) infinite;
-  animation-delay: var(--breathDelay, 0ms);
-}
-.ds .ds-cglow-success { --compShadow: var(--glow-successComponent-shadow); }
-.ds .ds-cglow-info { --compShadow: var(--glow-infoComponent-shadow); }
 
-.ds.ds-reduced .ds-led-alert::after,
-.ds.ds-reduced .ds-led-success::after,
-.ds.ds-reduced .ds-led-info::after {
-  animation: none;
-  opacity: var(--glow-alertDot-reducedMotion-opacity);
-  transform: scale(var(--glow-alertDot-reducedMotion-spread));
-}
-.ds.ds-reduced .ds-cglow::after {
-  animation: none;
-  opacity: var(--glow-alertComponent-reducedMotion-opacity);
+.ds .ds-cglow::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; z-index: -1; pointer-events: none; box-shadow: var(--compShadow); animation: ds-breath-comp 2800ms ease-in-out infinite; animation-delay: var(--breathDelay, 0ms); }
+
+.ds .ds-cglow-success { --compShadow: var(--compShadowSuccess); }
+
+.ds .ds-cglow-info { --compShadow: var(--compShadowInfo); }
+
+@keyframes ds-breath-comp {
+  0%, 100% { opacity: var(--compOpMin); }
+  50% { opacity: var(--compOpMax); }
 }
 
-@keyframes ds-spin { to { transform: rotate(360deg); } }
-@keyframes ds-indet { 0% { left: -35%; } 100% { left: 100%; } }
-@keyframes ds-caret { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
-@keyframes ds-fadein { from { opacity: 0; } to { opacity: 1; } }
+.ds.ds-reduced .ds-led-alert::after, .ds.ds-reduced .ds-led-success::after, .ds.ds-reduced .ds-led-info::after, .ds.ds-reduced .ds-cglow::after { animation: none; }
+
+.ds.ds-reduced .ds-led-alert::after, .ds.ds-reduced .ds-led-success::after, .ds.ds-reduced .ds-led-info::after { opacity: var(--dotOpMid); transform: scale(var(--dotMid)); }
+
+.ds.ds-reduced .ds-cglow::after { opacity: var(--compOpMid); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ds .ds-led-alert::after, .ds .ds-led-success::after, .ds .ds-led-info::after, .ds .ds-cglow::after { animation: none; }
+  .ds .ds-led-alert::after, .ds .ds-led-success::after, .ds .ds-led-info::after { opacity: var(--dotOpMid); transform: scale(var(--dotMid)); }
+  .ds .ds-cglow::after { opacity: var(--compOpMid); }
+}
+
+.ds .ds-chase .ds-led { background: var(--ledOff); box-shadow: none; animation: ds-chase 1440ms steps(1, end) infinite; }
+
+.ds .ds-mono { font-family: "Space Mono", ui-monospace, monospace; text-transform: uppercase; letter-spacing: 0.12em; }
+
+.ds input::placeholder { color: var(--textSecondary); }
+
+.ds .ds-force-focus { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ds .ds-optlabel { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; color: var(--text); cursor: pointer; }
+.ds .ds-noscroll { scrollbar-width: none; }
+.ds .ds-noscroll::-webkit-scrollbar { display: none; }
