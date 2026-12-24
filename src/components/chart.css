@@ -43,3 +43,14 @@
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
   font-size: 14px; line-height: 20px; color: var(--textSecondary);
 }
+
+/* Colored status points are 7px LEDs and breathe with the shared dot glow. */
+.ds .ds-chart-led {
+  position: absolute; transform: translate(-50%, -50%); pointer-events: none; z-index: 1;
+}
+.ds .ds-chart-led-success { left: 45.3846%; top: 34.7%; }
+.ds .ds-chart-led-alert { left: 71.5385%; top: 25.5%; }
+.ds .ds-chart-dot-success, .ds .ds-chart-dot-alert { fill: transparent; }
+.ds .ds-chart[data-series="b"] .ds-chart-led { visibility: hidden; }
+.ds .ds-chart[data-series="b"] .ds-chart-dot-success,
+.ds .ds-chart[data-series="b"] .ds-chart-dot-alert { fill: var(--ledOff); }
