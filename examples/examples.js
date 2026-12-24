@@ -1,7 +1,7 @@
 import { mountSlider } from "../src/components/slider.js";
 import { mountDrawer } from "../src/components/drawer.js";
 import { mountToolbar } from "../src/components/toolbar.js";
-import { icon } from "../src/components/icons.js";
+import { icon, toggleIconSwap } from "../src/components/icons.js";
 import {
   mountPillGroup, mountSwitch, mountCheckbox, mountRadioGroup, mountSelect, mountTabs,
   mountAccordion, mountTree, mountNumberInput, mountTagInput, mountOtp, mountDatePicker,
@@ -121,6 +121,27 @@ document.querySelectorAll("[data-trace]").forEach((root) => {
 // Toast dismiss
 document.querySelectorAll(".ds-toast-x").forEach((btn) => {
   btn.addEventListener("click", () => btn.closest(".ds-toast")?.remove());
+});
+
+// Icon showcase: bell and folder switch state on click or Enter/Space
+const SWAP_LABEL = { bell: "通知，点击切换关闭状态", "bell-off": "通知已关闭，点击恢复", folder: "文件夹，点击切换打开状态", "folder-open": "文件夹已打开，点击收起" };
+document.querySelectorAll(".ex-icon-swap").forEach((cell) => {
+  const toggle = () => {
+    const svg = cell.querySelector("svg[data-icon]");
+    if (!svg) return;
+    const next = toggleIconSwap(svg);
+    const name = next.getAttribute("data-icon");
+    const text = [...cell.children].find((el) => el.tagName === "SPAN" && !el.className && !el.hasAttribute("data-icon-swap"));
+    if (text) text.textContent = name;
+    const label = cell.querySelector(".ex-icon-label");
+    if (label) label.textContent = { bell: "通知", "bell-off": "通知关闭", folder: "文件夹", "folder-open": "打开的文件夹" }[name] || label.textContent;
+    cell.setAttribute("aria-pressed", name.endsWith("-off") || name.endsWith("-open") ? "true" : "false");
+    cell.setAttribute("aria-label", SWAP_LABEL[name] || name);
+  };
+  cell.addEventListener("click", toggle);
+  cell.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+  });
 });
 
 console.info("[design-system] examples ready");

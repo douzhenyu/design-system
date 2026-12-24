@@ -3,7 +3,7 @@
  * with Kubai's motion layers (data-l) so they play their hover animation.
  * See components/icons.md and src/icons/*.svg.
  */
-import { mountIconMotion } from "./icon-motion.js";
+import { mountIconMotion, swapIcon, toggleIconSwap, ICON_SWAP } from "./icon-motion.js";
 
 const ICONS = {
   "bold": '<g data-l="all"><g data-l="B"><path d="M5 12H13.5A4.5 4.5 0 0 0 13.5 3H5V21H14.5A4.5 4.5 0 0 0 14.5 12H5" pathLength="1"/></g></g>',
@@ -28,16 +28,19 @@ const ICONS = {
   "upload": '<g data-l="all"><g data-l="tray"><path d="M2.75 14.5L2.75 18C2.75 18.862 3.092 19.689 3.702 20.298C4.311 20.908 5.138 21.25 6 21.25L18 21.25C18.862 21.25 19.689 20.908 20.298 20.298C20.908 19.689 21.25 18.862 21.25 18L21.25 14.5" pathLength="1"/></g><g data-l="shaft"><path d="M12 16.2L12 2.75" pathLength="1"/></g><g data-l="head"><path d="M6.5 8.25L12 2.75L17.5 8.25" pathLength="1"/></g></g>',
   "more": '<g data-l="all"><g data-l="d0" data-vc="0"><path d="M2.5 12A1.5 1.5 0 1 1 5.5 12A1.5 1.5 0 1 1 2.5 12Z" fill="currentColor" stroke="none"/></g><g data-l="d1" data-vc="1"><path d="M10.5 12A1.5 1.5 0 1 1 13.5 12A1.5 1.5 0 1 1 10.5 12Z" fill="currentColor" stroke="none"/></g><g data-l="d2" data-vc="2"><path d="M18.5 12A1.5 1.5 0 1 1 21.5 12A1.5 1.5 0 1 1 18.5 12Z" fill="currentColor" stroke="none"/></g></g>',
   "at": '<g data-l="all"><g data-l="ring"><path d="M7.75 12A4.25 4.25 0 1 1 16.25 12A4.25 4.25 0 1 1 7.75 12Z" pathLength="1"/></g><g data-l="tail"><path d="M16.25 7.75V12A3 3 0 0 0 22.25 12A10.25 10.25 0 1 0 17.125 20.877" pathLength="1"/></g></g>',
+  "bell-off": "<defs><mask id=\"bell-off-m0\" maskUnits=\"userSpaceOnUse\" x=\"-6\" y=\"-6\" width=\"36\" height=\"36\"><rect x=\"-6\" y=\"-6\" width=\"36\" height=\"36\" fill=\"#fff\"/><g data-l=\"slash\"><path d=\"M3.03 1.97L22.03 20.97\" fill=\"none\" stroke=\"#000\" stroke-width=\"3\" stroke-linecap=\"round\" pathLength=\"1\"/></g></mask><mask id=\"bell-off-m1\" maskUnits=\"userSpaceOnUse\" x=\"-6\" y=\"-6\" width=\"36\" height=\"36\"><rect x=\"-6\" y=\"-6\" width=\"36\" height=\"36\" fill=\"#fff\"/><g data-l=\"slash\"><path d=\"M3.03 1.97L22.03 20.97\" fill=\"none\" stroke=\"#000\" stroke-width=\"3\" stroke-linecap=\"round\" pathLength=\"1\"/></g></mask><mask id=\"bell-off-m2\" maskUnits=\"userSpaceOnUse\" x=\"-6\" y=\"-6\" width=\"36\" height=\"36\"><rect x=\"-6\" y=\"-6\" width=\"36\" height=\"36\" fill=\"#fff\"/><g data-l=\"slash\"><path d=\"M3.03 1.97L22.03 20.97\" fill=\"none\" stroke=\"#000\" stroke-width=\"3\" stroke-linecap=\"round\" pathLength=\"1\"/></g></mask></defs><g data-l=\"all\"><g mask=\"url(#bell-off-m0)\"><g data-l=\"body\"><path d=\"M5.975 5.967C7.276 4.027 9.489 2.75 12 2.75L12 2.75C16.004 2.75 19.25 5.996 19.25 10L19.25 16M18.1 16L4.75 16L4.75 10C4.75 7.98 5.576 6.154 6.908 4.839\" pathLength=\"1\"/></g></g><g mask=\"url(#bell-off-m1)\"><g data-l=\"rim\"><path d=\"M2.75 16L18.1 16\" pathLength=\"1\"/></g></g><g mask=\"url(#bell-off-m2)\"><g data-l=\"clapper\"><path d=\"M10 19.35C10 19.279 10 19.043 10.146 18.896C10.293 18.75 10.528 18.75 10.6 18.75L13.4 18.75C13.472 18.75 13.707 18.75 13.854 18.896C14 19.043 14 19.279 14 19.35L14 19.75C14 20.855 13.105 21.75 12 21.75L12 21.75C10.895 21.75 10 20.855 10 19.75Z\" fill=\"currentColor\" stroke=\"none\"/></g></g><g data-l=\"slash\"><path d=\"M3.03 3.03L20.97 20.97\" pathLength=\"1\"/></g></g>",
+  "folder-open": "<g data-l=\"all\"><g data-l=\"folder\"><path d=\"M1.75 6.035C1.75 4.679 1.75 3.819 2.285 3.285C2.819 2.75 3.679 2.75 5.035 2.75L7.602 2.75C8.138 2.75 8.521 2.75 8.829 2.898C9.137 3.046 9.376 3.345 9.711 3.763L10.76 5.074C10.983 5.353 11.142 5.553 11.347 5.651C11.553 5.75 11.808 5.75 12.165 5.75L14.975 5.75C16.74 5.75 17.859 5.75 18.554 6.446C19.25 7.141 19.25 8.26 19.25 10.025L19.25 10.75L20.102 10.75C20.989 10.75 21.505 10.75 21.775 11.108C22.045 11.466 21.904 11.963 21.66 12.815L20.043 18.476C19.715 19.621 19.495 20.393 18.927 20.821C18.359 21.25 17.556 21.25 16.365 21.25L8.05 21.25C5.45 21.25 3.8 21.25 2.775 20.225C1.75 19.2 1.75 17.55 1.75 14.95Z\" pathLength=\"1\"/></g><g data-l=\"front\"><path d=\"M19.25 10.75H4.75L2.24 19.536\" pathLength=\"1\"/></g></g>",
 };
 
 let maskSeq = 0;
 
-// copy uses a mask; give every instance its own mask id so repeated icons on one page stay valid.
+// copy and bell-off use masks; give every instance its own mask ids so repeated icons on one page stay valid.
 function inner(name) {
   const markup = Object.prototype.hasOwnProperty.call(ICONS, name) ? ICONS[name] : ICONS.info;
-  if (!markup.includes('id="copy-m0"')) return markup;
+  if (!/id="(copy|bell-off)-m\d"/.test(markup)) return markup;
   maskSeq += 1;
-  return markup.split("copy-m0").join("ds-copy-m" + maskSeq);
+  return markup.replace(/id="(copy|bell-off)-m(\d)"/g, 'id="ds-$1-m$2-' + maskSeq + '"')
+    .replace(/url\(#(copy|bell-off)-m(\d)\)/g, 'url(#ds-$1-m$2-' + maskSeq + ')');
 }
 
 function key(name) {
@@ -70,6 +73,6 @@ export function iconHTML(name, size = 18) {
   return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="' + key(name) + '" data-variant="outline" data-s="1.5" style="display:block;flex:none;overflow:visible">' + inner(name) + '</svg>';
 }
 
-export { mountIconMotion };
+export { mountIconMotion, swapIcon, toggleIconSwap, ICON_SWAP };
 
 if (typeof document !== "undefined") mountIconMotion();

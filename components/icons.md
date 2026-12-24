@@ -12,7 +12,7 @@
 - 线条不填充（fill 为 none），描边颜色用 `currentColor`，跟随所在文字。
 - 少数图标里的小圆点（info 的点、more 的三个点、calendar 的日期点、bell 的铃舌）按来源画法为实心，填充同样用 `currentColor`。
 
-22 个图标使用 Kubai Line Icons 的线性风格：24×24、线宽 1.5、outline 变体，颜色为 `currentColor`。网页参照文件保持上面的统一写法。SVG 里带有 Kubai 的动效分层（`data-l`），静止时的外观和普通静态 SVG 相同。
+22 个图标和 2 个状态图标（bell-off、folder-open）使用 Kubai Line Icons 的线性风格：24×24、线宽 1.5、outline 变体，颜色为 `currentColor`。网页参照文件保持上面的统一写法。SVG 里带有 Kubai 的动效分层（`data-l`），静止时的外观和普通静态 SVG 相同。
 
 ## 尺寸
 
@@ -37,11 +37,18 @@
 
 ## 图标清单
 
-共 22 个，文件在 `src/icons/<名称>.svg`，网页参照里用 `src/components/icons.js` 的 `icon(名称, 尺寸)` 或 `iconHTML(名称, 尺寸)`。
+共 22 个，另有 2 个状态图标，文件在 `src/icons/<名称>.svg`，网页参照里用 `src/components/icons.js` 的 `icon(名称, 尺寸)` 或 `iconHTML(名称, 尺寸)`。
 
-`src/components/icons.js` 输出的内容和对应的 SVG 文件一致。copy 用到遮罩，同一页面出现多个 copy 时，每个实例会使用各自的遮罩 id。
+`src/components/icons.js` 输出的内容和对应的 SVG 文件一致。copy 和 bell-off 用到遮罩，同一页面出现多个时，每个实例会使用各自的遮罩 id。
 
 bold、italic、underline、undo、redo、copy、trash、check、close、chevron、calendar、clock、folder、search、plus、minus、send、bell、info、upload、more、at。
+
+状态图标只表示对应图标的另一种状态，不单独当作新图标使用：
+
+| 状态图标 | 对应图标 | 含义 |
+| --- | --- | --- |
+| bell-off | bell | 通知已关闭：铃上多一条斜线 |
+| folder-open | folder | 文件夹已打开：前盖向右翻开 |
 
 展开和收起统一用 chevron：默认指向下方，收起时旋转 −90° 指向右侧；折叠面板展开时旋转 180° 指向上方。关闭和移除统一用 close，加减用 plus 和 minus。不要再用 `×`、`+`、`−`、`▾`、`▸` 这类文字符号代替图标。
 
@@ -54,7 +61,7 @@ bold、italic、underline、undo、redo、copy、trash、check、close、chevron
 - 触发范围：指针悬停在图标本身，或悬停在图标所在的控件上（按钮、图标按钮、工具栏按钮、树节点、折叠面板标题、上传区、选择器等），都会播放。图标单独放在展示格里时，悬停展示格也会播放。
 - 减少动态：系统开启“减少动态效果”（`prefers-reduced-motion: reduce`），或页面带 `ds-reduced` 类时，悬停不播放动作，图标保持静止。
 - 动效不改变图标的尺寸、线宽和颜色规则，也不加呼吸光晕。
-- 网页参照：`src/components/kubai-motion.js` 是 Kubai 的动效运行代码（未修改，保留原版权声明），`src/components/icon-motion.js` 保存 22 个图标的动作定义并负责悬停触发。页面加载 `src/components/icons.js` 后自动生效，包括之后动态插入的图标。
+- 网页参照：`src/components/kubai-motion.js` 是 Kubai 的动效运行代码（未修改，保留原版权声明），`src/components/icon-motion.js` 保存各图标的动作定义并负责悬停触发。页面加载 `src/components/icons.js` 后自动生效，包括之后动态插入的图标。
 
 | 图标 | 悬停动作 |
 | --- | --- |
@@ -80,6 +87,19 @@ bold、italic、underline、undo、redo、copy、trash、check、close、chevron
 | upload | 箭头的竖线和箭头重新描画一遍 |
 | more | 三个点依次明暗变化，循环 |
 | at | @ 的内圈和外圈依次描画一遍 |
+| bell-off | 斜线重新描画一遍，铃身随之轻晃 |
+| folder-open | 整体轻轻弹跳 |
+
+## 状态切换
+
+bell 和 folder 有点击切换的状态：bell 与 bell-off 互切，folder 与 folder-open 互切。切换时播放 Kubai Line 的切换过渡：两个状态共有的部分保持不动，变化的部分缩小淡出、再放大淡入，斜线沿自身方向画出或收回。
+
+- bell → bell-off：斜线画出，铃身换成带斜线的样子；过渡结束后铃身绕顶部轻晃一下再回正。
+- bell-off → bell：斜线收回，铃身恢复；过渡结束后铃再摆动一次。
+- folder → folder-open、folder-open → folder：只播放过渡，前盖翻开或合上。
+- 网页参照：`swapIcon(svg, 目标名称)` 把图标切换到目标状态并播放过渡，返回显示新状态的 `<svg>`；`toggleIconSwap(svg)` 切换到对应的另一个状态。两者也从 `src/components/icons.js` 导出。`swapIcon(svg, 目标名称, { animate: false })` 直接切换、不播放过渡。
+- 减少动态：系统开启“减少动态效果”（`prefers-reduced-motion: reduce`），或页面带 `ds-reduced` 类时，直接换成新状态，不播放过渡和后续动作。
+- 用在哪里：树节点的文件夹图标随展开和收起切换，展开时是 folder-open，收起时是 folder；初始状态按节点是否展开直接显示，不播放过渡。bell 与 bell-off 用于表示通知开关这类开关状态。图标展示里，bell 和 folder 两格可以点击或用回车、空格切换，格子带 `aria-pressed` 表示当前状态。
 
 ## 无障碍
 

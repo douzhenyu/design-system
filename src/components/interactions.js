@@ -1,3 +1,4 @@
+import { swapIcon } from "./icon-motion.js";
 import { icon, iconHTML } from "./icons.js";
 import { ledHTML } from "./_shared.js";
 
@@ -130,7 +131,25 @@ export function mountAccordion(root) {
   });
 }
 
+// Directory rows show folder when collapsed and folder-open when expanded.
+function treeFolderIcon(row) {
+  const node = row?.querySelector(":scope > .ds-tree-node");
+  return node?.querySelector(':scope > svg[data-icon^="folder"], :scope > [data-icon-swap] > svg[data-icon^="folder"]') || null;
+}
+
+function swapTreeFolder(row, open, animate = true) {
+  const svg = treeFolderIcon(row);
+  if (!svg) return;
+  const name = svg.getAttribute("data-icon");
+  if (name !== "folder" && name !== "folder-open") return;
+  const want = open ? "folder-open" : "folder";
+  if (name !== want) swapIcon(svg, want, { animate });
+}
+
 export function mountTree(root) {
+  root.querySelectorAll("[data-tree-toggle]").forEach((btn) => {
+    swapTreeFolder(btn.closest(".ds-tree-row"), btn.getAttribute("aria-expanded") === "true", false);
+  });
   root.querySelectorAll("[data-tree-toggle]").forEach((btn) => {
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -141,6 +160,7 @@ export function mountTree(root) {
       kids.hidden = open;
       btn.setAttribute("aria-expanded", open ? "false" : "true");
       btn.setAttribute("aria-label", open ? "展开" : "收起");
+      swapTreeFolder(row, !open);
     });
   });
   root.querySelectorAll(".ds-tree-node").forEach((node) => {

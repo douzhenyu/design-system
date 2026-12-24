@@ -44,7 +44,7 @@ node scripts/build-tokens.mjs
 - `components/icons.md`：图标规范（描边、24×24 网格、线宽 1.5、尺寸 16 / 18 / 20、颜色和名称要求）
 - `components/typography.md`：字体规范（字族、字号、等宽数字与短标签、网页本地字体与中文子集说明）
 - `components/accessibility.md`：统一无障碍规范（对比度实测、焦点与键盘、语义、减弱动效、热区底线）
-- `src/icons/`：22 个描边图标 SVG，网页参照用
+- `src/icons/`：22 个描边图标和 2 个状态图标（bell-off、folder-open）SVG，网页参照用
 - `src/fonts/`：Inter 与 Space Mono 本地 woff2 字体与 `fonts.css`，网页参照用
 - `scripts/build-tokens.mjs`：从 JSON 生成 `dist/tokens.css` 与 `dist/tokens.js`
 - `dist/tokens.css` / `dist/tokens.js`：代码可直接读取的 token（由脚本生成，勿手改）
@@ -126,7 +126,7 @@ node scripts/build-tokens.mjs
 
 ## 图标
 
-见 `components/icons.md`。只用描边图标，网格 24×24，线宽 1.5；尺寸只用 16、18、20。图标是动态的：悬停图标或它所在的控件时播放各自的动作，减少动态时保持静止。
+见 `components/icons.md`。只用描边图标，网格 24×24，线宽 1.5；尺寸只用 16、18、20。图标是动态的：悬停图标或它所在的控件时播放各自的动作，减少动态时保持静止。bell 和 folder 可以切换状态（bell-off、folder-open），切换时播放过渡。
 
 ## 怎么用颜色
 

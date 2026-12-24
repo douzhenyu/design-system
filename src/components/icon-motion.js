@@ -1,8 +1,9 @@
 /**
- * Hover motion for the 22 icons. Uses Kubai Line Icons' motion runtime (kubai-motion.js, unmodified)
+ * Hover motion for the icons, and state swaps for bell and folder. Uses Kubai Line Icons' motion runtime (kubai-motion.js, unmodified)
  * and each icon's own fx definition. See components/icons.md.
  */
-import { attach } from "./kubai-motion.js";
+import { attach, replace } from "./kubai-motion.js";
+import { iconHTML } from "./icons.js";
 
 // fx of each icon, copied from Kubai Line (undo = undo-2, redo = redo-2, close = x,
 // chevron = chevron-down, more = more-horizontal, at = at-sign).
@@ -29,6 +30,8 @@ export const ICON_FX = {
   "upload": {"t":"draw","on":["shaft","head"]},
   "more": {"t":"variable","on":["d0","d1","d2"],"mode":"iterative"},
   "at": {"t":"draw","on":["ring","tail"]},
+  "bell-off": [{"t":"draw","on":["slash"]},{"t":"keys","on":["body","rim","clapper"],"o":[12,2],"r":[7,-3],"ms":300}],
+  "folder-open": {"t":"bounce","on":"all","o":[12,22]},
 };
 
 // Interactive or display parents whose hover also plays the icon inside them.
@@ -109,4 +112,101 @@ export function mountIconMotion(root = document) {
 export function playIconMotion(svg) {
   const m = motionOf(svg);
   if (m && !reducedMotion(svg)) m.play();
+}
+
+// ---- State swaps (bell <-> bell-off, folder <-> folder-open) ----------------------------------
+// Same rules as Kubai Line's gallery: the icon is replaced with Kubai's magic replace (shared parts
+// stay, changed parts scale out and in, a slash draws on or off), then the state reached acts out:
+// bell-off plays its enter motion; bell, reached from bell-off (swap.play 700), plays its own motion
+// once the replace is done; folder and folder-open only play the replace.
+// swap of each icon, copied from Kubai Line.
+export const ICON_SWAP = {
+  "bell": "bell-off",
+  "bell-off": { "icon": "bell", "play": 700 },
+  "folder": "folder-open",
+  "folder-open": "folder",
+};
+
+// enter of each icon (motion played when switching to it), copied from Kubai Line.
+export const ICON_ENTER = {
+  "bell-off": { "t": "keys", "on": ["body", "rim", "clapper"], "o": [12, 2], "r": [7, -3], "ms": 300 },
+};
+
+const pending = new WeakMap();
+
+function swapTarget(name) {
+  const sw = ICON_SWAP[name];
+  if (!sw) return null;
+  return typeof sw === "string" ? { icon: sw } : sw;
+}
+
+/**
+ * Swap an icon <svg> (made by icon()) to targetName with Kubai's swap transition.
+ * Returns the <svg> that shows the new state (a new element when animated, the same one when not).
+ * Without a target, or when the icon has no swap, it goes to the icon's own swap partner.
+ * Reduced motion (prefers-reduced-motion: reduce or .ds-reduced) swaps at once, with no animation.
+ */
+export function swapIcon(svg, targetName, { animate = true } = {}) {
+  if (!(svg instanceof Element) || svg.tagName.toLowerCase() !== "svg") return svg;
+  // A newer swap may have replaced this element meanwhile: follow the host's current icon.
+  let host = svg.parentElement?.hasAttribute("data-icon-swap") ? svg.parentElement : null;
+  if (host) svg = host.querySelector(":scope > svg[data-icon]") || svg;
+  const from = svg.getAttribute("data-icon");
+  const sw = swapTarget(from);
+  const target = targetName || sw?.icon;
+  if (!target || target === from || !svg.parentElement) return svg;
+  const size = Number(svg.getAttribute("width")) || 18;
+  const markup = iconHTML(target, size);
+  const timer = pending.get(svg);
+  if (timer) { clearTimeout(timer); pending.delete(svg); }
+
+  if (!animate || reducedMotion(svg) || !svg.querySelector("[data-l]")) {
+    const tpl = document.createElement("template");
+    tpl.innerHTML = markup;
+    const next = tpl.content.firstElementChild;
+    // keep per-instance attributes the caller may have set (rotation, inline styles)
+    const rot = svg.style.transform;
+    svg.replaceWith(next);
+    if (rot) next.style.transform = rot;
+    return next;
+  }
+
+  if (!host) {
+    host = document.createElement("span");
+    host.setAttribute("data-icon-swap", "");
+    host.style.cssText = "display:inline-flex;flex:none;position:relative;line-height:0";
+    svg.replaceWith(host);
+    host.appendChild(svg);
+  }
+  // drop anything left over from an interrupted replace
+  host.querySelectorAll(":scope > svg").forEach((s) => { if (s !== svg) s.remove(); });
+  for (const e of svg.querySelectorAll("[data-l]")) {
+    ["visibility"].forEach((a) => e.style.removeProperty(a));
+  }
+  const next = replace(host, markup);
+  next.__dsHover = svg.__dsHover;
+
+  // the state reached acts out: its enter motion, or its own motion once the swap is done
+  const rule = sw && sw.icon === target ? sw : null;
+  const act = ICON_ENTER[target] ?? (rule?.play ? ICON_FX[target] : null);
+  if (act) {
+    // Kubai's replace keeps running until ms + 280 (about 700ms) and starts the incoming parts at
+    // opacity 0. attach() treats parts at opacity 0 as hidden, so the follow-up motion waits until
+    // the replace has finished and cleared them (same 700ms Kubai uses for bell-off -> bell).
+    const id = setTimeout(() => {
+      pending.delete(next);
+      if (next.isConnected && !reducedMotion(next)) attach(next, act).play();
+    }, Math.max(rule?.play ?? 0, 720));
+    pending.set(next, id);
+  }
+  return next;
+}
+
+/** Swap an icon to its Kubai swap partner (bell <-> bell-off, folder <-> folder-open). */
+export function toggleIconSwap(svg) {
+  if (!(svg instanceof Element)) return svg;
+  const host = svg.parentElement?.hasAttribute("data-icon-swap") ? svg.parentElement : null;
+  if (host) svg = host.querySelector(":scope > svg[data-icon]") || svg;
+  const sw = swapTarget(svg.getAttribute("data-icon"));
+  return sw ? swapIcon(svg, sw.icon) : svg;
 }

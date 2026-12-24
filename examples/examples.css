@@ -71,3 +71,9 @@ body.ds { min-height: 100vh; }
 .ex-icon-hover { color: var(--color-text); background: var(--color-surfaceMuted); }
 .ex-icon-selected { color: var(--color-onPrimary); background: var(--color-primary); }
 .ex-icon-disabled { color: var(--color-disabledText); }
+
+/* Icons that switch state on click (bell, folder) */
+.ex-icon-swap { cursor: pointer; }
+.ex-icon-swap:hover { border-color: var(--color-textSecondary); }
+.ex-icon-swap:focus-visible { outline: 2px solid var(--color-focus, var(--focus)); outline-offset: 2px; }
+.ex-icon-swap[aria-pressed="true"] { color: var(--color-text); }
