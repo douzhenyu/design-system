@@ -4,15 +4,17 @@
 
 ## 尺寸
 
-高度 20，左右内边距 6，文字 `caption` 12/16。圆角 6（`radius.tag`），或胶囊型全圆（999）。可移除标签右侧放移除按钮，移除按钮点击区域不小于 20×20。数字用等宽数字。
+高度 20，左右内边距 6，文字 `caption` 12/16。圆角全圆（999，`radius.tag`）。文字可用 `font.mono`（等宽、大写、字距 0.12em）。可移除标签右侧放移除按钮，移除按钮点击区域不小于 20×20。数字用等宽数字。
 
 ## 类型
 
 - 中性：背景 `color.surfaceMuted`，文字 `color.textSecondary`。
-- 主色：背景 `color.primarySoft`，文字 `color.primary`。
-- 成功：背景 `color.successSoft`，文字 `color.success`。
-- 警告：背景 `color.warningSoft`，文字 `color.warning`。
-- 错误：背景 `color.dangerSoft`，文字 `color.danger`。
+- 主色：背景 `color.primary`，文字 `color.onPrimary`。
+- 成功：背景 `color.successSoft`，文字 `color.text`，左侧一颗 7px 亮灯 `color.ledOn`。
+- 警告：背景 `color.warningSoft`，文字 `color.text`，左侧一颗 7px 熄灯 `color.ledOff`，并写出文字说明。
+- 错误或警示：背景 `color.dangerSoft`，文字 `color.dangerText`，左侧一颗 7px 红灯 `color.ledAlert`。红色标签带呼吸光晕（`glow.alertComponent`）：周期 2.8s，只变光晕透明度；减少动态时停止呼吸，保留中间强度的静态光晕。
+
+只有错误或警示这类红色标签发光并呼吸，其他标签不发光。
 
 ## 状态
 

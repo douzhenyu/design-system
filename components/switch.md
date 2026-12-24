@@ -8,8 +8,8 @@
 
 ## 状态
 
-- 关闭：轨道 `color.border`，滑块 `color.surface`，滑块靠左。
-- 打开：轨道 `color.primary`，滑块 `color.surface`，滑块靠右。
+- 关闭：轨道 `color.disabledBg`，1px 描边 `color.controlBorder`，滑块 `color.ledOn`，滑块靠左。深色滑块是白色，浅色滑块是黑色。
+- 打开：轨道仍为 `color.disabledBg` 加描边 `color.controlBorder`，滑块 `color.ledOn`，像一颗亮灯，滑块靠右。深色滑块是白色，浅色滑块是黑色。滑块不发光、不呼吸。
 - 悬停：轨道颜色略加深，过渡 120ms。
 - 聚焦：外侧 2px 描边，外偏 2px，颜色 `color.focus`，不改变开关尺寸。
 - 禁用：轨道 `color.disabledBg`，滑块 `color.disabledText`，不可点。

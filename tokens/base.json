@@ -1,12 +1,13 @@
 {
   "meta": {
-    "direction": "弹性切换",
+    "direction": "K · 灯带状态",
     "platform": "neutral",
-    "note": "颜色不在这里定义，见 themes.json"
+    "note": "颜色不在这里定义，见 themes.json。方向 K 参考 Nothing 的简约科技感，但不照搬其品牌。"
   },
   "font": {
-    "family": "system-ui, sans-serif",
+    "family": "Inter, \"Noto Sans SC\", \"Source Han Sans SC\", sans-serif",
     "weight": {
+      "light": 300,
       "regular": 400,
       "semibold": 600
     },
@@ -15,6 +16,17 @@
       "label": { "size": 14, "lineHeight": 20 },
       "body": { "size": 15, "lineHeight": 22 },
       "title": { "size": 20, "lineHeight": 28 }
+    },
+    "numeric": {
+      "weight": 300,
+      "variant": "tabular-nums",
+      "note": "读数和数值用细体 300，并启用等宽数字；普通数值至少用等宽数字"
+    },
+    "mono": {
+      "family": "\"Space Mono\", ui-monospace, monospace",
+      "transform": "uppercase",
+      "letterSpacing": "0.12em",
+      "note": "英文短标签、状态字样（如 DONE、RUNNING、ALERT、REC）用等宽字体大写，字距 0.12em"
     }
   },
   "space": {
@@ -22,20 +34,22 @@
     "2": 8,
     "3": 12,
     "4": 16,
-    "5": 24
+    "5": 24,
+    "6": 32
   },
   "radius": {
     "input": 12,
-    "card": 16,
-    "dialog": 16,
+    "card": 20,
+    "dialog": 20,
     "pill": 999,
     "nested": {
       "rule": "inner = outer - gap",
       "min": 4,
       "note": "嵌套元素的内圆角 = 外层圆角 - 两者间距，最小 4；pill 仍为 999"
     },
-    "control": 8,
-    "tag": 6
+    "control": 12,
+    "tag": 999,
+    "note": "方向 K：输入 12，卡片、对话框、浮层、抽屉 20，按钮、分段、导航、徽标与标签 999。control 原为 8，改为 12，与输入一致，用于文字提示这类小浮层；tag 原为 6，改为 999 胶囊。复选框 18×18 仍用 6，保持方形，避免和圆形单选框混淆"
   },
   "motion": {
     "pressScale": 0.96,
@@ -82,5 +96,29 @@
     "resetMs": 400,
     "leaveGraceMs": 200,
     "note": "首次悬停 400ms 后出现；同一组内切换立即出现；离开 400ms 后重置为首次延时；鼠标移向提示本身留 200ms 宽限"
+  },
+  "led": {
+    "dotSize": 7,
+    "gap": 5,
+    "stripCount": 12,
+    "note": "灯带由一排 7px 圆点组成，点间距 5，进度灯带默认 12 颗。亮灯 = 完成或进行中，用 color.ledOn；熄灯 = 等待，用 color.ledOff；红灯 = 警示或录制，用 color.ledAlert。亮灯和熄灯数量变化不改变灯带占位"
+  },
+  "glow": {
+    "breath": {
+      "durationMs": 2800,
+      "easing": "ease-in-out",
+      "iteration": "infinite",
+      "synchronized": true,
+      "keyframes": "0% 和 100% 最弱，50% 最强",
+      "animates": [
+        "glowOpacity",
+        "glowSpread"
+      ],
+      "note": "周期 2.8s 一次来回，无限循环，同一界面里的彩色元素同步呼吸。只改光晕的透明度和扩散范围，点或组件本身的大小和颜色不变"
+    },
+    "scope": "只有有颜色的点和组件发光并呼吸：目前是红色灯点（警示、录制）和红色标签（如 REC）。黑、白、灰的点不发彩色光",
+    "staticWhiteGlow": "深色模式的白色亮灯可保留轻微静态白色光晕，不呼吸，见 themes.json 的 glow.ledOn",
+    "implementation": "光晕画在元素背后的独立一层，不占布局，不挤动旁边内容",
+    "reducedMotion": "停止呼吸，保留最弱和最强之间的静态光晕（不透明度和扩散都取中间值）"
   }
 }

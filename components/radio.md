@@ -9,7 +9,7 @@
 ## 状态
 
 - 未选：背景 `color.surface`，描边 `color.border`。
-- 选中：描边 `color.primary`，内点 `color.primary`。
+- 选中：描边 `color.primary`，内点 `color.primary`，像一颗亮灯。深色内点带轻微静态白色光晕，不呼吸。
 - 悬停：描边改为 `color.primary`，过渡 120ms。
 - 聚焦：外侧 2px 描边，外偏 2px，颜色 `color.focus`，不改变单选框尺寸。
 - 禁用：背景 `color.disabledBg`，描边和内点 `color.disabledText`，不可点。

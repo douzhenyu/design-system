@@ -4,13 +4,13 @@
 
 ## 尺寸
 
-18×18，圆角 6（`radius.tag`），描边 1.5。与文字标签间距 8。
+18×18，圆角 6，描边 1.5。保持方形，避免和圆形单选框混淆；`radius.tag` 在方向 K 是 999，不用于复选框。与文字标签间距 8。
 
 ## 状态
 
 - 未选：背景 `color.surface`，描边 `color.border`。
-- 选中：背景和描边 `color.primary`，勾选标记用与主色对比足够的颜色。
-- 部分选中：背景和描边 `color.primary`，中间一条横线，用于一组里只选了一部分。
+- 选中：背景和描边 `color.primary`，勾选标记 `color.onPrimary`。深色是白底深色勾，浅色是黑底白色勾。
+- 部分选中：背景和描边 `color.primary`，中间一条 `color.onPrimary` 横线，用于一组里只选了一部分。
 - 悬停：描边改为 `color.primary`，过渡 120ms。
 - 聚焦：外侧 2px 描边，外偏 2px，颜色 `color.focus`，不改变复选框尺寸。
 - 禁用：背景 `color.disabledBg`，描边和标记 `color.disabledText`，不可点。

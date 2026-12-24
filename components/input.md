@@ -4,7 +4,7 @@
 
 ## 状态
 
-- 默认：背景 `color.surface`，边框 `color.border`，圆角 12，高度 40。
+- 默认：背景 `color.surface`（深色可用 `color.bg`），边框 `color.inputBorder`，圆角 12，高度 40。输入的数值用等宽数字。
 - 聚焦：边框改为 `color.focus`，边框粗细不变；需要更明显时，另加外侧 2px 描边、外偏 2px，不改变输入框尺寸。
 - 错误：边框改为 `color.danger`，下方用说明文字写出原因。
 - 禁用：背景 `color.disabledBg`，文字 `color.disabledText`，不可编辑。

@@ -4,12 +4,12 @@
 
 ## 尺寸
 
-轨道高 4，圆角全圆（999）。已选段 `color.primary`，未选段 `color.border`。滑块 18×18，圆角全圆，背景 `color.surface`，描边 2，颜色 `color.primary`。
+轨道高 4，圆角全圆（999）。已选段 `color.primary`，未选段 `color.ledOff`。滑块 18×18，圆角全圆，背景 `color.ledOn`，无描边，像一颗亮灯；深色滑块带轻微静态白色光晕，不呼吸。
 
 ## 状态
 
 - 默认：如上。
-- 悬停：滑块描边加深为 `color.primaryPressed`，过渡 120ms。
+- 悬停：滑块颜色变为 `color.primaryPressed`，过渡 120ms。
 - 拖动：滑块实时跟手，不加动画、不滞后。
 - 聚焦：滑块外侧 2px 描边，外偏 2px，颜色 `color.focus`，不改变滑块尺寸。
 - 按下：滑块缩放到 0.96，时长 120ms。

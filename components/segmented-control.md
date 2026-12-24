@@ -4,12 +4,12 @@
 
 ## 尺寸
 
-轨道背景 `color.surfaceMuted`，圆角 12，内边距 4。滑块圆角 = 12 − 4 = 8（嵌套规则）。胶囊型时轨道和滑块都用全圆（999）。每段高度 32，左右内边距 12。
+方向 K 用胶囊型：轨道和滑块都用全圆（999），轨道背景 `color.surface`（浅色为 `color.surfaceMuted`），内边距 4。非胶囊型时轨道圆角 12，滑块圆角 = 12 − 4 = 8（嵌套规则）。每段高度 32，左右内边距 12。
 
 ## 状态
 
 - 默认：文字 `color.textSecondary`。
-- 选中：一块滑动高亮，背景 `color.surface`，文字 `color.text`；或背景 `color.primary`，文字用与主色对比足够的颜色。同一组分段只用其中一种。
+- 选中：一块滑动高亮，背景 `color.primary`，文字 `color.onPrimary`。深色是白块，浅色是黑块。选中块不发光。
 - 悬停：文字变为 `color.text`，过渡 120ms。
 - 聚焦：当前段外侧 2px 描边，外偏 2px，颜色 `color.focus`。
 - 禁用：文字 `color.disabledText`，不可点。

@@ -4,12 +4,12 @@
 
 ## 尺寸
 
-标签高度 36，左右内边距 12，标签间距 4。底部指示条高 2，圆角全圆（999），颜色 `color.primary`，宽度与当前标签文字一致。底部分隔线 `color.border`。
+标签高度 36，左右内边距 12，标签间距 4。底部指示条高 2，圆角全圆（999），颜色 `color.primary`，宽度与当前标签文字一致。指示条不发光。底部分隔线 `color.border`。
 
 ## 状态
 
 - 默认：文字 `color.textSecondary`。
-- 选中：文字 `color.primary`，下方显示指示条。
+- 选中：文字 `color.text`，下方显示指示条。
 - 悬停：文字变为 `color.text`，过渡 120ms。
 - 聚焦：外侧 2px 描边，外偏 2px，颜色 `color.focus`。
 - 禁用：文字 `color.disabledText`，不可点。

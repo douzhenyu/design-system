@@ -9,9 +9,11 @@
 ## 类型
 
 - 默认：背景 `color.surface`，描边 `color.border`，文字 `color.text`。
-- 成功：背景 `color.successSoft`，状态标记 `color.success`，文字 `color.text`。
-- 警告：背景 `color.warningSoft`，状态标记 `color.warning`，文字 `color.text`。
-- 错误：背景 `color.dangerSoft`，状态标记 `color.danger`，文字 `color.text`。
+- 成功：背景 `color.surface`，描边 `color.border`，状态标记是一颗 7px 亮灯 `color.ledOn`，文字 `color.text`。
+- 警告：背景 `color.surface`，描边 `color.border`，状态标记是一颗 7px 熄灯或中性点，文字 `color.text`，用文字说明警告。
+- 错误：背景 `color.surface`，描边 `color.border`，状态标记是一颗 7px 红灯 `color.ledAlert`，文字 `color.text`。红灯带呼吸光晕（`glow.alertDot`），提示消失时一起消失。
+
+轻提示本身不发光，只有错误红点发光。
 
 ## 状态
 

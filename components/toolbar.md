@@ -10,7 +10,7 @@
 
 - 默认：图标颜色 `color.textSecondary`。
 - 悬停：图标按钮背景 `color.surfaceMuted`，过渡 120ms。图标含义用文字提示说明，同一工具栏内的提示共用一组延时（`tooltipDelay`）。
-- 当前开启：切换类按钮背景 `color.primarySoft`，图标 `color.primary`。
+- 当前开启：切换类按钮背景 `color.primary`，图标 `color.onPrimary`。深色是白块，浅色是黑块。
 - 聚焦：外侧 2px 描边，外偏 2px，颜色 `color.focus`。
 - 按下：缩放到 0.96，时长 120ms。
 - 禁用：图标 `color.disabledText`，不可点。

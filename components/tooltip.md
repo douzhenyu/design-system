@@ -4,7 +4,7 @@
 
 ## 尺寸
 
-圆角 8（`radius.control`），内边距上下 4、左右 8。文字 `caption` 12/16，最多 2 行。背景 `color.text`，文字 `color.surface`。与触发元素间距 8。
+圆角 12（`radius.control`），内边距上下 4、左右 8。文字 `caption` 12/16，最多 2 行。背景 `color.text`，文字 `color.surface`。与触发元素间距 8。
 
 ## 延时
 
