@@ -25,6 +25,7 @@ node scripts/build-tokens.mjs
 2. 在网页工具里引入：
 
 ```html
+<link rel="stylesheet" href="path/to/design-system/src/fonts/fonts.css" />
 <link rel="stylesheet" href="path/to/design-system/dist/tokens.css" />
 <link rel="stylesheet" href="path/to/design-system/src/components/index.css" />
 ```
@@ -41,7 +42,10 @@ node scripts/build-tokens.mjs
 - `tokens/themes.json`：颜色配置。`dark` 和 `light` 两套方向 K，默认 `dark`
 - `components/`：44 个组件的状态，以及什么时候用、什么时候不用
 - `components/icons.md`：图标规范（描边、24×24 网格、线宽 1.5、尺寸 16 / 18 / 20、颜色和名称要求）
+- `components/typography.md`：字体规范（字族、字号、等宽数字与短标签、网页本地字体与中文子集说明）
+- `components/accessibility.md`：统一无障碍规范（对比度实测、焦点与键盘、语义、减弱动效、热区底线）
 - `src/icons/`：22 个描边图标 SVG，网页参照用
+- `src/fonts/`：Inter 与 Space Mono 本地 woff2 字体与 `fonts.css`，网页参照用
 - `scripts/build-tokens.mjs`：从 JSON 生成 `dist/tokens.css` 与 `dist/tokens.js`
 - `dist/tokens.css` / `dist/tokens.js`：代码可直接读取的 token（由脚本生成，勿手改）
 - `src/components/`：网页参照实现（每组件一个 CSS，有交互的另有 JS）
@@ -153,7 +157,11 @@ node scripts/build-tokens.mjs
 
 ## 字体
 
-界面用 Inter 和思源黑体。读数用细体 300 和等宽数字。英文短标签和状态字样用 Space Mono 大写，字距 0.12em。
+见 `components/typography.md`。界面用 Inter 和思源黑体。读数用细体 300 和等宽数字。英文短标签和状态字样用 Space Mono 大写，字距 0.12em。网页参照已内置 `src/fonts/` 本地字体（离线可用，中文字体走系统回退）。
+
+## 无障碍
+
+见 `components/accessibility.md`。正文对比度 ≥ 4.5:1、颜色不单独表意、键盘焦点 `2px` 外偏移 `2px`、纯图标按钮配中文可读名称与提示、浮层支持 `Escape` 关闭并归还焦点、遵循 `prefers-reduced-motion`。
 
 ## 圆角
 

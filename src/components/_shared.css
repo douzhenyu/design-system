@@ -1,13 +1,13 @@
 /* Shared: host, focus, LED, breath glow, reduced motion */
-.ds { font-family: Inter, 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; }
+.ds { font-family: Inter, 'Noto Sans SC', 'Source Han Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; color: var(--color-text, var(--text)); }
 
-.ds button, .ds input { font-family: Inter, 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; box-sizing: border-box; }
+.ds button, .ds input, .ds textarea, .ds select { font-family: Inter, 'Noto Sans SC', 'Source Han Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; box-sizing: border-box; }
 
 .ds button { -webkit-tap-highlight-color: transparent; }
 
 .ds .ds-focus:focus { outline: none; }
 
-.ds .ds-focus:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ds .ds-focus:focus-visible, .ds :is(button, a, input, select, textarea, [tabindex]:not(.ds-chart-hit)):focus-visible { outline: 2px solid var(--color-focus, var(--focus)); outline-offset: 2px; }
 
 .ds, .ds * { box-sizing: border-box; }
 

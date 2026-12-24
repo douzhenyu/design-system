@@ -379,9 +379,17 @@ export function mountCommandPalette(host) {
   const list = host.querySelector(".ds-cmd-list");
   if (!panel || !list) return;
   const items = [...list.querySelectorAll(".ds-cmd")];
-  function setOpen(v) {
+  let triggerEl = null;
+  function setOpen(v, { restoreFocus = false } = {}) {
     panel.hidden = !v;
-    if (v) { input.value = ""; filter(""); input.focus(); }
+    if (v) {
+      input.value = "";
+      filter("");
+      input.focus({ preventScroll: true });
+    } else if (restoreFocus) {
+      (triggerEl || openBtn)?.focus({ preventScroll: true });
+      triggerEl = null;
+    }
   }
   function filter(q) {
     const qq = q.trim().toLowerCase();
@@ -396,17 +404,32 @@ export function mountCommandPalette(host) {
     const empty = host.querySelector("[data-cmd-empty]");
     if (empty) empty.hidden = !!first;
   }
-  openBtn?.addEventListener("click", () => setOpen(true));
-  host.querySelector("[data-cmd-backdrop]")?.addEventListener("click", () => setOpen(false));
+  function moveSelection(dir) {
+    const visible = items.filter((it) => !it.hidden);
+    if (!visible.length) return;
+    const idx = visible.findIndex((it) => it.getAttribute("aria-selected") === "true");
+    const next = (idx + dir + visible.length) % visible.length;
+    visible.forEach((it, i) => it.setAttribute("aria-selected", i === next ? "true" : "false"));
+  }
+  openBtn?.addEventListener("click", () => { triggerEl = openBtn; setOpen(true); });
+  host.querySelector("[data-cmd-backdrop]")?.addEventListener("click", () => setOpen(false, { restoreFocus: true }));
   input?.addEventListener("input", () => filter(input.value));
   input?.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") setOpen(false);
+    if (e.key === "ArrowDown") { e.preventDefault(); moveSelection(1); }
+    if (e.key === "ArrowUp") { e.preventDefault(); moveSelection(-1); }
     if (e.key === "Enter") {
       const sel = list.querySelector('.ds-cmd[aria-selected="true"]');
-      if (sel) setOpen(false);
+      if (sel) setOpen(false, { restoreFocus: true });
     }
   });
-  items.forEach((it) => it.addEventListener("click", () => setOpen(false)));
+  document.addEventListener("keydown", (e) => {
+    if (panel.hidden) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      setOpen(false, { restoreFocus: true });
+    }
+  });
+  items.forEach((it) => it.addEventListener("click", () => setOpen(false, { restoreFocus: true })));
 }
 
 export function mountNotification(root) {
@@ -415,6 +438,12 @@ export function mountNotification(root) {
   if (!btn || !panel) return;
   btn.addEventListener("click", () => { panel.hidden = !panel.hidden; });
   document.addEventListener("click", (e) => { if (!root.contains(e.target)) panel.hidden = true; });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !panel.hidden) {
+      panel.hidden = true;
+      btn.focus({ preventScroll: true });
+    }
+  });
 }
 
 export function mountPopconfirm(root) {
@@ -422,8 +451,17 @@ export function mountPopconfirm(root) {
   const panel = root.querySelector(".ds-popconfirm-panel");
   if (!btn || !panel) return;
   btn.addEventListener("click", () => { panel.hidden = !panel.hidden; });
-  root.querySelectorAll("[data-popconfirm-close]").forEach((b) => b.addEventListener("click", () => { panel.hidden = true; }));
+  root.querySelectorAll("[data-popconfirm-close]").forEach((b) => b.addEventListener("click", () => {
+    panel.hidden = true;
+    btn.focus({ preventScroll: true });
+  }));
   document.addEventListener("click", (e) => { if (!root.contains(e.target)) panel.hidden = true; });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !panel.hidden) {
+      panel.hidden = true;
+      btn.focus({ preventScroll: true });
+    }
+  });
 }
 
 export function mountHoverCard(root) {
@@ -496,16 +534,51 @@ export function mountApproval(root) {
 }
 
 export function mountDialog(stage) {
+  const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
   const root = stage.querySelector("[data-dialog-root]");
   const dialog = stage.querySelector(".ds-dialog");
   const backdrop = stage.querySelector(".ds-backdrop");
-  function setOpen(v) {
+  let triggerEl = null;
+  function setOpen(v, { restoreFocus = false } = {}) {
     if (root) root.hidden = !v;
     dialog?.setAttribute("data-open", v ? "true" : "false");
     backdrop?.setAttribute("data-open", v ? "true" : "false");
+    if (v) {
+      const first = dialog?.querySelector(FOCUSABLE);
+      first?.focus({ preventScroll: true });
+    } else if (restoreFocus && triggerEl) {
+      const el = triggerEl;
+      triggerEl = null;
+      el.focus({ preventScroll: true });
+    }
   }
-  stage.querySelectorAll("[data-open-dialog]").forEach((b) => b.addEventListener("click", () => setOpen(true)));
-  stage.querySelectorAll("[data-close-dialog]").forEach((b) => b.addEventListener("click", () => setOpen(false)));
+  stage.querySelectorAll("[data-open-dialog]").forEach((b) =>
+    b.addEventListener("click", () => { triggerEl = b; setOpen(true); })
+  );
+  stage.querySelectorAll("[data-close-dialog]").forEach((b) =>
+    b.addEventListener("click", () => setOpen(false, { restoreFocus: true }))
+  );
+  document.addEventListener("keydown", (e) => {
+    if (!root || root.hidden) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      setOpen(false, { restoreFocus: true });
+      return;
+    }
+    if (e.key === "Tab" && dialog) {
+      const focusables = [...dialog.querySelectorAll(FOCUSABLE)].filter((el) => !el.hidden);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus({ preventScroll: true });
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus({ preventScroll: true });
+      }
+    }
+  });
 }
 
 export function mountSteps(root) {

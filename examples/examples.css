@@ -1,6 +1,7 @@
 /* Example page chrome only — component appearance lives in src/components */
 :root { color-scheme: dark; }
-html, body { margin: 0; padding: 0; background: var(--color-bg); }
+:root[data-theme="light"] { color-scheme: light; }
+html, body { margin: 0; padding: 0; background: var(--color-bg); color: var(--color-text); }
 body.ds { min-height: 100vh; }
 .ex-top {
   display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;

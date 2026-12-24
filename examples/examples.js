@@ -99,6 +99,12 @@ document.querySelectorAll("[data-popover]").forEach((root) => {
   const menu = root.querySelector(".ds-menu");
   btn?.addEventListener("click", () => { menu.hidden = !menu.hidden; });
   document.addEventListener("click", (e) => { if (!root.contains(e.target)) menu.hidden = true; });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu && !menu.hidden) {
+      menu.hidden = true;
+      btn?.focus({ preventScroll: true });
+    }
+  });
 });
 
 // Trace toggle

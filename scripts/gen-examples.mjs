@@ -150,10 +150,10 @@ demos["segmented-control"] = () =>
   ).join("") + "</div>";
 
 demos.toast = () =>
-  '<div class="ds-toast-stack">' +
-  '<div class="ds-toast">' + led("success") + '<span>已保存</span><button class="ds-toast-x ds-focus" aria-label="关闭" data-icon="close" data-size="16"></button></div>' +
-  '<div class="ds-toast">' + led("info") + '<span>正在同步</span><button class="ds-toast-x ds-focus" aria-label="关闭" data-icon="close" data-size="16"></button></div>' +
-  '<div class="ds-toast">' + led("alert") + '<span>同步失败</span><button class="ds-toast-x ds-focus" aria-label="关闭" data-icon="close" data-size="16"></button></div>' +
+  '<div class="ds-toast-stack" aria-live="polite">' +
+  '<div class="ds-toast" role="status">' + led("success") + '<span>已保存</span><button class="ds-toast-x ds-focus" aria-label="关闭" title="关闭" data-icon="close" data-size="16"></button></div>' +
+  '<div class="ds-toast" role="status">' + led("info") + '<span>正在同步</span><button class="ds-toast-x ds-focus" aria-label="关闭" title="关闭" data-icon="close" data-size="16"></button></div>' +
+  '<div class="ds-toast" role="alert">' + led("alert") + '<span>同步失败</span><button class="ds-toast-x ds-focus" aria-label="关闭" title="关闭" data-icon="close" data-size="16"></button></div>' +
   "</div>";
 
 demos.tooltip = () =>
@@ -173,7 +173,7 @@ demos.badge = () =>
   '<span class="ds-tag ds-tag-info ds-cglow ds-cglow-info">' + led("info") + "进行中</span>" +
   '<span class="ds-tag ds-tag-danger ds-cglow">' + led("alert") + "错误</span>" +
   '<span class="ds-tag ds-tag-neutral">中性</span>' +
-  '<span class="ds-tag ds-tag-neutral">可关闭<button class="ds-tag-x" aria-label="关闭" data-icon="close" data-size="16"></button></span>' +
+  '<span class="ds-tag ds-tag-neutral">可关闭<button class="ds-tag-x" aria-label="关闭" title="关闭" data-icon="close" data-size="16"></button></span>' +
   "</div>";
 
 demos.progress = () =>
@@ -217,20 +217,20 @@ demos.drawer = () =>
   '<div class="ex-stage-pad"><button class="ds-btn ds-btn-secondary ds-focus" data-drawer-open="right">右侧抽屉</button> ' +
   '<button class="ds-btn ds-btn-secondary ds-focus" data-drawer-open="bottom">底部面板</button></div>' +
   '<div class="ds-drawer-backdrop" data-drawer-backdrop data-drawer-close></div>' +
-  '<aside class="ds-drawer ds-drawer-right" data-drawer data-open="false">' +
+  '<aside class="ds-drawer ds-drawer-right" role="dialog" aria-modal="true" aria-label="抽屉" data-drawer data-open="false">' +
   '<div class="ex-stage-pad"><strong>抽屉</strong><p class="ex-dialog-body">打开时左侧内容区不跳动。</p>' +
   '<button class="ds-btn ds-btn-secondary ds-focus" data-drawer-close>关闭</button></div>' +
   "</aside></div>";
 
 demos.toolbar = () =>
   '<div class="ds-toolbar" data-toolbar>' +
-  ["bold","italic","underline"].map((n) =>
-    '<button type="button" class="ds-iconbtn ds-focus" data-toggle aria-pressed="false" aria-label="' + n + '" data-icon="' + n + '"></button>'
+  [["bold","加粗"],["italic","斜体"],["underline","下划线"]].map(([n,label]) =>
+    '<button type="button" class="ds-iconbtn ds-focus" data-toggle aria-pressed="false" aria-label="' + label + '" title="' + label + '" data-icon="' + n + '"></button>'
   ).join("") +
   '<span class="ex-toolbar-sep"></span>' +
   '<span data-radio-group>' +
-  ["undo","redo"].map((n,i) =>
-    '<button type="button" class="ds-iconbtn ds-focus" aria-pressed="' + (i===0) + '" aria-label="' + n + '" data-icon="' + n + '"></button>'
+  [["undo","撤销"],["redo","重做"]].map(([n,label],i) =>
+    '<button type="button" class="ds-iconbtn ds-focus" aria-pressed="' + (i===0) + '" aria-label="' + label + '" title="' + label + '" data-icon="' + n + '"></button>'
   ).join("") +
   "</span></div>";
 
@@ -243,15 +243,15 @@ demos.textarea = () =>
 
 demos["number-input"] = () =>
   '<div class="ex-row">' +
-  '<div class="ds-num" data-numfield><input class="ds-focus" value="3" /><button type="button" class="ds-numbtn" data-num-dec aria-label="减" data-icon="minus" data-size="18"></button><button type="button" class="ds-numbtn" data-num-inc aria-label="加" data-icon="plus" data-size="18"></button></div>' +
-  '<div class="ds-num ds-error" data-numfield><input class="ds-focus" value="0" /><button type="button" class="ds-numbtn" data-num-dec aria-label="减" data-icon="minus" data-size="18"></button><button type="button" class="ds-numbtn" data-num-inc aria-label="加" data-icon="plus" data-size="18"></button></div>' +
-  '<div class="ds-num ds-disabled"><input value="1" disabled /><button type="button" class="ds-numbtn" disabled aria-label="减" data-icon="minus" data-size="18"></button><button type="button" class="ds-numbtn" disabled aria-label="加" data-icon="plus" data-size="18"></button></div>' +
+  '<div class="ds-num" data-numfield><input class="ds-focus" value="3" /><button type="button" class="ds-numbtn" data-num-dec aria-label="减少" title="减少" data-icon="minus" data-size="18"></button><button type="button" class="ds-numbtn" data-num-inc aria-label="增加" title="增加" data-icon="plus" data-size="18"></button></div>' +
+  '<div class="ds-num ds-error" data-numfield><input class="ds-focus" value="0" /><button type="button" class="ds-numbtn" data-num-dec aria-label="减少" title="减少" data-icon="minus" data-size="18"></button><button type="button" class="ds-numbtn" data-num-inc aria-label="增加" title="增加" data-icon="plus" data-size="18"></button></div>' +
+  '<div class="ds-num ds-disabled"><input value="1" disabled /><button type="button" class="ds-numbtn" disabled aria-label="减少" title="减少" data-icon="minus" data-size="18"></button><button type="button" class="ds-numbtn" disabled aria-label="增加" title="增加" data-icon="plus" data-size="18"></button></div>' +
   "</div>";
 
 demos["tag-input"] = () =>
   '<div class="ds-tagbox" data-tagbox>' +
-  '<span class="ds-tag ds-tag-neutral">design<button class="ds-tag-x" aria-label="移除" data-icon="close" data-size="16"></button></span>' +
-  '<span class="ds-tag ds-tag-neutral">system<button class="ds-tag-x" aria-label="移除" data-icon="close" data-size="16"></button></span>' +
+  '<span class="ds-tag ds-tag-neutral">design<button class="ds-tag-x" aria-label="移除" title="移除" data-icon="close" data-size="16"></button></span>' +
+  '<span class="ds-tag ds-tag-neutral">system<button class="ds-tag-x" aria-label="移除" title="移除" data-icon="close" data-size="16"></button></span>' +
   '<input class="ds-focus" placeholder="添加标签，回车确认" />' +
   "</div>";
 
@@ -276,9 +276,9 @@ demos["date-picker"] = () =>
   "</button>" +
   '<div class="ds-date-panel" hidden>' +
   '<div class="ds-date-month">' +
-  '<button type="button" class="ds-iconbtn ds-focus" data-date-shift="-1" aria-label="上个月" data-icon="chevron" data-rotate="90"></button>' +
+  '<button type="button" class="ds-iconbtn ds-focus" data-date-shift="-1" aria-label="上个月" title="上个月" data-icon="chevron" data-rotate="90"></button>' +
   '<span class="ds-date-month-label"></span>' +
-  '<button type="button" class="ds-iconbtn ds-focus" data-date-shift="1" aria-label="下个月" data-icon="chevron" data-rotate="-90"></button>' +
+  '<button type="button" class="ds-iconbtn ds-focus" data-date-shift="1" aria-label="下个月" title="下个月" data-icon="chevron" data-rotate="-90"></button>' +
   "</div>" +
   '<div class="ds-date-week">' + ["一","二","三","四","五","六","日"].map((w) => "<span>" + w + "</span>").join("") + "</div>" +
   '<div class="ds-date-grid"></div>' +
@@ -291,9 +291,9 @@ demos["date-picker"] = () =>
   "</button>" +
   '<div class="ds-date-panel" hidden>' +
   '<div class="ds-date-month">' +
-  '<button type="button" class="ds-iconbtn ds-focus" data-date-shift="-1" aria-label="上个月" data-icon="chevron" data-rotate="90"></button>' +
+  '<button type="button" class="ds-iconbtn ds-focus" data-date-shift="-1" aria-label="上个月" title="上个月" data-icon="chevron" data-rotate="90"></button>' +
   '<span class="ds-date-month-label"></span>' +
-  '<button type="button" class="ds-iconbtn ds-focus" data-date-shift="1" aria-label="下个月" data-icon="chevron" data-rotate="-90"></button>' +
+  '<button type="button" class="ds-iconbtn ds-focus" data-date-shift="1" aria-label="下个月" title="下个月" data-icon="chevron" data-rotate="-90"></button>' +
   "</div>" +
   '<div class="ds-date-week">' + ["一","二","三","四","五","六","日"].map((w) => "<span>" + w + "</span>").join("") + "</div>" +
   '<div class="ds-date-grid"></div>' +
@@ -329,7 +329,7 @@ demos.upload = () =>
 demos["command-palette"] = () =>
   '<div class="ds-cmd-host" data-command>' +
   '<div class="ex-stage-pad"><button class="ds-btn ds-btn-secondary ds-focus" data-cmd-open>打开命令面板</button></div>' +
-  '<div class="ds-cmd-panel" hidden>' +
+  '<div class="ds-cmd-panel" role="dialog" aria-modal="true" aria-label="命令面板" hidden>' +
   '<input class="ds-cmd-search ds-focus" placeholder="搜索命令…" />' +
   '<div class="ds-cmd-list">' +
   ["新建文件","打开主题","切换浅色","导出 Tokens","退出"].map((t,i) =>
@@ -348,13 +348,13 @@ demos.accordion = () =>
 
 demos.tree = () =>
   '<div class="ds-tree" data-tree>' +
-  '<div><div class="ds-tree-row"><button type="button" class="ds-tree-toggle" data-tree-toggle aria-expanded="true" aria-label="收起" data-icon="chevron" data-size="16"></button>' +
+  '<div><div class="ds-tree-row"><button type="button" class="ds-tree-toggle" data-tree-toggle aria-expanded="true" aria-label="收起" title="收起" data-icon="chevron" data-size="16"></button>' +
   '<button type="button" class="ds-tree-node ds-focus" aria-selected="true">' + icon("folder",16) + " src</button></div>" +
   '<div class="ds-tree-children">' +
   '<div class="ds-tree-row"><span class="ds-tree-toggle"></span><button type="button" class="ds-tree-node ds-focus" aria-selected="false">components</button></div>' +
   '<div class="ds-tree-row"><span class="ds-tree-toggle"></span><button type="button" class="ds-tree-node ds-focus" aria-selected="false">tokens</button></div>' +
   "</div></div>" +
-  '<div><div class="ds-tree-row"><button type="button" class="ds-tree-toggle" data-tree-toggle aria-expanded="false" aria-label="展开" data-icon="chevron" data-size="16"></button>' +
+  '<div><div class="ds-tree-row"><button type="button" class="ds-tree-toggle" data-tree-toggle aria-expanded="false" aria-label="展开" title="展开" data-icon="chevron" data-size="16"></button>' +
   '<button type="button" class="ds-tree-node ds-focus" aria-selected="false">' + icon("folder",16) + " examples</button></div>" +
   '<div class="ds-tree-children" hidden>' +
   '<div class="ds-tree-row"><span class="ds-tree-toggle"></span><button type="button" class="ds-tree-node ds-focus">index.html</button></div>' +
@@ -374,7 +374,7 @@ demos.steps = () =>
 
 demos.notification = () =>
   '<div class="ds-notif-bell" data-notification >' +
-  '<button type="button" class="ds-iconbtn ds-focus" data-notif-toggle aria-label="通知" data-icon="bell"></button>' +
+  '<button type="button" class="ds-iconbtn ds-focus" data-notif-toggle aria-label="通知" title="通知" data-icon="bell"></button>' +
   '<span class="ds-notif-dot ds-led ds-led-alert" aria-hidden="true"></span>' +
   '<div class="ds-notif-panel" hidden>' +
   [["success","构建成功"],["info","正在同步 Tokens"],["alert","有 1 个失败检查"]].map(([k,t]) =>
@@ -404,8 +404,8 @@ demos.avatar = () =>
   '<div class="ex-row">' +
   '<span class="ds-avatar ds-avatar-sm">A</span>' +
   '<span class="ds-avatar ds-avatar-md">DZ</span>' +
-  '<span class="ds-avatar ds-avatar-lg ds-clickable">OK<span class="ds-avatar-status ds-led ds-led-success"></span></span>' +
-  '<span class="ds-avatar ds-avatar-md"><span class="ds-avatar-status ds-led ds-led-info"></span>IN</span>' +
+  '<span class="ds-avatar ds-avatar-lg ds-clickable">OK<span class="ds-avatar-status ds-led ds-led-success" aria-hidden="true"></span></span>' +
+  '<span class="ds-avatar ds-avatar-md"><span class="ds-avatar-status ds-led ds-led-info" aria-hidden="true"></span>IN</span>' +
   "</div>";
 
 demos["code-block"] = () =>
@@ -463,8 +463,8 @@ demos.composer = () =>
   '<div class="ds-composer">' +
   '<textarea rows="2" placeholder="输入消息，Enter 发送"></textarea>' +
   '<div class="ds-composer-actions">' +
-  '<button type="button" class="ds-round ds-focus" data-composer-more aria-label="更多" data-icon="plus"></button>' +
-  '<button type="button" class="ds-round ds-focus" aria-label="提及" data-icon="at"></button>' +
+  '<button type="button" class="ds-round ds-focus" data-composer-more aria-label="更多" title="更多" data-icon="plus"></button>' +
+  '<button type="button" class="ds-round ds-focus" aria-label="提及" title="提及" data-icon="at"></button>' +
   '<span class="ex-flex"></span>' +
   '<button type="button" class="ds-btn ds-btn-primary ds-focus">发送</button>' +
   "</div>" +
@@ -488,7 +488,7 @@ demos["approval-card"] = () =>
   '<div class="ds-approval" data-approval>' +
   '<div class="ds-approval-head">' + led("off") +
   '<span class="ds-approval-title" data-approval-label>等待批准</span>' +
-  '<span class="ds-led ds-led-off" data-approval-status hidden></span></div>' +
+  '<span class="ds-led ds-led-off" data-approval-status aria-hidden="true" hidden></span></div>' +
   '<div class="ds-approval-body">允许代理修改 design-system 仓库中的组件参照实现，并推送到 origin/main。</div>' +
   '<div class="ds-approval-actions">' +
   '<button type="button" class="ds-btn ds-btn-primary ds-focus" data-approval-ok>批准</button>' +
@@ -543,8 +543,7 @@ const html = `<!DOCTYPE html>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>设计系统 · 组件参照</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Space+Mono:wght@400;700&display=swap" />
+<link rel="stylesheet" href="../src/fonts/fonts.css" />
 <link rel="stylesheet" href="../dist/tokens.css" />
 <link rel="stylesheet" href="../src/components/index.css" />
 <link rel="stylesheet" href="./examples.css" />
