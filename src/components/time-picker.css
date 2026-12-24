@@ -11,7 +11,7 @@
 .ds .ds-time-trigger:disabled { background: var(--disabledBg); color: var(--disabledText); cursor: not-allowed; }
 .ds .ds-time-panel {
   position: absolute; z-index: 40; top: calc(100% + 8px); left: 0;
-  display: flex; gap: 4px; padding: 8px; border-radius: 20px;
+  display: flex; gap: 4px; padding: 4px; border-radius: 20px;
   border: 1px solid var(--border); background: var(--surface);
   box-shadow: 0 8px 24px rgba(0,0,0,0.24);
 }

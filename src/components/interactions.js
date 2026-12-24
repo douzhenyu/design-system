@@ -588,3 +588,66 @@ export function mountSteps(root) {
 }
 
 export { icon, iconHTML, reduced };
+
+// Code block: copy (shows 已复制 for 1.5s) and expand/collapse.
+export function mountCodeBlock(root) {
+  const btn = root.querySelector("[data-copy]");
+  if (btn) {
+    let timer = 0;
+    btn.addEventListener("click", () => {
+      const lines = [...root.querySelectorAll("[data-code-lines] > *")];
+      const text = lines.map((l) => {
+        const src = l.querySelector(".ds-code-src");
+        const mark = l.querySelector(".ds-diff-mark");
+        const prefix = mark ? (mark.textContent.trim() === "+" ? "+" : mark.textContent.trim() === "−" ? "-" : " ") : "";
+        return prefix + (src ? src.textContent : l.textContent);
+      }).join("\n");
+      try { void navigator.clipboard?.writeText(text); } catch { /* 复制失败不影响按钮反馈 */ }
+      btn.textContent = "已复制";
+      clearTimeout(timer);
+      timer = setTimeout(() => { btn.textContent = "复制"; }, 1500);
+    });
+  }
+  const more = root.querySelector("[data-code-expand]");
+  if (more) {
+    const all = [...root.querySelectorAll("[data-code-lines] > *")];
+    const total = all.length;
+    more.addEventListener("click", () => {
+      const open = more.getAttribute("aria-expanded") !== "true";
+      more.setAttribute("aria-expanded", open ? "true" : "false");
+      all.forEach((l, i) => { l.hidden = !open && i >= 6; });
+      more.textContent = open ? "收起" : "展开全部（" + total + " 行）";
+    });
+  }
+}
+
+// Chart: legend selects a series; hovering/focusing a point shows the reading bubble.
+export function mountChart(root) {
+  const keys = [...root.querySelectorAll(".ds-chart-key")];
+  keys.forEach((k) => {
+    k.addEventListener("click", () => {
+      const id = k.getAttribute("data-series");
+      const next = root.getAttribute("data-series") === id ? "" : id;
+      if (next) root.setAttribute("data-series", next); else root.removeAttribute("data-series");
+      keys.forEach((o) => o.setAttribute("aria-pressed", next && o.getAttribute("data-series") !== next ? "false" : "true"));
+    });
+  });
+  keys.forEach((o) => o.setAttribute("aria-pressed", "true"));
+  const plot = root.querySelector(".ds-chart-plot");
+  const tip = root.querySelector(".ds-chart-tip");
+  if (!plot || !tip) return;
+  const show = (pt) => {
+    tip.textContent = pt.getAttribute("data-tip") || "";
+    tip.style.left = pt.getAttribute("data-x") + "%";
+    tip.style.top = (parseFloat(pt.getAttribute("data-y")) / 200 * plot.clientHeight) + "px";
+    tip.hidden = false;
+  };
+  const hide = () => { tip.hidden = true; };
+  root.querySelectorAll(".ds-chart-pt").forEach((pt) => {
+    pt.addEventListener("mouseenter", () => show(pt));
+    pt.addEventListener("mouseleave", hide);
+    const hit = pt.querySelector(".ds-chart-hit");
+    hit?.addEventListener("focus", () => show(pt));
+    hit?.addEventListener("blur", hide);
+  });
+}

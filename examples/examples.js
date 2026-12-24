@@ -7,6 +7,7 @@ import {
   mountAccordion, mountTree, mountNumberInput, mountTagInput, mountOtp, mountDatePicker,
   mountTimePicker, mountCommandPalette, mountNotification, mountPopconfirm, mountHoverCard,
   mountUpload, mountComposer, mountApproval, mountDialog, mountSteps,
+  mountCodeBlock, mountChart,
 } from "../src/components/interactions.js";
 
 // Theme + reduced motion
@@ -117,3 +118,6 @@ document.querySelectorAll(".ds-toast-x").forEach((btn) => {
 });
 
 console.info("[design-system] examples ready");
+
+document.querySelectorAll("[data-code-block]").forEach(mountCodeBlock);
+document.querySelectorAll("[data-chart]").forEach(mountChart);

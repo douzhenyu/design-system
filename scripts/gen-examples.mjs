@@ -117,7 +117,7 @@ demos.checkbox = () =>
   "</div>";
 
 demos.radio = () =>
-  '<div class="ex-col" data-radios>' +
+  '<div class="ds-radio-group" data-radios>' +
   ["选项 A","选项 B","选项 C"].map((t,i) =>
     '<label class="ds-optlabel"><button type="button" class="ds-radio ds-focus" role="radio" aria-checked="' + (i===0) + '"></button>' + t + "</label>"
   ).join("") + "</div>";
@@ -373,7 +373,7 @@ demos.steps = () =>
   "</div>";
 
 demos.notification = () =>
-  '<div class="ds-notif-bell" data-notification style="display:inline-block;position:relative">' +
+  '<div class="ds-notif-bell" data-notification >' +
   '<button type="button" class="ds-iconbtn ds-focus" data-notif-toggle aria-label="通知" data-icon="bell"></button>' +
   '<span class="ds-notif-dot ds-led ds-led-alert" aria-hidden="true"></span>' +
   '<div class="ds-notif-panel" hidden>' +
@@ -409,15 +409,45 @@ demos.avatar = () =>
   "</div>";
 
 demos["code-block"] = () =>
-  '<div class="ds-code-block"><pre class="ds-code">--color-primary: #FFFFFF;\n--color-ledSuccess: #30D158;</pre></div>';
+  '<div class="ex-col">' +
+  '<div class="ex-caption">代码 · 行号 · 复制 · 折叠</div>' +
+  '<div class="ds-code-block" data-code-block>' +
+  '<div class="ds-code-head"><span class="ds-code ds-code-name">base.json</span>' +
+  '<button type="button" class="ds-code ds-code-copy ds-focus" data-copy>复制</button></div>' +
+  '<div class="ds-code-body" data-code-lines>' +
+  "<div class=\"ds-code-line\"><span class=\"ds-code ds-code-ln\">1</span><span class=\"ds-code ds-code-src\">{</span></div><div class=\"ds-code-line\"><span class=\"ds-code ds-code-ln\">2</span><span class=\"ds-code ds-code-src\">  \"direction\": \"K · 灯带状态\",</span></div><div class=\"ds-code-line\"><span class=\"ds-code ds-code-ln\">3</span><span class=\"ds-code ds-code-src\">  \"led\": { \"dotSize\": 7, \"gap\": 5, \"stripCount\": 12 },</span></div><div class=\"ds-code-line\"><span class=\"ds-code ds-code-ln\">4</span><span class=\"ds-code ds-code-src\">  \"glow\": { \"durationMs\": 2800 },</span></div><div class=\"ds-code-line\"><span class=\"ds-code ds-code-ln\">5</span><span class=\"ds-code ds-code-src\">  \"radius\": { \"input\": 12, \"card\": 20 }</span></div><div class=\"ds-code-line\"><span class=\"ds-code ds-code-ln\">6</span><span class=\"ds-code ds-code-src\">}</span></div><div class=\"ds-code-line\" hidden><span class=\"ds-code ds-code-ln\">7</span><span class=\"ds-code ds-code-src ds-code-comment\">// 呼吸光晕只用于彩色状态</span></div><div class=\"ds-code-line\" hidden><span class=\"ds-code ds-code-ln\">8</span><span class=\"ds-code ds-code-src\">\"breath\": \"only colored status\",</span></div><div class=\"ds-code-line\" hidden><span class=\"ds-code ds-code-ln\">9</span><span class=\"ds-code ds-code-src\">\"reducedMotion\": \"static mid glow\",</span></div><div class=\"ds-code-line\" hidden><span class=\"ds-code ds-code-ln\">10</span><span class=\"ds-code ds-code-src\">\"platform\": \"neutral\"</span></div>" +
+  '</div>' +
+  '<div class="ds-code-foot"><button type="button" class="ds-code ds-code-more ds-focus" data-code-expand aria-expanded="false">展开全部（10 行）</button></div>' +
+  '</div>' +
+  '<div class="ex-caption ex-gap">差异 · 新增绿灯 / 删除红灯</div>' +
+  '<div class="ds-code-block" data-code-block>' +
+  '<div class="ds-code-head"><span class="ds-code-sum"><span class="ds-code ds-code-name">themes.json</span>' +
+  '<span>' + led("success") + '<span class="ds-code ds-code-add">+2</span></span>' +
+  '<span>' + led("alert") + '<span class="ds-code ds-code-del">−1</span></span></span>' +
+  '<button type="button" class="ds-code ds-code-copy ds-focus" data-copy>复制</button></div>' +
+  '<div class="ds-code-diff" data-code-lines>' + "<div class=\"ds-diff-line\"><span class=\"ds-code ds-diff-mark\"></span><span class=\"ds-code ds-code-src\">  \"themes\": {</span></div><div class=\"ds-diff-line ds-diff-del\"><span class=\"ds-code ds-diff-mark\">−</span><span class=\"ds-code ds-code-src\">    \"default\": \"blue\",</span></div><div class=\"ds-diff-line ds-diff-add\"><span class=\"ds-code ds-diff-mark\">+</span><span class=\"ds-code ds-code-src\">    \"default\": \"dark\",</span></div><div class=\"ds-diff-line ds-diff-add\"><span class=\"ds-code ds-diff-mark\">+</span><span class=\"ds-code ds-code-src\">    \"light\": { \"bg\": \"#F2F2F2\" },</span></div><div class=\"ds-diff-line\"><span class=\"ds-code ds-diff-mark\"></span><span class=\"ds-code ds-code-src\">  }</span></div>" + '</div>' +
+  '</div>' +
+  '<div class="ex-caption ex-gap">禁用</div>' +
+  '<div class="ds-code-block ds-disabled">' +
+  '<div class="ds-code-head"><span class="ds-code ds-code-name">locked.json</span>' +
+  '<button type="button" class="ds-code ds-code-copy ds-focus" disabled>复制</button></div>' +
+  '<div class="ds-code-body"><span class="ds-code ds-code-src">{ "readonly": true }</span></div>' +
+  '</div>' +
+  '</div>';
 
 demos.chart = () =>
-  '<div class="ds-chart">' +
-  '<div class="ds-chart-legend"><span>' + led("on") + ' 主系列</span><span>' + led("off") + ' 对照</span></div>' +
-  '<svg viewBox="0 0 320 120" width="100%" height="120" role="img" aria-label="折线图">' +
-  '<polyline fill="none" stroke="var(--textSecondary)" stroke-width="1.5" stroke-dasharray="4 3" points="0,80 40,70 80,75 120,40 160,55 200,30 240,45 280,20 320,35"/>' +
-  '<polyline fill="none" stroke="var(--primary)" stroke-width="1.5" points="0,90 40,60 80,65 120,50 160,35 200,40 240,25 280,30 320,15"/>' +
-  "</svg></div>";
+  '<div class="ds-chart" data-chart>' +
+  '<div class="ds-chart-head"><span class="ds-chart-title">近 8 天调用量</span>' +
+  '<span class="ds-chart-legend">' +
+  '<button type="button" class="ds-chart-key ds-focus" data-series="a" aria-pressed="false"><svg width="16" height="7" aria-hidden="true"><line x1="0" y1="3.5" x2="16" y2="3.5" stroke="var(--primary)" stroke-width="1.5"/></svg>本周</button>' +
+  '<button type="button" class="ds-chart-key ds-focus" data-series="b" aria-pressed="false"><svg width="16" height="7" aria-hidden="true"><line x1="0" y1="3.5" x2="16" y2="3.5" stroke="var(--textSecondary)" stroke-width="1.5" stroke-dasharray="4 3"/></svg>上周</button>' +
+  '</span></div>' +
+  '<div class="ds-chart-plot">' +
+  '<svg viewBox="0 0 520 200" role="img" aria-label="折线图">' + "<line class=\"ds-chart-grid\" x1=\"32\" x2=\"508\" y1=\"176.0\" y2=\"176.0\"/><text class=\"ds-chart-tick\" x=\"26\" y=\"180.0\" text-anchor=\"end\">0</text><line class=\"ds-chart-grid\" x1=\"32\" x2=\"508\" y1=\"135.0\" y2=\"135.0\"/><text class=\"ds-chart-tick\" x=\"26\" y=\"139.0\" text-anchor=\"end\">20</text><line class=\"ds-chart-grid\" x1=\"32\" x2=\"508\" y1=\"94.0\" y2=\"94.0\"/><text class=\"ds-chart-tick\" x=\"26\" y=\"98.0\" text-anchor=\"end\">40</text><line class=\"ds-chart-grid\" x1=\"32\" x2=\"508\" y1=\"53.0\" y2=\"53.0\"/><text class=\"ds-chart-tick\" x=\"26\" y=\"57.0\" text-anchor=\"end\">60</text><line class=\"ds-chart-grid\" x1=\"32\" x2=\"508\" y1=\"12.0\" y2=\"12.0\"/><text class=\"ds-chart-tick\" x=\"26\" y=\"16.0\" text-anchor=\"end\">80</text><text class=\"ds-chart-tick\" x=\"32.0\" y=\"194\" text-anchor=\"middle\">一</text><text class=\"ds-chart-tick\" x=\"100.0\" y=\"194\" text-anchor=\"middle\">二</text><text class=\"ds-chart-tick\" x=\"168.0\" y=\"194\" text-anchor=\"middle\">三</text><text class=\"ds-chart-tick\" x=\"236.0\" y=\"194\" text-anchor=\"middle\">四</text><text class=\"ds-chart-tick\" x=\"304.0\" y=\"194\" text-anchor=\"middle\">五</text><text class=\"ds-chart-tick\" x=\"372.0\" y=\"194\" text-anchor=\"middle\">六</text><text class=\"ds-chart-tick\" x=\"440.0\" y=\"194\" text-anchor=\"middle\">日</text><text class=\"ds-chart-tick\" x=\"508.0\" y=\"194\" text-anchor=\"middle\">一</text><path class=\"ds-chart-line ds-chart-line-b\" d=\"M32.0 135.0 L100.0 126.8 L168.0 114.5 L236.0 118.6 L304.0 106.3 L372.0 108.4 L440.0 98.1 L508.0 92.0\"/><path class=\"ds-chart-line ds-chart-line-a\" d=\"M32.0 110.4 L100.0 94.0 L168.0 102.2 L236.0 69.4 L304.0 77.6 L372.0 51.0 L440.0 57.1 L508.0 32.5\"/><g class=\"ds-chart-pt\" data-tip=\"本周 32 · 上周 20\" data-x=\"6.15\" data-y=\"102.4\"><circle class=\"ds-chart-dot\" cx=\"32.0\" cy=\"110.4\" r=\"3\"/><rect class=\"ds-chart-hit\" x=\"18.0\" y=\"12\" width=\"28\" height=\"164\" tabindex=\"0\" aria-label=\"一 32\"/></g><g class=\"ds-chart-pt\" data-tip=\"本周 40 · 上周 24\" data-x=\"19.23\" data-y=\"86.0\"><circle class=\"ds-chart-dot\" cx=\"100.0\" cy=\"94.0\" r=\"3\"/><rect class=\"ds-chart-hit\" x=\"86.0\" y=\"12\" width=\"28\" height=\"164\" tabindex=\"0\" aria-label=\"二 40\"/></g><g class=\"ds-chart-pt\" data-tip=\"本周 36 · 上周 30\" data-x=\"32.31\" data-y=\"94.2\"><circle class=\"ds-chart-dot\" cx=\"168.0\" cy=\"102.2\" r=\"3\"/><rect class=\"ds-chart-hit\" x=\"154.0\" y=\"12\" width=\"28\" height=\"164\" tabindex=\"0\" aria-label=\"三 36\"/></g><g class=\"ds-chart-pt\" data-tip=\"本周 52 · 上周 28 · 达标\" data-x=\"45.38\" data-y=\"61.4\"><circle class=\"ds-chart-dot ds-chart-dot-success\" cx=\"236.0\" cy=\"69.4\" r=\"3.5\"/><rect class=\"ds-chart-hit\" x=\"222.0\" y=\"12\" width=\"28\" height=\"164\" tabindex=\"0\" aria-label=\"四 52\"/></g><g class=\"ds-chart-pt\" data-tip=\"本周 48 · 上周 34\" data-x=\"58.46\" data-y=\"69.6\"><circle class=\"ds-chart-dot\" cx=\"304.0\" cy=\"77.6\" r=\"3\"/><rect class=\"ds-chart-hit\" x=\"290.0\" y=\"12\" width=\"28\" height=\"164\" tabindex=\"0\" aria-label=\"五 48\"/></g><g class=\"ds-chart-pt\" data-tip=\"本周 61 · 上周 33 · 异常\" data-x=\"71.54\" data-y=\"43.0\"><circle class=\"ds-chart-dot ds-chart-dot-alert\" cx=\"372.0\" cy=\"51.0\" r=\"3.5\"/><rect class=\"ds-chart-hit\" x=\"358.0\" y=\"12\" width=\"28\" height=\"164\" tabindex=\"0\" aria-label=\"六 61\"/></g><g class=\"ds-chart-pt\" data-tip=\"本周 58 · 上周 38\" data-x=\"84.62\" data-y=\"49.1\"><circle class=\"ds-chart-dot\" cx=\"440.0\" cy=\"57.1\" r=\"3\"/><rect class=\"ds-chart-hit\" x=\"426.0\" y=\"12\" width=\"28\" height=\"164\" tabindex=\"0\" aria-label=\"日 58\"/></g><g class=\"ds-chart-pt\" data-tip=\"本周 70 · 上周 41\" data-x=\"97.69\" data-y=\"24.5\"><circle class=\"ds-chart-dot\" cx=\"508.0\" cy=\"32.5\" r=\"3\"/><rect class=\"ds-chart-hit\" x=\"494.0\" y=\"12\" width=\"28\" height=\"164\" tabindex=\"0\" aria-label=\"一 70\"/></g>" + '</svg>' +
+  '<div class="ds-chart-tip" hidden></div>' +
+  '</div>' +
+  '<div class="ds-chart-status"><span>' + led("success") + '达标</span><span>' + led("alert") + '异常</span><span>' + led("info") + '预测</span></div>' +
+  '</div>';
 
 demos["message-bubble"] = () =>
   '<div class="ex-col ex-msg-thread">' +

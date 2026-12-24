@@ -1,5 +1,45 @@
-/* chart — reference styles from preview + layout extras */
+/* Chart — per components/chart.md: card radius 20, padding 16; axes/grid 1px border; ticks caption 12/16 textSecondary; line 1.5; points 6; status points 7 with breath. */
 .ds .ds-chart {
-  border-radius: 16px; border: 1px solid var(--border); background: var(--surface); padding: 12px;
+  border-radius: 20px; border: 1px solid var(--border); background: var(--surface); padding: 16px;
+  max-width: 560px;
 }
-.ds .ds-chart-legend { display: flex; gap: 12px; margin-bottom: 8px; font-size: 12px; color: var(--textSecondary); }
+.ds .ds-chart-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;
+}
+.ds .ds-chart-title { font-size: 14px; line-height: 20px; color: var(--text); }
+.ds .ds-chart-legend { display: inline-flex; gap: 12px; font-size: 12px; line-height: 16px; color: var(--textSecondary); }
+.ds .ds-chart-key {
+  display: inline-flex; align-items: center; gap: 6px; border: none; background: transparent; padding: 0;
+  cursor: pointer; font-size: 12px; line-height: 16px; color: var(--text); border-radius: 4px;
+}
+.ds .ds-chart-key[aria-pressed="false"] { color: var(--textSecondary); }
+.ds .ds-chart-key svg { display: block; }
+.ds .ds-chart-plot { position: relative; height: 200px; }
+.ds .ds-chart-plot svg { display: block; width: 100%; height: 200px; }
+.ds .ds-chart-grid { stroke: var(--border); stroke-width: 1; }
+.ds .ds-chart-tick { fill: var(--textSecondary); font-size: 12px; font-variant-numeric: tabular-nums; }
+.ds .ds-chart-line { fill: none; stroke-width: 1.5; transition: stroke 120ms ease; }
+.ds .ds-chart-line-a { stroke: var(--primary); }
+.ds .ds-chart-line-b { stroke: var(--textSecondary); stroke-dasharray: 4 3; }
+.ds .ds-chart-dot { fill: var(--primary); transition: fill 120ms ease; }
+.ds .ds-chart-dot-success { fill: var(--ledSuccess); }
+.ds .ds-chart-dot-alert { fill: var(--ledAlert); }
+.ds .ds-chart-hit { fill: transparent; outline: none; cursor: default; }
+.ds .ds-chart-hit:focus-visible + circle, .ds .ds-chart-pt:hover .ds-chart-dot { stroke: var(--focus); stroke-width: 2; }
+.ds .ds-chart-pt:hover .ds-chart-dot { r: 5px; }
+/* selected series keeps its color, the others drop to ledOff */
+.ds .ds-chart[data-series="b"] .ds-chart-line-a, .ds .ds-chart[data-series="b"] .ds-chart-dot { stroke: var(--ledOff); }
+.ds .ds-chart[data-series="b"] .ds-chart-dot { fill: var(--ledOff); }
+.ds .ds-chart[data-series="a"] .ds-chart-line-b { stroke: var(--ledOff); }
+.ds .ds-chart-status { display: flex; gap: 16px; margin-top: 8px; font-size: 12px; line-height: 16px; color: var(--textSecondary); }
+.ds .ds-chart-status span { display: inline-flex; align-items: center; gap: 6px; }
+.ds .ds-chart-tip {
+  position: absolute; transform: translate(-50%, -100%); padding: 4px 8px; border-radius: 12px;
+  background: var(--surface); border: 1px solid var(--border); font-size: 12px; line-height: 16px;
+  color: var(--text); white-space: nowrap; pointer-events: none; font-variant-numeric: tabular-nums; z-index: 2;
+}
+.ds .ds-chart-tip[hidden] { display: none !important; }
+.ds .ds-chart-empty {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 14px; line-height: 20px; color: var(--textSecondary);
+}

@@ -7,9 +7,9 @@
 
 .ds .ds-avatar:disabled { color: var(--disabledText); cursor: not-allowed; }
 
-.ds .ds-avatar-sm { width: 24px; height: 24px; font-size: 10px; }
-.ds .ds-avatar-md { width: 32px; height: 32px; font-size: 12px; }
-.ds .ds-avatar-lg { width: 48px; height: 48px; font-size: 16px; }
+.ds .ds-avatar-sm { width: 24px; height: 24px; font-size: 12px; line-height: 16px; }
+.ds .ds-avatar-md { width: 32px; height: 32px; font-size: 14px; line-height: 20px; }
+.ds .ds-avatar-lg { width: 40px; height: 40px; font-size: 14px; line-height: 20px; }
 .ds .ds-avatar-status {
   position: absolute; right: -1px; bottom: -1px; width: 7px; height: 7px; border-radius: 999px;
   box-shadow: 0 0 0 2px var(--surface);

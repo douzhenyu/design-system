@@ -18,7 +18,7 @@
 .ds .ds-topt:disabled { color: var(--disabledText); cursor: not-allowed; }
 
 .ds .ds-toolbar {
-  display: inline-flex; align-items: center; gap: 2px; padding: 4px; border-radius: 12px;
+  display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: 12px;
   border: 1px solid var(--border); background: var(--surface);
 }
 .ds .ds-iconbtn {
@@ -29,5 +29,5 @@
 .ds .ds-iconbtn:hover:not(:disabled):not([aria-pressed="true"]) { background: var(--surfaceMuted); }
 .ds .ds-iconbtn:active:not(:disabled) { transform: scale(0.96); }
 .ds .ds-iconbtn[aria-pressed="true"],
-.ds .ds-iconbtn[aria-pressed="true"]:hover:not(:disabled) { background: var(--selected); color: var(--text); }
+.ds .ds-iconbtn[aria-pressed="true"]:hover:not(:disabled) { background: var(--primary); color: var(--onPrimary); }
 .ds .ds-iconbtn:disabled { color: var(--disabledText); cursor: not-allowed; }

@@ -16,7 +16,7 @@
 .ds .ds-tagbox input:disabled { color: var(--disabledText); cursor: not-allowed; }
 
 .ds .ds-tag {
-  display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px;
+  display: inline-flex; align-items: center; gap: 6px; height: 20px; padding: 0 6px;
   border-radius: 999px; font-size: 12px; line-height: 16px;
 }
 .ds .ds-tag-success { background: var(--successSoft); color: var(--successText); }

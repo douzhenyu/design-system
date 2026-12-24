@@ -1,11 +1,11 @@
 /* notification — reference styles from preview + layout extras */
-.ds .ds-notif-bell { position: relative; }
+.ds .ds-notif-bell { position: relative; display: inline-block; }
 .ds .ds-notif-dot {
   position: absolute; top: 4px; right: 4px; width: 7px; height: 7px; border-radius: 999px;
 }
 .ds .ds-notif-panel {
   position: absolute; z-index: 40; top: calc(100% + 8px); right: 0; width: 320px;
-  padding: 8px; border-radius: 20px; border: 1px solid var(--border); background: var(--surface);
+  padding: 16px; border-radius: 20px; border: 1px solid var(--border); background: var(--surface);
   box-shadow: 0 8px 24px rgba(0,0,0,0.24);
 }
 .ds .ds-notif-panel[hidden] { display: none !important; }
