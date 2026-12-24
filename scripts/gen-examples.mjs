@@ -515,7 +515,7 @@ const iconOverview =
   "</div>" +
   '<div class="ex-caption ex-gap">三档尺寸</div>' +
   '<div class="ex-row ex-icon-sizes">' +
-  [[16, "输入框内、树节点"], [18, "默认"], [20, "上传、空状态等单独出现"]].map(([sz, use]) =>
+  [[16, "输入框内、树节点"], [18, "默认"], [20, "上传等单独出现"]].map(([sz, use]) =>
     '<div class="ex-icon-size">' + icon("search", sz) + '<span class="ds-mono ex-tiny">' + sz + '</span><span class="ex-icon-label">' + use + "</span></div>"
   ).join("") +
   "</div>" +
