@@ -14,7 +14,7 @@
 
 - `tokens/base.json`：固定数值，包括字体、间距、圆角、焦点描边、动效、文字提示延时、灯带、呼吸光晕
 - `tokens/themes.json`：颜色配置。`dark` 和 `light` 两套方向 K，默认 `dark`
-- `components/`：22 个组件的状态，以及什么时候用、什么时候不用
+- `components/`：44 个组件的状态，以及什么时候用、什么时候不用
 
 ## 组件
 
@@ -51,6 +51,43 @@
 - `components/empty-state.md`：Empty State 空状态
 - `components/drawer.md`：Drawer / Sheet 抽屉与面板
 - `components/toolbar.md`：Toolbar 工具栏
+
+### 输入扩展（7）
+
+- `components/textarea.md`：Textarea 多行输入框
+- `components/number-input.md`：Number Input 数字输入 / 步进器
+- `components/tag-input.md`：Tag Input 标签输入框
+- `components/one-time-code.md`：One-time Code 验证码输入
+- `components/date-picker.md`：Date Picker 日期选择
+- `components/time-picker.md`：Time Picker 时间选择
+- `components/upload.md`：Upload 文件上传
+
+### 导航与结构（4）
+
+- `components/command-palette.md`：Command Palette 命令面板
+- `components/accordion.md`：Accordion 折叠面板
+- `components/tree.md`：Tree 树形控件
+- `components/steps.md`：Steps 步骤条
+
+### 反馈与资料（3）
+
+- `components/notification.md`：Notification 通知
+- `components/popconfirm.md`：Popconfirm 气泡确认
+- `components/hover-card.md`：Hover Card 悬浮资料卡
+
+### 数据展示（3）
+
+- `components/avatar.md`：Avatar 头像
+- `components/code-block.md`：Code Block 代码块
+- `components/chart.md`：Chart 图表
+
+### AI 对话（5）
+
+- `components/message-bubble.md`：Message Bubble 消息气泡
+- `components/composer.md`：Composer 对话输入栏
+- `components/thinking-trace.md`：Thinking Trace 思考过程
+- `components/streaming-text.md`：Streaming Text 流式文本
+- `components/approval-card.md`：Approval Card 审批卡片
 
 ## 怎么用颜色
 
