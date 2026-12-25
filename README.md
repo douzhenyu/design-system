@@ -4,6 +4,8 @@
 
 当前版本 `v0.1.0`，变更记录见 [`CHANGELOG.md`](CHANGELOG.md)。
 
+展示网站在 [`site/index.html`](site/index.html)，用静态服务器打开。页面包括首页、组件、图标和文档。
+
 ## 目录
 
 - [怎么在工具里引用](#怎么在工具里引用)

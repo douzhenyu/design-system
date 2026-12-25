@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>设计系统 · 文档</title>
+<meta name="description" content="设计系统接入文档" />
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("ds-site-theme");
+    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="../src/fonts/fonts.css" />
+<link rel="stylesheet" href="../dist/tokens.css" />
+<link rel="stylesheet" href="../src/components/index.css" />
+<link rel="stylesheet" href="../examples/examples.css" />
+<link rel="stylesheet" href="./site.css" />
+</head>
+<body class="ds site">
+<a class="site-skip" href="#main">跳到正文</a>
+<header class="site-top">
+  <a class="site-brand" href="./index.html">
+    <span class="ds-led ds-led-on" aria-hidden="true"></span>
+    <span>设计系统</span>
+  </a>
+  <nav class="site-nav" aria-label="网站">
+    <a href="./index.html">首页</a>
+    <a href="./components.html">组件</a>
+    <a href="./icons.html">图标</a>
+    <a href="./docs.html" aria-current="page">文档</a>
+  </nav>
+  <button type="button" class="ds-btn ds-btn-secondary site-theme" data-theme-toggle aria-pressed="false">浅色</button>
+</header>
+<main id="main" class="site-docs">
+  <nav class="site-doc-nav" aria-label="文档目录">
+    <h2>开始</h2>
+    <a href="#intro">介绍</a>
+    <a href="#install">安装</a>
+    <a href="#styles">引入样式</a>
+    <a href="#theme">主题</a>
+    <div class="site-nav-group">
+      <h2>框架</h2>
+      <a href="#react">React</a>
+      <a href="#vue">Vue</a>
+      <a href="#classes">class 用法</a>
+    </div>
+    <div class="site-nav-group">
+      <h2>规范</h2>
+      <a href="#color">颜色</a>
+      <a href="#type">字体与圆角</a>
+      <a href="#icons">图标</a>
+      <a href="#components">组件</a>
+    </div>
+  </nav>
+  <article class="site-doc">
+    <h1 id="intro">介绍</h1>
+    <p>这是之后做工具类软件时共用的设计规范。当前版本 <code>0.1.0</code>。规范本身不绑定平台。</p>
+    <p>方向是 <strong>K · 灯带状态</strong>。黑白灰为主，颜色只做状态。界面保持扁平，状态用小灯点表示，进度用灯带亮起的数量表示。</p>
+    <p class="site-muted">仓库里的 <code>src/components/</code> 和 <code>examples/</code> 是网页参照实现，用原生 HTML / CSS / JS。不是网页的工具，把这里当作对照标准。</p>
+
+    <h2 id="install">安装</h2>
+    <p>用 git 依赖安装。仓库是私有的 <code>douzhenyu/design-system</code>，安装的机器需要对它有读取权限。</p>
+    <div class="site-codewrap">
+      <pre id="doc-install">npm install github:douzhenyu/design-system</pre>
+      <button type="button" class="site-copy ds-focus" data-copy="#doc-install" aria-label="复制安装命令"><span data-icon="copy" data-size="16"></span><span data-copy-label>复制</span></button>
+    </div>
+    <pre>pnpm add github:douzhenyu/design-system
+yarn add https://github.com/douzhenyu/design-system.git</pre>
+    <p>包名是 <code>@douzhenyu/design-system</code>。<code>"private": true</code> 只阻止发布到 npm，不影响 git 依赖安装。</p>
+    <p>也可以把仓库作为 git submodule，或直接拷进项目，再按本地路径引用文件。</p>
+
+    <h2 id="styles">引入样式</h2>
+    <p>在应用入口按顺序引入三份 CSS：</p>
+    <pre>import "@douzhenyu/design-system/fonts.css";
+import "@douzhenyu/design-system/tokens.css";
+import "@douzhenyu/design-system/components.css";</pre>
+    <table>
+      <thead><tr><th>导出路径</th><th>实际文件</th></tr></thead>
+      <tbody>
+        <tr><td><code>@douzhenyu/design-system/fonts.css</code></td><td><code>src/fonts/fonts.css</code></td></tr>
+        <tr><td><code>@douzhenyu/design-system/tokens.css</code></td><td><code>dist/tokens.css</code></td></tr>
+        <tr><td><code>@douzhenyu/design-system/components.css</code></td><td><code>src/components/index.css</code></td></tr>
+        <tr><td><code>@douzhenyu/design-system/react</code></td><td><code>packages/react</code></td></tr>
+        <tr><td><code>@douzhenyu/design-system/vue</code></td><td><code>packages/vue</code></td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="theme">主题</h2>
+    <ul>
+      <li>宿主根节点加 <code>class="ds"</code>。组件样式以 <code>.ds</code> 为作用域。</li>
+      <li>默认深色。浅色在根节点或其祖先加 <code>data-theme="light"</code>。</li>
+      <li>减少动态：给带 <code>class="ds"</code> 的节点加 <code>ds-reduced</code>。系统开启减少动态时，样式也会自动减少动态。</li>
+    </ul>
+    <pre>&lt;html lang="zh-CN" data-theme="light"&gt;
+  &lt;body class="ds"&gt;</pre>
+
+    <h2 id="react">React</h2>
+    <p>薄封装从 <code>@douzhenyu/design-system/react</code> 引入。React 18 及以上是可选 peer。</p>
+    <pre>import { DsProvider, Button, Input, Switch, Slider, Dialog, Icon } from "@douzhenyu/design-system/react";
+
+export function App() {
+  return (
+    &lt;DsProvider&gt;
+      &lt;Button variant="primary"&gt;保存&lt;/Button&gt;
+      &lt;Switch defaultChecked onCheckedChange={console.log} /&gt;
+      &lt;Slider defaultValue={40} onChange={console.log} /&gt;
+      &lt;Icon name="folder" size={18} /&gt;
+    &lt;/DsProvider&gt;
+  );
+}</pre>
+    <p>有状态组件支持受控和非受控。浅色用 <code>&lt;DsProvider theme="light"&gt;</code>，或根节点 <code>data-theme="light"</code>。</p>
+
+    <h2 id="vue">Vue</h2>
+    <p>薄封装从 <code>@douzhenyu/design-system/vue</code> 引入。Vue 3 是可选 peer。状态优先用 <code>v-model</code>。</p>
+    <pre>import { DsProvider, Button, Input, Switch, Slider, Dialog, Icon } from "@douzhenyu/design-system/vue";</pre>
+    <pre>&lt;template&gt;
+  &lt;DsProvider&gt;
+    &lt;Button variant="primary"&gt;保存&lt;/Button&gt;
+    &lt;Switch v-model="on" /&gt;
+    &lt;Slider v-model="vol" /&gt;
+    &lt;Icon name="folder" :size="18" /&gt;
+  &lt;/DsProvider&gt;
+&lt;/template&gt;</pre>
+    <p>更完整的说明见 <a href="../docs/frameworks.md">docs/frameworks.md</a>。</p>
+
+    <h2 id="classes">class 用法</h2>
+    <p>不用封装时，直接写 <code>ds-</code> 标记。结构对照 <a href="../examples/index.html">examples/index.html</a>。</p>
+    <pre>&lt;button type="button" class="ds-btn ds-btn-primary ds-focus"&gt;保存&lt;/button&gt;</pre>
+    <p>图标从 <code>@douzhenyu/design-system/icons.js</code> 引入 <code>iconHTML(name, size)</code> 或 <code>icon(name, size)</code>。加载后会自动挂上悬停和键盘聚焦动效。</p>
+    <p>有交互的组件，在节点进入页面后再调用对应的 <code>mount*</code>。</p>
+
+    <h2 id="color">颜色</h2>
+    <p>组件只引用颜色名字，不写死色值。默认深色背景 <code>#0A0A0A</code>，表面 <code>#141414</code>，文字 <code>#F5F5F5</code>，次要文字 <code>#8C8C8C</code>，边框 <code>#262626</code>。浅色背景 <code>#F2F2F2</code>，表面 <code>#FFFFFF</code>，文字 <code>#0A0A0A</code>，次要文字 <code>#5F5F5F</code>。</p>
+    <table>
+      <thead><tr><th>状态</th><th>含义</th></tr></thead>
+      <tbody>
+        <tr><td>绿</td><td>成功、完成、在线</td></tr>
+        <tr><td>蓝</td><td>进行中、同步、信息</td></tr>
+        <tr><td>红</td><td>错误、警示、录制、危险</td></tr>
+        <tr><td>黑白灰</td><td>界面本身，以及等待、未开始、警告</td></tr>
+      </tbody>
+    </table>
+    <p>呼吸光晕只用于红、绿、蓝灯点和红、绿、蓝状态标签。黑、白、灰的点不发彩色光。</p>
+
+    <h2 id="type">字体与圆角</h2>
+    <p>网页参照使用本地字体 Inter、Noto Sans SC 和 Space Mono。短英文标签用 Space Mono 大写。</p>
+    <p>间距只取 4、8、12、16、24、32。圆角：控件 12，卡片 20，按钮和胶囊 999。</p>
+
+    <h2 id="icons">图标</h2>
+    <p>只用描边图标，网格 24×24，线宽 1.5。尺寸只用 16、18、20。共 32 个，另有 bell-off 和 folder-open。悬停或键盘聚焦时播放动作，减少动态时静止。</p>
+    <p><a href="./icons.html">打开图标浏览</a></p>
+
+    <h2 id="components">组件</h2>
+    <p>共 45 个。浏览页按分类列出，并链到参照页对应位置。</p>
+    <p><a href="./components.html">打开组件浏览</a> · <a href="../examples/index.html">打开组件参照</a> · <a href="../README.md">README</a></p>
+  </article>
+</main>
+<footer class="site-foot">
+  <p>方向 K · 灯带状态 · v0.1.0 · 规范不绑定平台</p>
+  <p><a href="../examples/index.html">组件参照</a> · <a href="../README.md">README</a> · <a href="https://github.com/douzhenyu/design-system">GitHub</a></p>
+</footer>
+<script type="module" src="./site.js"></script>
+</body>
+</html>
