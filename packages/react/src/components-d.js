@@ -1,6 +1,8 @@
 import { createElement as h, forwardRef, useEffect, useRef, useState } from "react";
 import { cx, useControllable } from "./utils.js";
 import { Led } from "./Led.js";
+import { IconGlyph } from "./glyph.js";
+import { CHART_INNER_HTML } from "../../chart-markup.js";
 import {
   mountDatePicker,
   mountTimePicker,
@@ -47,6 +49,7 @@ export function DatePicker({
       "aria-expanded": "false",
     },
       h("span", { "data-date-value": "", className: "ds-ph" }, placeholder),
+      h(IconGlyph, { name: "calendar", size: 16 }),
     ),
     h("div", { className: "ds-date-panel", hidden: true },
       h("div", { className: "ds-date-month" },
@@ -56,7 +59,9 @@ export function DatePicker({
           "data-date-shift": "-1",
           "aria-label": "上个月",
           title: "上个月",
-        }, "‹"),
+          "data-icon": "chevron",
+          "data-size": "18",
+        }, h(IconGlyph, { name: "chevron", size: 18, rotate: 90 })),
         h("span", { className: "ds-date-month-label" }),
         h("button", {
           type: "button",
@@ -64,13 +69,16 @@ export function DatePicker({
           "data-date-shift": "1",
           "aria-label": "下个月",
           title: "下个月",
-        }, "›"),
+          "data-icon": "chevron",
+          "data-size": "18",
+        }, h(IconGlyph, { name: "chevron", size: 18, rotate: -90 })),
       ),
       h("div", { className: "ds-date-week" },
         ["一", "二", "三", "四", "五", "六", "日"].map((d) => h("span", { key: d }, d)),
       ),
       h("div", { className: "ds-date-grid" }),
     ),
+    h("div", { className: "ds-date-hint" }, mode === "range" ? "范围：端点主色，中间 selected" : "周一起 · 选中为主色块 · 今天亮灯"),
   );
 }
 
@@ -92,7 +100,8 @@ export function TimePicker({ value = "14:30", className, ...rest }) {
     "data-timepicker": "",
   },
     h("button", { type: "button", className: "ds-time-trigger ds-focus", "aria-expanded": "false" },
-      h("span", { "data-time-value": "" }, value)),
+      h("span", { "data-time-value": "" }, value),
+      h(IconGlyph, { name: "clock", size: 16 })),
     h("div", { className: "ds-time-panel", hidden: true },
       h("div", { className: "ds-time-col ds-noscroll" },
         hours.map((hh) => h("button", {
@@ -157,7 +166,7 @@ export function CommandPalette({
           className: "ds-cmd ds-focus",
           "aria-selected": i === 0 ? "true" : "false",
           onClick: () => { it.onSelect?.(); setOpen(false); },
-        }, it.label)),
+        }, h(IconGlyph, { name: "search", size: 16 }), h("span", null, it.label))),
       ),
       h("div", { "data-cmd-empty": "", hidden: true }, "无匹配结果"),
     ),
@@ -168,7 +177,6 @@ export function CommandPalette({
 /* ---------- Upload / Composer / ApprovalCard ---------- */
 export function Upload({ onFiles, className, children, ...rest }) {
   const rootRef = useRef(null);
-  const inputRef = useRef(null);
   useEffect(() => {
     const el = rootRef.current;
     if (!el) return undefined;
@@ -180,31 +188,26 @@ export function Upload({ onFiles, className, children, ...rest }) {
     ref: rootRef,
     className: cx("ds-upload", className),
     "data-upload": "",
-    onDragOver: (e) => e.preventDefault(),
-    onDrop: (e) => {
-      e.preventDefault();
-      onFiles?.(e.dataTransfer?.files);
-    },
   },
+    h("div", { className: "ds-drop", role: "button", tabIndex: 0 },
+      h(IconGlyph, { name: "upload", size: 20 }),
+      h("div", null, "点击或拖入文件"),
+      h("div", null, "支持任意类型，仅作参照演示"),
+      children,
+    ),
     h("input", {
-      ref: inputRef,
       type: "file",
       hidden: true,
-      "data-upload-input": "",
       multiple: true,
       onChange: (e) => onFiles?.(e.target.files),
     }),
-    children || h("button", {
-      type: "button",
-      className: "ds-btn ds-btn-secondary ds-focus",
-      "data-upload-trigger": "",
-      onClick: () => inputRef.current?.click(),
-    }, "选择文件"),
+    h("div", { className: "ds-upload-list" }),
   );
 }
 
+
 export function Composer({
-  value, defaultValue = "", onChange, onSubmit, placeholder = "输入消息…", className, ...rest
+  value, defaultValue = "", onChange, onSubmit, placeholder = "输入消息，Enter 发送", className, ...rest
 }) {
   const [val, setVal] = useControllable(value, defaultValue, onChange);
   const rootRef = useRef(null);
@@ -214,26 +217,57 @@ export function Composer({
     const api = mountComposer(el);
     return () => api?.destroy?.();
   }, []);
-  return h("form", {
+  return h("div", {
     ...rest,
     ref: rootRef,
-    className: cx("ds-composer", className),
+    className: cx("ds-composer-wrap", className),
     "data-composer": "",
-    onSubmit: (e) => {
-      e.preventDefault();
-      onSubmit?.(val);
-    },
   },
-    h("textarea", {
-      className: "ds-textarea ds-focus",
-      "data-composer-input": "",
-      value: val,
-      placeholder,
-      onChange: (e) => setVal(e.target.value),
-    }),
-    h("button", { type: "submit", className: "ds-btn ds-btn-primary ds-focus" }, "发送"),
+    h("div", { className: "ds-composer" },
+      h("textarea", {
+        rows: 2,
+        placeholder,
+        value: val,
+        onChange: (e) => setVal(e.target.value),
+        onKeyDown: (e) => {
+          if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
+            onSubmit?.(val);
+          }
+        },
+      }),
+      h("div", { className: "ds-composer-actions" },
+        h("button", {
+          type: "button",
+          className: "ds-round ds-focus",
+          "data-composer-more": "",
+          "aria-label": "更多",
+          title: "更多",
+          "data-icon": "plus",
+        }, h(IconGlyph, { name: "plus" })),
+        h("button", {
+          type: "button",
+          className: "ds-round ds-focus",
+          "aria-label": "提及",
+          title: "提及",
+          "data-icon": "at",
+        }, h(IconGlyph, { name: "at" })),
+        h("span", { style: { flex: 1 } }),
+        h("button", {
+          type: "button",
+          className: "ds-btn ds-btn-primary ds-focus",
+          onClick: () => onSubmit?.(val),
+        }, "发送"),
+      ),
+      h("div", { className: "ds-composer-menu", hidden: true },
+        h("button", { type: "button", className: "ds-option ds-focus" }, "上传文件"),
+        h("button", { type: "button", className: "ds-option ds-focus" }, "插入代码"),
+        h("button", { type: "button", className: "ds-option ds-focus" }, "粘贴截图"),
+      ),
+    ),
   );
 }
+
 
 export function ApprovalCard({
   title = "等待批准", description, onApprove, onReject, className, ...rest
@@ -321,9 +355,19 @@ export function Chart({ className, children, ...rest }) {
     if (!el) return undefined;
     const api = mountChart(el);
     return () => api?.destroy?.();
-  }, []);
-  return h("div", { ...rest, ref: rootRef, className: cx("ds-chart", className), "data-chart": "" }, children);
+  }, [children]);
+  if (children) {
+    return h("div", { ...rest, ref: rootRef, className: cx("ds-chart", className), "data-chart": "" }, children);
+  }
+  return h("div", {
+    ...rest,
+    ref: rootRef,
+    className: cx("ds-chart", className),
+    "data-chart": "",
+    dangerouslySetInnerHTML: { __html: CHART_INNER_HTML },
+  });
 }
+
 
 export function StreamingText({
   segments = [], intervalMs = 650, className, ...rest
@@ -356,7 +400,7 @@ export function ThinkingTrace({
     },
       h(Led, { kind: "info" }),
       h("span", null, title),
-      h("span", { className: "ds-acc-caret" }),
+      h("span", { className: "ds-acc-caret", "data-icon": "chevron", "data-size": "18", "aria-hidden": "true" }, h(IconGlyph, { name: "chevron", size: 18 })),
     ),
     h("div", { className: "ds-trace-body", hidden: !open }, children),
   );
@@ -419,6 +463,7 @@ export const Terminal = forwardRef(function Terminal(props, ref) {
     "data-follow": follow ? "on" : "off",
   },
     h("div", { className: "ds-term-head" },
+      h(IconGlyph, { name: "terminal", size: 18 }),
       h("span", { className: "ds-term-title" }, title),
       h("span", { className: "ds-term-state" },
         h(Led, { kind: state === "running" ? "info" : state === "done" ? "success" : state === "error" ? "alert" : "off" }),
@@ -432,6 +477,22 @@ export const Terminal = forwardRef(function Terminal(props, ref) {
           "data-term-follow": "",
           "aria-pressed": follow ? "true" : "false",
         }, "跟随最新"),
+        h("button", {
+          type: "button",
+          className: "ds-iconbtn ds-focus",
+          "data-term-stop": "",
+          "aria-label": "停止",
+          title: "停止",
+          "data-icon": "square",
+        }, h(IconGlyph, { name: "square" })),
+        h("button", {
+          type: "button",
+          className: "ds-iconbtn ds-focus",
+          "data-term-download": "",
+          "aria-label": "下载日志",
+          title: "下载日志",
+          "data-icon": "download",
+        }, h(IconGlyph, { name: "download" })),
       ),
     ),
     h("div", {

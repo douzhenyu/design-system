@@ -1,6 +1,7 @@
 import { defineComponent, h, ref, computed, onMounted, onBeforeUnmount, watch } from "vue";
 import { cx } from "./utils.js";
 import { Led, Tag } from "./Led.js";
+import { IconGlyph } from "./glyph.js";
 import { mountSlider } from "../../../src/components/slider.js";
 
 const CHECK_SVG = () => h("svg", { width: 14, height: 14, viewBox: "0 0 14 14", "aria-hidden": "true" },
@@ -112,8 +113,10 @@ export const Badge = defineComponent({
               class: "ds-tag-x",
               "aria-label": "关闭",
               title: "关闭",
+              "data-icon": "close",
+              "data-size": "16",
               onClick: () => emit("close"),
-            }, "×")
+            }, h(IconGlyph, { name: "close", size: 16 }))
           : null,
       ]);
     };
@@ -150,7 +153,7 @@ export const Progress = defineComponent({
         "aria-valuemax": total,
       }, [
         h("span", { class: "ds-led-strip" }, leds),
-        h("span", { class: "ds-mono", style: { fontSize: "11px" } }, lit + "/" + total),
+        h("span", { class: "ds-mono", style: { fontSize: "12px" } }, lit + "/" + total),
       ]);
     };
   },

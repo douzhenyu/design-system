@@ -1,6 +1,7 @@
 import { defineComponent, h, ref, computed, onMounted, onBeforeUnmount, watch } from "vue";
 import { cx } from "./utils.js";
 import { Led } from "./Led.js";
+import { IconGlyph } from "./glyph.js";
 import { mountToolbar } from "../../../src/components/toolbar.js";
 
 export const Tooltip = defineComponent({
@@ -146,8 +147,10 @@ export const Toast = defineComponent({
           class: "ds-toast-x ds-focus",
           "aria-label": "关闭",
           title: "关闭",
+          "data-icon": "close",
+          "data-size": "16",
           onClick: () => emit("close"),
-        }, "×"),
+        }, h(IconGlyph, { name: "close", size: 16 })),
       ]);
     };
   },
@@ -176,7 +179,8 @@ export const Notification = defineComponent({
         title: "通知",
         "aria-expanded": open.value ? "true" : "false",
         onClick: () => { open.value = !open.value; },
-      }, "🔔"),
+        "data-icon": "bell",
+      }, h(IconGlyph, { name: "bell", size: 18 })),
       hasAlert.value ? h("span", { class: "ds-notif-dot ds-led ds-led-alert", "aria-hidden": "true" }) : null,
       h("div", { class: "ds-notif-panel", hidden: !open.value },
         props.items.map((it, i) => h("div", { key: it.id ?? i, class: "ds-notif-item" }, [
@@ -257,7 +261,7 @@ export const Accordion = defineComponent({
             class: "ds-acc-head ds-focus",
             "aria-expanded": open ? "true" : "false",
             onClick: () => toggle(it.value),
-          }, [h("span", null, it.label), h("span", { class: "ds-acc-caret", "aria-hidden": "true" }, "▾")]),
+          }, [h("span", null, it.label), h("span", { class: "ds-acc-caret", "data-icon": "chevron", "data-size": "18", "aria-hidden": "true" }, h(IconGlyph, { name: "chevron", size: 18 }))]),
           h("div", { class: "ds-acc-panel", hidden: !open }, it.content),
         ]);
       }),
@@ -286,8 +290,12 @@ export const TreeNode = defineComponent({
               class: "ds-tree-toggle",
               "data-tree-toggle": "",
               "aria-expanded": props.expanded ? "true" : "false",
+              "aria-label": props.expanded ? "收起" : "展开",
+              title: props.expanded ? "收起" : "展开",
+              "data-icon": "chevron",
+              "data-size": "16",
               onClick: () => emit("update:expanded", !props.expanded),
-            })
+            }, h(IconGlyph, { name: "chevron", size: 16 }))
           : h("span", { class: "ds-tree-toggle" }),
         h("button", {
           type: "button",
@@ -341,7 +349,7 @@ export const Steps = defineComponent({
             class: cx("ds-step-btn", "ds-focus", clickable && "ds-clickable"),
             disabled: !clickable,
           }, [
-            h("span", { class: "ds-mono", style: { fontSize: "11px", color: "var(--textSecondary)", marginRight: "6px" } }, String(i + 1).padStart(2, "0")),
+            h("span", { class: "ds-mono", style: { fontSize: "12px", color: "var(--textSecondary)", marginRight: "6px" } }, String(i + 1).padStart(2, "0")),
             h("span", { class: cx("ds-step-title", state === "todo" && "ds-todo") }, s.label ?? s),
           ]),
           h("div", { class: cx("ds-step-desc", state === "failed" && "ds-failed") },
@@ -393,8 +401,10 @@ export const NumberInput = defineComponent({
         disabled: props.disabled,
         "aria-label": "减少",
         title: "减少",
+        "data-icon": "minus",
+        "data-size": "18",
         onClick: () => emit("update:modelValue", clamp(Number(props.modelValue) - props.step)),
-      }, "−"),
+      }, h(IconGlyph, { name: "minus", size: 18 })),
       h("button", {
         type: "button",
         class: "ds-numbtn",
@@ -402,8 +412,10 @@ export const NumberInput = defineComponent({
         disabled: props.disabled,
         "aria-label": "增加",
         title: "增加",
+        "data-icon": "plus",
+        "data-size": "18",
         onClick: () => emit("update:modelValue", clamp(Number(props.modelValue) + props.step)),
-      }, "+"),
+      }, h(IconGlyph, { name: "plus", size: 18 })),
     ]);
   },
 });
@@ -435,8 +447,10 @@ export const TagInput = defineComponent({
           class: "ds-tag-x",
           "aria-label": "移除",
           title: "移除",
+          "data-icon": "close",
+          "data-size": "16",
           onClick: () => remove(t),
-        }, "×"),
+        }, h(IconGlyph, { name: "close", size: 16 })),
       ])),
       h("input", {
         class: "ds-focus",

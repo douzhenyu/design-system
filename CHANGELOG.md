@@ -1,5 +1,6 @@
 ## Unreleased
 
+- Fix React/Vue default markup for Upload, Composer, Chart, Notification, Toast and missing icon placeholders (close, bell, calendar, chevron, plus, minus); progress and steps labels use 12px.
 - Add React and Vue thin component wrappers.
 - Fix React/Vue wrapper markup to match examples and CSS (Slider rail/thumb, Badge as Tag, Progress LED strip, SegmentedControl, Tabs, Tooltip, Accordion, NumberInput, Table, EmptyState, and related host class names); fix Vue Select/Dialog listener lifecycle and Dialog focus return; keep page-level icon motion when Icon hooks unmount.
 
@@ -36,6 +37,8 @@
 - **8 列跨列映射**：可用宽度 640–959 时，`.ds-col-N` 按 1→1、2→2、3→2、4→4、5→4、6→4、7→6、8→8、9→8、10→8、11→8、12→8 换算，容器查询和媒体查询一致。媒体查询下可用宽度 < 640 时补上所有跨列占满 4 列。
 
 ### 修复
+
+- **React / Vue 默认结构**：Upload 补上 `ds-drop` 与 `ds-upload-list`；Composer 对齐 `ds-composer-wrap` 与更多菜单；Chart 默认渲染示例图表。Notification、Toast、Badge、TagInput 等关闭或操作图标改为 Kubai 图标。Progress 与 Steps 旁注改为 12px。DatePicker 等补上示例中的图标。
 
 - **React / Vue 封装标记**：组件 DOM 与 class 对齐 `examples/index.html` 与组件 CSS。修正 Slider、Badge/Tag、Progress 灯带、SegmentedControl、Tabs、Tooltip、Accordion、NumberInput、Table、EmptyState 等；清理错误宿主 class；Vue Select 在 setup 注册卸载清理；Dialog 归还焦点；Icon 动效钩子不再拆掉页面级监听。
 

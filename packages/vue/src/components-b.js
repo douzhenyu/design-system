@@ -1,5 +1,6 @@
 import { defineComponent, h, ref, computed, onMounted, onBeforeUnmount, watch } from "vue";
 import { cx } from "./utils.js";
+import { IconGlyph } from "./glyph.js";
 import { mountPillGroup } from "../../../src/components/interactions.js";
 
 const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -197,7 +198,7 @@ export const Select = defineComponent({
         disabled: props.disabled,
         "aria-expanded": open.value ? "true" : "false",
         onClick: () => { if (!props.disabled) open.value = !open.value; },
-      }, h("span", { "data-select-label": "" }, selected.value?.label ?? props.placeholder)),
+      }, h("span", { "data-select-label": "" }, selected.value?.label ?? props.placeholder), h(IconGlyph, { name: "chevron", size: 16 })),
       h("div", { class: "ds-select-menu", hidden: !open.value, role: "listbox" },
         props.options.map((o) => h("button", {
           key: o.value,

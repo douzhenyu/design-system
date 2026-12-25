@@ -1,6 +1,7 @@
 import { createElement as h, useEffect, useRef, useState, useMemo } from "react";
 import { cx, useControllable } from "./utils.js";
 import { Led } from "./Led.js";
+import { IconGlyph } from "./glyph.js";
 import { mountToolbar } from "../../../src/components/toolbar.js";
 
 export function Tooltip({ content, children, className, ...rest }) {
@@ -107,13 +108,15 @@ export function Toast({ tone, children, className, onClose, ...rest }) {
   },
     ledKind ? h(Led, { kind: ledKind }) : null,
     h("span", null, children),
-    onClose ? h("button", {
+    h("button", {
       type: "button",
       className: "ds-toast-x ds-focus",
       "aria-label": "关闭",
       title: "关闭",
+      "data-icon": "close",
+      "data-size": "16",
       onClick: onClose,
-    }, "×") : null,
+    }, h(IconGlyph, { name: "close", size: 16 })),
   );
 }
 
@@ -140,7 +143,8 @@ export function Notification({
       title: "通知",
       "aria-expanded": isOpen ? "true" : "false",
       onClick: () => setOpen(!isOpen),
-    }, "🔔"),
+      "data-icon": "bell",
+    }, h(IconGlyph, { name: "bell", size: 18 })),
     hasAlert ? h("span", { className: "ds-notif-dot ds-led ds-led-alert", "aria-hidden": "true" }) : null,
     h("div", { className: "ds-notif-panel", hidden: !isOpen },
       items.map((it, i) => h("div", {
@@ -210,7 +214,7 @@ export function Accordion({ items = [], value, defaultValue, onValueChange, mult
           className: "ds-acc-head ds-focus",
           "aria-expanded": open ? "true" : "false",
           onClick: () => toggle(it.value),
-        }, h("span", null, it.label), h("span", { className: "ds-acc-caret", "aria-hidden": "true" }, "▾")),
+        }, h("span", null, it.label), h("span", { className: "ds-acc-caret", "data-icon": "chevron", "data-size": "18", "aria-hidden": "true" }, h(IconGlyph, { name: "chevron", size: 18 }))),
         h("div", { className: "ds-acc-panel", hidden: !open }, it.content),
       );
     }),
@@ -232,8 +236,12 @@ export function TreeNode({ label, selected, expanded, onExpandChange, onSelect, 
             className: "ds-tree-toggle",
             "data-tree-toggle": "",
             "aria-expanded": open ? "true" : "false",
+            "aria-label": open ? "收起" : "展开",
+            title: open ? "收起" : "展开",
+            "data-icon": "chevron",
+            "data-size": "16",
             onClick: () => setOpen(!open),
-          })
+          }, h(IconGlyph, { name: "chevron", size: 16 }))
         : h("span", { className: "ds-tree-toggle" }),
       h("button", {
         type: "button",
@@ -284,7 +292,7 @@ export function Steps({
             className: cx("ds-step-btn", "ds-focus", clickable && "ds-clickable"),
             disabled: !clickable,
           },
-            h("span", { className: "ds-mono", style: { fontSize: 11, color: "var(--textSecondary)", marginRight: 6 } }, String(i + 1).padStart(2, "0")),
+            h("span", { className: "ds-mono", style: { fontSize: 12, color: "var(--textSecondary)", marginRight: 6 } }, String(i + 1).padStart(2, "0")),
             h("span", { className: cx("ds-step-title", state === "todo" && "ds-todo") }, s.label ?? s),
           ),
           h("div", { className: cx("ds-step-desc", state === "failed" && "ds-failed") },
@@ -329,8 +337,10 @@ export function NumberInput({
       disabled,
       "aria-label": "减少",
       title: "减少",
+      "data-icon": "minus",
+      "data-size": "18",
       onClick: () => setVal(clamp(Number(val) - step)),
-    }, "−"),
+    }, h(IconGlyph, { name: "minus", size: 18 })),
     h("button", {
       type: "button",
       className: "ds-numbtn",
@@ -338,8 +348,10 @@ export function NumberInput({
       disabled,
       "aria-label": "增加",
       title: "增加",
+      "data-icon": "plus",
+      "data-size": "18",
       onClick: () => setVal(clamp(Number(val) + step)),
-    }, "+"),
+    }, h(IconGlyph, { name: "plus", size: 18 })),
   );
 }
 
@@ -365,8 +377,10 @@ export function TagInput({
         className: "ds-tag-x",
         "aria-label": "移除",
         title: "移除",
+        "data-icon": "close",
+        "data-size": "16",
         onClick: () => remove(t),
-      }, "×"),
+      }, h(IconGlyph, { name: "close", size: 16 })),
     )),
     h("input", {
       className: "ds-focus",

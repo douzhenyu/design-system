@@ -1,5 +1,6 @@
 import { createElement as h, useEffect, useRef, useState } from "react";
 import { cx, useControllable } from "./utils.js";
+import { IconGlyph } from "./glyph.js";
 import { mountPillGroup } from "../../../src/components/interactions.js";
 
 function mergeRefs(...refs) {
@@ -200,7 +201,7 @@ export function Select({
       disabled,
       "aria-expanded": open ? "true" : "false",
       onClick: () => { if (!disabled) setOpen((o) => !o); },
-    }, h("span", { "data-select-label": "" }, selected?.label ?? placeholder)),
+    }, h("span", { "data-select-label": "" }, selected?.label ?? placeholder), h(IconGlyph, { name: "chevron", size: 16 })),
     h("div", { className: "ds-select-menu", hidden: !open, role: "listbox" },
       options.map((o) => h("button", {
         key: o.value,

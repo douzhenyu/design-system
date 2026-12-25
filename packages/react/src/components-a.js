@@ -1,6 +1,7 @@
 import { createElement as h, forwardRef, useEffect, useRef } from "react";
 import { cx, useControllable } from "./utils.js";
 import { Led, Tag } from "./Led.js";
+import { IconGlyph } from "./glyph.js";
 import { mountSlider } from "../../../src/components/slider.js";
 
 function mergeRefs(...refs) {
@@ -95,8 +96,10 @@ export function Badge({
       className: "ds-tag-x",
       "aria-label": "关闭",
       title: "关闭",
+      "data-icon": "close",
+      "data-size": "16",
       onClick: onClose,
-    }, "×") : null,
+    }, h(IconGlyph, { name: "close", size: 16 })) : null,
   );
 }
 
@@ -126,7 +129,7 @@ export function Progress({ value = 0, max = 12, count, className, ...rest }) {
     "aria-valuemax": total,
   },
     h("span", { className: "ds-led-strip" }, leds),
-    h("span", { className: "ds-mono", style: { fontSize: 11 } }, lit + "/" + total),
+    h("span", { className: "ds-mono", style: { fontSize: 12 } }, lit + "/" + total),
   );
 }
 
