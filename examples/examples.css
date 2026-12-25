@@ -63,10 +63,10 @@ body.ds { min-height: 100vh; }
 }
 .ex-icon-label { font-family: inherit; font-size: 12px; color: var(--color-textSecondary); }
 .ex-icon-cell .ex-icon-label { font-family: Inter, "Noto Sans SC", sans-serif; }
-/* Display-grid names stay, but lighter. 32px is showcase only, not a usage size. */
+/* Display-grid names stay caption 12 in the secondary text color. 32px is showcase only, not a usage size. */
 .ex-icon-cell > span:not(.ex-icon-label):not([data-icon-swap]),
 .ex-icon-cell > .ex-icon-label {
-  font-size: 11px; line-height: 14px; font-weight: 400; opacity: 0.62;
+  font-size: 12px; line-height: 16px; font-weight: 400; color: var(--color-textSecondary); opacity: 1;
 }
 .ex-icon-cell > svg[data-icon],
 .ex-icon-cell > [data-icon-swap] { margin-bottom: var(--space-1, 4px); }
