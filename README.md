@@ -7,6 +7,7 @@
 ## 目录
 
 - [怎么在工具里引用](#怎么在工具里引用)
+- [框架接入](docs/frameworks.md)
 - [文件](#文件)
 - [组件](#组件)
 - [图标](#图标)
@@ -72,6 +73,8 @@ node scripts/build-tokens.mjs
 
 4. 本地预览：用任意静态服务器打开 [`examples/index.html`](examples/index.html)，或直接用浏览器打开该文件。页内可切换深色 / 浅色和减少动态。
 
+React、Vue、Svelte 等框架项目可以用 git 依赖安装本仓库，接入步骤见 [框架接入说明](docs/frameworks.md)。
+
 ## 文件
 
 | 路径 | 内容 |
@@ -92,6 +95,8 @@ node scripts/build-tokens.mjs
 | [`CHANGELOG.md`](CHANGELOG.md) | 版本策略与各版本变更记录 |
 | [`AGENTS.md`](AGENTS.md) | 给其他 agent 的接入指南与缺项自绘规则 |
 | [`docs/images/`](docs/images/) | 本页预览图，截自 `examples/index.html` |
+| [`package.json`](package.json) | 包名 `@douzhenyu/design-system` 与导出路径，供其他项目用 git 依赖安装 |
+| [`docs/frameworks.md`](docs/frameworks.md) | 框架接入说明：git 依赖安装，React、Vue 等网页框架的样式引入、class 和交互脚本用法 |
 
 ## 组件
 

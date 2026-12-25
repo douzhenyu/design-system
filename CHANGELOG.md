@@ -23,6 +23,7 @@
 
 ### 新增
 
+- **框架接入**：新增根目录 `package.json`，包名 `@douzhenyu/design-system`，版本 `0.1.0`，`private: true`。其他项目可以用 `npm install github:douzhenyu/design-system` 以 git 依赖安装。导出路径包括 `./fonts.css`、`./tokens.css`、`./tokens`、`./tokens.js`、`./components.css`、`./icons.js`、`./components/*`，并用 `./*` 保留按仓库路径引用。新增 `docs/frameworks.md`，说明安装、样式引入、根节点与主题、React 和 Vue 的 class 写法、交互脚本的挂载时机，以及非网页项目的对照方式。README 和 AGENTS.md 指向这份说明。
 - **Terminal / Log 终端或日志**：新增第 45 个组件，规范 `components/terminal.md`，网页参照 `src/components/terminal.css` 和 `src/components/terminal.js`。用于持续追加 shell 输出和运行日志：标题栏有 `terminal` 图标、状态灯和停止、下载、跟随最新；输出区用等宽字体，命令行带提示符 `$`，日志行可带时间和级别；底部状态行显示跟随状态和行数。状态包括默认、等待、持续输出、跟随最新、暂停跟随、完成、错误、空、悬停、聚焦和禁用。级别不用黄色：错误红、信息或运行蓝、成功绿、警告和普通输出用中性色。
 - **10 个图标**：从 Kubai Line 线性风格补入 paperclip、file、terminal、square、play、wrench、download、rotate-ccw、settings、bot，24×24、线宽 1.5、`currentColor`，保留 `data-l` 动效分层，并接入各自的悬停动作。图标共 32 个，另有 2 个状态图标。
 - **用途间距**：`tokens/base.json` 新增 `space.role.inline` 8、`space.role.stack` 8、`space.role.insetCompact` 12、`space.role.inset` 16、`space.role.insetLoose` 24、`space.role.section` 32，由 `scripts/build-tokens.mjs` 生成到 `dist/tokens.css` 和 `dist/tokens.js`。

@@ -22,7 +22,7 @@
 
 ## 怎么接入
 
-- **网页项目**：按顺序引入 `src/fonts/fonts.css`、`dist/tokens.css`、`src/components/index.css`。组件使用 `ds-` 前缀 class，交互脚本按需从 `src/components/` 用 ES module 引入，图标使用 `src/components/icons.js`（已自带悬停动效以及 `bell` / `folder` 状态切换）。不要手改 `dist/`。
+- **网页项目**：按顺序引入 `src/fonts/fonts.css`、`dist/tokens.css`、`src/components/index.css`。组件使用 `ds-` 前缀 class，交互脚本按需从 `src/components/` 用 ES module 引入，图标使用 `src/components/icons.js`（已自带悬停动效以及 `bell` / `folder` 状态切换）。不要手改 `dist/`。可以用 git 依赖安装：`npm install github:douzhenyu/design-system`，再用包导出路径引入，例如 `@douzhenyu/design-system/components.css`。React、Vue 等框架的接入步骤见 `docs/frameworks.md`。
 - **非网页项目**：本规范不绑定平台。将 `tokens/*.json`、`components/*.md` 和 `src/components/` 当作对照标准，在目标平台按相同的 token 数值、状态与布局骨架实现。
 
 ## 遇到规范里没有的组件或素材怎么办

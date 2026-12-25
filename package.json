@@ -1,0 +1,19 @@
+{
+  "name": "@douzhenyu/design-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "设计系统「K · 灯带状态」：token、网页参照样式与交互脚本。规范本身不绑定平台。",
+  "type": "module",
+  "exports": {
+    "./package.json": "./package.json",
+    "./fonts.css": "./src/fonts/fonts.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens": "./dist/tokens.js",
+    "./tokens.js": "./dist/tokens.js",
+    "./components.css": "./src/components/index.css",
+    "./icons.js": "./src/components/icons.js",
+    "./components/*.md": "./components/*.md",
+    "./components/*": "./src/components/*",
+    "./*": "./*"
+  }
+}
