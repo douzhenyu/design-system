@@ -300,12 +300,12 @@ export function mountOtp(root) {
       if (digits.length > 1) {
         for (let k = 0; k < digits.length && i + k < inputs.length; k++) inputs[i + k].value = digits[k];
         focusAt(i + digits.length);
-        setState("idle", "输入 6 位验证码，试试 123456");
+        setState("idle", "");
         verify();
         return;
       }
       inp.value = digits.slice(-1);
-      setState("idle", "输入 6 位验证码，试试 123456");
+      setState("idle", "");
       if (digits) focusAt(i + 1);
       verify();
     }, { signal: __dsAc.signal });
@@ -314,14 +314,14 @@ export function mountOtp(root) {
         e.preventDefault();
         if (inp.value) inp.value = "";
         else if (i > 0) { inputs[i - 1].value = ""; focusAt(i - 1); }
-        setState("idle", "输入 6 位验证码，试试 123456");
+        setState("idle", "");
       } else if (e.key === "ArrowLeft") { e.preventDefault(); focusAt(i - 1); }
       else if (e.key === "ArrowRight") { e.preventDefault(); focusAt(i + 1); }
     }, { signal: __dsAc.signal });
   });
   root.querySelector("[data-otp-clear]")?.addEventListener("click", () => {
     inputs.forEach((i) => (i.value = ""));
-    setState("idle", "输入 6 位验证码，试试 123456");
+    setState("idle", "");
     focusAt(0);
   }, { signal: __dsAc.signal });
 

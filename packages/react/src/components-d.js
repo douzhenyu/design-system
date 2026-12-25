@@ -78,7 +78,6 @@ export function DatePicker({
       ),
       h("div", { className: "ds-date-grid" }),
     ),
-    h("div", { className: "ds-date-hint" }, mode === "range" ? "范围：端点主色，中间 selected" : "周一起 · 选中为主色块 · 今天亮灯"),
   );
 }
 
@@ -192,7 +191,6 @@ export function Upload({ onFiles, className, children, ...rest }) {
     h("div", { className: "ds-drop", role: "button", tabIndex: 0 },
       h(IconGlyph, { name: "upload", size: 20 }),
       h("div", null, "点击或拖入文件"),
-      h("div", null, "支持任意类型，仅作参照演示"),
       children,
     ),
     h("input", {

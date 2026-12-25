@@ -54,7 +54,6 @@ export const DatePicker = defineComponent({
         h("div", { class: "ds-date-week" }, ["一", "二", "三", "四", "五", "六", "日"].map((d) => h("span", { key: d }, d))),
         h("div", { class: "ds-date-grid" }),
       ]),
-      h("div", { class: "ds-date-hint" }, props.mode === "range" ? "范围：端点主色，中间 selected" : "周一起 · 选中为主色块 · 今天亮灯"),
     ]);
   },
 });
@@ -178,7 +177,6 @@ export const Upload = defineComponent({
       h("div", { class: "ds-drop", role: "button", tabindex: 0 }, [
         h(IconGlyph, { name: "upload", size: 20 }),
         h("div", null, "点击或拖入文件"),
-        h("div", null, "支持任意类型，仅作参照演示"),
         slots.default?.(),
       ]),
       h("input", {
