@@ -16,7 +16,7 @@
 :root:not([data-theme="light"]) .ds .ds-radio[aria-checked="true"]:not(:disabled)::after { box-shadow: var(--ledGlow); }
 .ds .ds-radio:disabled { background: var(--disabledBg); border-color: var(--disabledText); cursor: not-allowed; }
 .ds .ds-radio:disabled::after { background: var(--disabledText); box-shadow: none; }
-.ds .ds-radio-group { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.ds .ds-radio-group { display: flex; flex-direction: column; gap: var(--space-3, 12px); align-items: flex-start; }
 .ds.ds-reduced .ds-radio::after { transition: opacity 150ms ease; }
 @media (prefers-reduced-motion: reduce) {
   .ds .ds-radio::after { transition: opacity 150ms ease; }

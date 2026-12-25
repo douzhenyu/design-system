@@ -1,11 +1,11 @@
 /* thinking-trace — reference styles from preview + layout extras */
 .ds .ds-trace {
-  border-radius: 16px; border: 1px solid var(--border); background: var(--surface); padding: 12px;
+  border-radius: 20px; border: 1px solid var(--border); background: var(--surface); padding: var(--space-3, 12px);
   max-width: 520px;
 }
 .ds .ds-trace-head {
-  display: flex; align-items: center; gap: 8px; width: 100%; border: none; background: transparent;
+  display: flex; align-items: center; gap: var(--space-2, 8px); width: 100%; border: none; background: transparent;
   color: var(--text); font-size: 14px; cursor: pointer; padding: 0; text-align: left;
 }
-.ds .ds-trace-body { margin-top: 8px; font-size: 13px; line-height: 20px; color: var(--textSecondary); }
+.ds .ds-trace-body { margin-top: var(--space-2, 8px); font-size: 14px; line-height: 20px; color: var(--textSecondary); }
 .ds .ds-trace-body[hidden] { display: none !important; }

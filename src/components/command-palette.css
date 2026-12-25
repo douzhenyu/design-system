@@ -1,5 +1,5 @@
 /* command-palette — reference styles from preview + layout extras */
-.ds .ds-cmd { position: relative; z-index: 1; width: 100%; height: 36px; padding: 0 12px; border: none; border-radius: 16px; background: transparent; color: var(--text); font-size: 14px; line-height: 20px; display: flex; align-items: center; gap: 8px; cursor: pointer; text-align: left; }
+.ds .ds-cmd { position: relative; z-index: 1; width: 100%; height: 36px; padding: 0 var(--space-3, 12px); border: none; border-radius: 16px; background: transparent; color: var(--text); font-size: 14px; line-height: 20px; display: flex; align-items: center; gap: var(--space-2, 8px); cursor: pointer; text-align: left; }
 
 .ds .ds-cmd:disabled { color: var(--disabledText); cursor: not-allowed; }
 
@@ -9,14 +9,14 @@
 }
 .ds .ds-cmd-panel {
   position: absolute; left: 50%; top: 48px; transform: translateX(-50%);
-  width: min(560px, calc(100% - 32px)); border-radius: 20px; border: 1px solid var(--border);
+  width: min(560px, calc(100% - 2 * var(--layout-safeMargin-default, 24px))); border-radius: 20px; border: 1px solid var(--border);
   background: var(--surface); box-shadow: var(--shadow-commandPalette); overflow: hidden;
 }
 .ds .ds-cmd-panel[hidden] { display: none !important; }
 .ds .ds-cmd-search {
-  width: 100%; height: 48px; padding: 0 16px; border: none; border-bottom: 1px solid var(--border);
+  width: 100%; height: 48px; padding: 0 var(--space-4, 16px); border: none; border-bottom: 1px solid var(--border);
   background: transparent; color: var(--text); font-size: 15px; outline: none;
 }
-.ds .ds-cmd-list { padding: 4px; max-height: 344px; overflow: auto; }
+.ds .ds-cmd-list { padding: var(--space-1, 4px); max-height: 344px; overflow: auto; }
 .ds .ds-cmd[aria-selected="true"] { background: var(--selected); }
 .ds .ds-cmd:hover:not(:disabled):not([aria-selected="true"]) { background: var(--surfaceMuted); }

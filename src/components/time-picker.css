@@ -2,16 +2,16 @@
 /* Time picker reuses .ds-topt from preview; add shell. */
 .ds .ds-time { position: relative; display: inline-block; }
 .ds .ds-time-trigger {
-  display: inline-flex; align-items: center; justify-content: space-between; gap: 8px;
-  height: 40px; min-width: 160px; padding: 0 12px; border-radius: var(--radius-input, 12px);
+  display: inline-flex; align-items: center; justify-content: space-between; gap: var(--space-2, 8px);
+  height: 40px; min-width: 160px; padding: 0 var(--space-3, 12px); border-radius: var(--radius-input, 12px);
   border: 1px solid var(--inputBorder); background: var(--inputBg); color: var(--text);
   font-size: 15px; line-height: 22px; cursor: pointer; font-variant-numeric: tabular-nums;
 }
 .ds .ds-time-trigger[aria-expanded="true"] { border-color: var(--focus); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--focus); }
 .ds .ds-time-trigger:disabled { background: var(--disabledBg); color: var(--disabledText); cursor: not-allowed; }
 .ds .ds-time-panel {
-  position: absolute; z-index: 40; top: calc(100% + 8px); left: 0;
-  display: flex; gap: 4px; padding: 4px; border-radius: 20px;
+  position: absolute; z-index: 40; top: calc(100% + var(--space-2, 8px)); left: 0;
+  display: flex; gap: var(--space-1, 4px); padding: var(--space-1, 4px); border-radius: 20px;
   border: 1px solid var(--border); background: var(--surface);
   box-shadow: var(--shadow-overlay);
 }

@@ -6,7 +6,7 @@
   cursor: pointer; border-radius: 6px; flex: none;
 }
 .ds .ds-tree-toggle:hover { background: var(--surfaceMuted); }
-.ds .ds-tree-children { margin-left: 12px; border-left: 1px solid var(--border); padding-left: 4px; }
+.ds .ds-tree-children { margin-left: var(--space-3, 12px); border-left: 1px solid var(--border); padding-left: var(--space-1, 4px); }
 .ds .ds-tree-children[hidden] { display: none !important; }
 .ds .ds-tree-node[aria-selected="true"] { background: var(--selected); }
 .ds .ds-tree-node[aria-disabled="true"] { color: var(--disabledText); cursor: not-allowed; }

@@ -1,5 +1,5 @@
 /* card — reference styles from preview + layout extras */
-.ds .ds-mini { height: 28px; padding: 0 10px; border-radius: 999px; border: none; font-size: 12px; line-height: 16px; font-weight: 400; cursor: pointer; transition: transform 120ms ease, background-color 120ms ease; }
+.ds .ds-mini { height: 28px; padding: 0 var(--space-3, 12px); border-radius: 999px; border: none; font-size: 12px; line-height: 16px; font-weight: 400; cursor: pointer; transition: transform 120ms ease, background-color 120ms ease; }
 
 .ds .ds-mini:active:not(:disabled) { transform: scale(0.96); }
 
@@ -8,16 +8,16 @@
 .ds.ds-reduced .ds-mini:active:not(:disabled) { transform: none; }
 
 .ds .ds-card {
-  display: block; width: 100%; max-width: 320px; padding: 16px; border-radius: 20px; text-align: left;
+  display: block; width: 100%; max-width: 320px; padding: var(--space-4, 16px); border-radius: 20px; text-align: left;
   border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer;
   transition: box-shadow 120ms ease, border-color 120ms ease, background-color 120ms ease;
 }
 .ds .ds-card:hover { border-color: var(--controlBorder); }
 .ds .ds-card[aria-pressed="true"] { background: var(--selected); border-color: var(--primary); }
 .ds .ds-mini {
-  height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--controlBorder);
+  height: 28px; padding: 0 var(--space-3, 12px); border-radius: 999px; border: 1px solid var(--controlBorder);
   background: transparent; color: var(--text); font-size: 12px; line-height: 16px; cursor: pointer;
-  display: inline-flex; align-items: center; gap: 6px;
+  display: inline-flex; align-items: center; gap: var(--space-2, 8px);
   transition: background-color 120ms ease, transform 120ms ease;
 }
 .ds .ds-mini:hover:not(:disabled) { background: var(--surfaceMuted); }

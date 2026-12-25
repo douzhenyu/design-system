@@ -1,5 +1,5 @@
 /* steps — reference styles from preview + layout extras */
-.ds .ds-step-btn { background: none; border: none; padding: 0; font: inherit; color: inherit; text-align: left; cursor: default; border-radius: 4px; }
+.ds .ds-step-btn { background: none; border: none; padding: 0; font: inherit; color: inherit; text-align: left; cursor: default; border-radius: 12px; }
 
 .ds .ds-step-btn.ds-clickable { cursor: pointer; }
 
@@ -9,19 +9,19 @@
 .ds .ds-steps-h { flex-direction: row; }
 .ds .ds-step { display: flex; min-width: 0; }
 .ds .ds-steps-h .ds-step { flex: 1; flex-direction: column; }
-.ds .ds-steps-v .ds-step { flex-direction: row; gap: 12px; }
+.ds .ds-steps-v .ds-step { flex-direction: row; gap: var(--space-3, 12px); }
 .ds .ds-step-rail { display: flex; align-items: center; flex: none; }
 .ds .ds-steps-v .ds-step-rail { flex-direction: column; width: 7px; }
 .ds .ds-steps-h .ds-step-rail { flex-direction: row; width: 100%; }
 .ds .ds-step-line { background: var(--border); flex: 1; }
-.ds .ds-steps-v .ds-step-line { width: 1px; min-height: 28px; margin: 4px 0; }
-.ds .ds-steps-h .ds-step-line { height: 1px; margin: 0 8px; }
+.ds .ds-steps-v .ds-step-line { width: 1px; min-height: 28px; margin: var(--space-1, 4px) 0; }
+.ds .ds-steps-h .ds-step-line { height: 1px; margin: 0 var(--space-2, 8px); }
 .ds .ds-step-line.ds-passed { background: var(--ledOn); }
 .ds .ds-step-body { min-width: 0; }
-.ds .ds-steps-v .ds-step-body { padding-bottom: 16px; margin-top: -6px; }
-.ds .ds-steps-h .ds-step-body { margin-top: 8px; }
+.ds .ds-steps-v .ds-step-body { padding-bottom: var(--space-4, 16px); margin-top: -6px; }
+.ds .ds-steps-h .ds-step-body { margin-top: var(--space-2, 8px); }
 .ds .ds-step-title { font-size: 14px; line-height: 20px; color: var(--text); }
 .ds .ds-step-title.ds-todo { color: var(--textSecondary); }
-.ds .ds-step-desc { font-size: 12px; line-height: 16px; color: var(--textSecondary); margin-top: 2px; }
+.ds .ds-step-desc { font-size: 12px; line-height: 16px; color: var(--textSecondary); margin-top: var(--space-1, 4px); }
 .ds .ds-step-desc.ds-failed { color: var(--dangerText); }
 .ds .ds-step-btn.ds-clickable:hover .ds-step-title { color: var(--text); }

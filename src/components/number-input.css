@@ -1,5 +1,5 @@
 /* number-input — reference styles from preview + layout extras */
-.ds .ds-num { display: inline-flex; align-items: center; height: 40px; width: 168px; padding: 0 3px 0 12px; border-radius: 12px; border: 1px solid var(--inputBorder); background: var(--inputBg); transition: border-color 120ms ease, box-shadow 120ms ease; }
+.ds .ds-num { display: inline-flex; align-items: center; height: 40px; width: 168px; padding: 0 var(--space-1, 4px) 0 var(--space-3, 12px); border-radius: 12px; border: 1px solid var(--inputBorder); background: var(--inputBg); transition: border-color 120ms ease, box-shadow 120ms ease; }
 
 .ds .ds-num:focus-within { border-color: var(--focus); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--focus); }
 
@@ -11,9 +11,9 @@
 
 .ds .ds-num input:disabled { color: var(--disabledText); cursor: not-allowed; }
 
-.ds .ds-numbtn { width: 32px; height: 32px; padding: 0; border: none; border-radius: 8px; background: transparent; color: var(--textSecondary); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex: none; font-size: 18px; line-height: 1; transition: background-color 120ms ease, transform 120ms ease; }
+.ds .ds-numbtn { width: 32px; height: 32px; padding: 0; border: none; border-radius: 8px; background: transparent; color: var(--textSecondary); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex: none; font-size: 20px; line-height: 1; transition: background-color 120ms ease, transform 120ms ease; }
 
-.ds .ds-numbtn + .ds-numbtn { margin-left: 4px; }
+.ds .ds-numbtn + .ds-numbtn { margin-left: var(--space-1, 4px); }
 
 .ds .ds-numbtn:hover:not(:disabled) { background: var(--surfaceMuted); color: var(--text); }
 

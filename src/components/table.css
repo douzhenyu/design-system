@@ -7,11 +7,11 @@
 
 .ds .ds-tr:hover .ds-rowact, .ds .ds-tr:focus-within .ds-rowact { opacity: 1; }
 
-.ds .ds-tree-node { position: relative; z-index: 1; height: 32px; border-radius: 12px; display: flex; align-items: center; gap: 8px; padding: 0 8px; font-size: 14px; line-height: 20px; font-weight: 400; cursor: pointer; background: transparent; border: none; width: 100%; text-align: left; color: var(--text); }
+.ds .ds-tree-node { position: relative; z-index: 1; height: 32px; border-radius: 12px; display: flex; align-items: center; gap: var(--space-2, 8px); padding: 0 var(--space-2, 8px); font-size: 14px; line-height: 20px; font-weight: 400; cursor: pointer; background: transparent; border: none; width: 100%; text-align: left; color: var(--text); }
 
 .ds .ds-tree-node:hover:not([aria-disabled="true"]):not([aria-selected="true"]) { background: var(--surfaceMuted); }
 
-.ds .ds-trace-head { width: 100%; height: 32px; padding: 0 8px; border: none; border-radius: 8px; background: transparent; color: var(--text); font-size: 14px; line-height: 20px; display: flex; align-items: center; gap: 8px; cursor: pointer; text-align: left; transition: background-color 120ms ease; }
+.ds .ds-trace-head { width: 100%; height: 32px; padding: 0 var(--space-2, 8px); border: none; border-radius: 8px; background: transparent; color: var(--text); font-size: 14px; line-height: 20px; display: flex; align-items: center; gap: var(--space-2, 8px); cursor: pointer; text-align: left; transition: background-color 120ms ease; }
 
 .ds .ds-trace-head:hover { background: var(--surfaceMuted); }
 
@@ -19,7 +19,7 @@
 .ds table { width: 100%; border-collapse: collapse; border-spacing: 0; }
 .ds thead th {
   text-align: left; font-size: 12px; line-height: 16px; font-weight: 400; color: var(--textSecondary);
-  padding: 8px 12px; border-bottom: 1px solid var(--border);
+  padding: var(--space-2, 8px) var(--space-3, 12px); border-bottom: 1px solid var(--border);
 }
-.ds tbody td { padding: 10px 12px; font-size: 14px; line-height: 20px; border-bottom: 1px solid var(--border); }
+.ds tbody td { padding: var(--space-2, 8px) var(--space-3, 12px); font-size: 14px; line-height: 20px; border-bottom: 1px solid var(--border); }
 .ds .ds-tr:hover { background: var(--surfaceMuted); }

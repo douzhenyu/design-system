@@ -6,7 +6,7 @@
 .ds .ds-backdrop[data-open="true"] { opacity: 1; pointer-events: auto; }
 .ds .ds-dialog {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(0.96);
-  width: min(400px, calc(100% - 32px)); padding: 20px; border-radius: 20px;
+  width: min(400px, calc(100% - 2 * var(--layout-safeMargin-default, 24px))); padding: var(--space-5, 24px); border-radius: 20px;
   background: var(--surface); border: 1px solid var(--border); color: var(--text);
   opacity: 0; pointer-events: none; transition: opacity 200ms ease, transform 200ms ease;
 }

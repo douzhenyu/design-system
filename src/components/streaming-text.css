@@ -1,5 +1,5 @@
 /* streaming-text — reference styles from preview + layout extras */
-.ds .ds-caret { display: inline-block; width: 2px; height: 18px; vertical-align: -3px; margin-left: 2px; background: var(--text); animation: ds-caret 1000ms steps(1, end) infinite; }
+.ds .ds-caret { display: inline-block; width: 2px; height: 18px; vertical-align: -3px; margin-left: var(--space-1, 4px); background: var(--text); animation: ds-caret 1000ms steps(1, end) infinite; }
 
 .ds.ds-reduced .ds-caret { animation: none; opacity: 1; }
 

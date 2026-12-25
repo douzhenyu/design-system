@@ -4,7 +4,7 @@
 
 ## 尺寸
 
-沿用输入框：圆角 12（`radius.input`），背景 `color.surface`（深色可用 `color.bg`），边框 `color.inputBorder`。左右内边距 12，上下内边距 10。文字 `body` 15/22。默认高度 3 行，约 88，最少 2 行。可以纵向拖动右下角调整高度，调整范围由所在表单决定。
+沿用输入框：圆角 12（`radius.input`），背景 `color.surface`（深色可用 `color.bg`），边框 `color.inputBorder`。左右内边距 12，上下内边距 8。文字 `body` 15/22。默认高度 3 行，约 88，最少 2 行。可以纵向拖动右下角调整高度，调整范围由所在表单决定。
 
 ## 状态
 

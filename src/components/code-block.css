@@ -5,12 +5,12 @@
   overflow: hidden; max-width: 520px;
 }
 .ds .ds-code-head {
-  height: 32px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  padding: 0 4px 0 12px; border-bottom: 1px solid var(--border);
+  height: 32px; display: flex; align-items: center; justify-content: space-between; gap: var(--space-2, 8px);
+  padding: 0 var(--space-1, 4px) 0 var(--space-3, 12px); border-bottom: 1px solid var(--border);
 }
 .ds .ds-code-name { color: var(--textSecondary); }
-.ds .ds-code-sum { display: inline-flex; align-items: center; gap: 8px; }
-.ds .ds-code-sum > span { display: inline-flex; align-items: center; gap: 4px; }
+.ds .ds-code-sum { display: inline-flex; align-items: center; gap: var(--space-2, 8px); }
+.ds .ds-code-sum > span { display: inline-flex; align-items: center; gap: var(--space-1, 4px); }
 .ds .ds-code-add { color: var(--successText); }
 .ds .ds-code-del { color: var(--dangerText); }
 .ds .ds-code-copy {
@@ -21,23 +21,23 @@
 }
 .ds .ds-code-copy:hover:not(:disabled) { background: var(--surfaceMuted); }
 .ds .ds-code-copy:disabled { color: var(--disabledText); cursor: not-allowed; }
-.ds .ds-code-body { padding: 12px; overflow-x: auto; }
-.ds .ds-code-line { display: flex; gap: 12px; }
+.ds .ds-code-body { padding: var(--space-3, 12px); overflow-x: auto; }
+.ds .ds-code-line { display: flex; gap: var(--space-3, 12px); }
 .ds .ds-code-ln {
   width: 16px; flex: none; text-align: right; color: var(--textSecondary); font-variant-numeric: tabular-nums;
 }
 .ds .ds-code-src { color: var(--text); white-space: pre; }
 .ds .ds-code-src.ds-code-comment { color: var(--textSecondary); }
 .ds .ds-code-line[hidden] { display: none !important; }
-.ds .ds-code-foot { border-top: 1px solid var(--border); padding: 4px 8px; }
+.ds .ds-code-foot { border-top: 1px solid var(--border); padding: var(--space-1, 4px) var(--space-2, 8px); }
 .ds .ds-code-more {
   border: none; background: transparent; color: var(--textSecondary); cursor: pointer; border-radius: 999px;
-  padding: 2px 6px;
+  padding: var(--space-1, 4px) var(--space-2, 8px);
 }
 .ds .ds-code-more:hover { background: var(--surfaceMuted); }
 /* diff */
-.ds .ds-code-diff { padding: 8px 0; overflow-x: auto; }
-.ds .ds-diff-line { display: flex; align-items: center; gap: 8px; padding: 0 12px; }
+.ds .ds-code-diff { padding: var(--space-2, 8px) 0; overflow-x: auto; }
+.ds .ds-diff-line { display: flex; align-items: center; gap: var(--space-2, 8px); padding: 0 var(--space-3, 12px); }
 .ds .ds-diff-mark { width: 12px; flex: none; text-align: center; }
 .ds .ds-diff-line.ds-diff-add { background: var(--successSoft); }
 .ds .ds-diff-line.ds-diff-add .ds-diff-mark { color: var(--successText); }

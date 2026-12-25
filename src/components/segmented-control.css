@@ -1,10 +1,10 @@
 /* segmented-control — reference styles from preview + layout extras */
-.ds .ds-seg { position: relative; z-index: 1; height: 32px; padding: 0 12px; border: none; background: transparent; border-radius: 999px; font-size: 14px; line-height: 20px; font-weight: 400; cursor: pointer; transition: color 120ms ease; }
+.ds .ds-seg { position: relative; z-index: 1; height: 32px; padding: 0 var(--space-3, 12px); border: none; background: transparent; border-radius: 999px; font-size: 14px; line-height: 20px; font-weight: 400; cursor: pointer; transition: color 120ms ease; }
 
 .ds .ds-seg:disabled { cursor: not-allowed; }
 
 .ds .ds-seg-group {
-  display: inline-flex; gap: 2px; padding: 4px; border-radius: 999px; position: relative;
+  display: inline-flex; gap: var(--space-1, 4px); padding: var(--space-1, 4px); border-radius: 999px; position: relative;
   background: var(--surfaceMuted); border: 1px solid var(--border);
 }
 .ds .ds-seg { color: var(--textSecondary); }

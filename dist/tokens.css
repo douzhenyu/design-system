@@ -38,6 +38,8 @@
   --layout-grid-columnsMedium: 8;
   --layout-grid-gutter: 16px;
   --layout-grid-gutterCompact: 12px;
+  --layout-safeMargin-compact: 16px;
+  --layout-safeMargin-default: 24px;
   --layout-shell-inspectorWidth: 320px;
   --layout-shell-mainMinWidth: 480px;
   --layout-shell-pagePadding: 24px;
@@ -75,6 +77,12 @@
   --space-4: 16px;
   --space-5: 24px;
   --space-6: 32px;
+  --space-role-inline: 8px;
+  --space-role-inset: 16px;
+  --space-role-insetCompact: 12px;
+  --space-role-insetLoose: 24px;
+  --space-role-section: 32px;
+  --space-role-stack: 8px;
   --tooltipDelay-groupSwitchMs: 0ms;
   --tooltipDelay-initialMs: 400ms;
   --tooltipDelay-leaveGraceMs: 200ms;

@@ -9,7 +9,7 @@
 
 .ds.ds-reduced .ds-iconbtn:active:not(:disabled), .ds.ds-reduced .ds-slider-thumb:active:not(:disabled) { transform: none; }
 
-.ds .ds-slider { display: flex; align-items: center; gap: 12px; width: 100%; max-width: 360px; }
+.ds .ds-slider { display: flex; align-items: center; gap: var(--space-3, 12px); width: 100%; max-width: 360px; }
 .ds .ds-slider-track {
   position: relative; flex: 1; height: 28px; cursor: pointer; touch-action: none;
 }

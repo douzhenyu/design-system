@@ -9,7 +9,7 @@
 
 @keyframes ds-skel { 0%, 100% { background: var(--surfaceMuted); } 50% { background: var(--border); } }
 
-.ds .ds-progress-row { display: flex; align-items: center; gap: 8px; }
+.ds .ds-progress-row { display: flex; align-items: center; gap: var(--space-2, 8px); }
 .ds .ds-skel {
   display: block; height: 12px; border-radius: 999px; background: var(--surfaceMuted);
   position: relative; overflow: hidden;

@@ -1,9 +1,9 @@
 /* approval-card — reference styles from preview + layout extras */
 .ds .ds-approval {
   max-width: 420px; border-radius: 20px; border: 1px solid var(--border); background: var(--surface);
-  padding: 16px;
+  padding: var(--space-4, 16px);
 }
-.ds .ds-approval-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.ds .ds-approval-head { display: flex; align-items: center; gap: var(--space-2, 8px); margin-bottom: var(--space-2, 8px); }
 .ds .ds-approval-title { font-size: 15px; font-weight: 600; }
 .ds .ds-approval-body { font-size: 14px; line-height: 20px; color: var(--textSecondary); }
-.ds .ds-approval-actions { display: flex; gap: 8px; margin-top: 12px; }
+.ds .ds-approval-actions { display: flex; gap: var(--space-2, 8px); margin-top: var(--space-3, 12px); }

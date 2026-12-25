@@ -23,7 +23,7 @@
 
 .ds .ds-led-info { background: var(--ledInfo); --dotGlow: var(--dotGlowInfo); }
 
-.ds .ds-led-strip { display: inline-flex; align-items: center; gap: 5px; }
+.ds .ds-led-strip { display: inline-flex; align-items: center; gap: var(--led-gap, 5px); }
 
 .ds .ds-led-alert::after, .ds .ds-led-success::after, .ds .ds-led-info::after { content: ""; position: absolute; inset: 0; border-radius: 50%; z-index: -1; pointer-events: none; background: var(--dotGlow); animation: ds-breath-dot 2800ms ease-in-out infinite; animation-delay: var(--breathDelay, 0ms); }
 
@@ -64,6 +64,6 @@
 .ds input::placeholder { color: var(--textSecondary); }
 
 .ds .ds-force-focus { outline: 2px solid var(--focus); outline-offset: 2px; }
-.ds .ds-optlabel { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; color: var(--text); cursor: pointer; }
+.ds .ds-optlabel { display: inline-flex; align-items: center; gap: var(--space-2, 8px); font-size: 14px; line-height: 20px; color: var(--text); cursor: pointer; }
 .ds .ds-noscroll { scrollbar-width: none; }
 .ds .ds-noscroll::-webkit-scrollbar { display: none; }

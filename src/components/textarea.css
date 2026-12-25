@@ -1,5 +1,5 @@
 /* textarea — reference styles from preview + layout extras */
-.ds .ds-textarea { display: block; width: 100%; min-height: 88px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--inputBorder); background: var(--inputBg); color: var(--text); font-size: 15px; line-height: 22px; outline: none; resize: vertical; transition: border-color 120ms ease, box-shadow 120ms ease; }
+.ds .ds-textarea { display: block; width: 100%; min-height: 88px; padding: var(--space-2, 8px) var(--space-3, 12px); border-radius: 12px; border: 1px solid var(--inputBorder); background: var(--inputBg); color: var(--text); font-size: 15px; line-height: 22px; outline: none; resize: vertical; transition: border-color 120ms ease, box-shadow 120ms ease; }
 
 .ds .ds-textarea:focus { border-color: var(--focus); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--focus); }
 
@@ -11,7 +11,7 @@
 
 .ds .ds-textarea[readonly] { background: var(--surfaceMuted); }
 
-.ds .ds-field-area { display: flex; flex-direction: column; gap: 4px; max-width: 420px; }
+.ds .ds-field-area { display: flex; flex-direction: column; gap: var(--space-1, 4px); max-width: 420px; }
 
 .ds textarea { font-family: inherit; box-sizing: border-box; }
 .ds textarea::placeholder { color: var(--textSecondary); }

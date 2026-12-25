@@ -8,9 +8,9 @@
 .ds .ds-otp:disabled { background: var(--disabledBg); color: var(--disabledText); border-color: var(--border); cursor: not-allowed; }
 
 /* OTP cell is .ds-otp itself (40×40). Row is a separate wrapper. */
-.ds .ds-otp-row { display: inline-flex; align-items: center; gap: 8px; }
+.ds .ds-otp-row { display: inline-flex; align-items: center; gap: var(--space-2, 8px); }
 .ds .ds-otp-gap { width: 8px; height: 1px; background: var(--textSecondary); flex: none; }
-.ds .ds-otp-hint { height: 16px; margin-top: 4px; display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; color: var(--textSecondary); }
+.ds .ds-otp-hint { height: 16px; margin-top: var(--space-1, 4px); display: flex; align-items: center; gap: var(--space-2, 8px); font-size: 12px; line-height: 16px; color: var(--textSecondary); }
 .ds .ds-otp-hint.ds-ok { color: var(--successText, var(--ledSuccess)); }
 .ds .ds-otp-hint.ds-error { color: var(--dangerText); }
 .ds .ds-otp-hint.ds-info { color: var(--textSecondary); }

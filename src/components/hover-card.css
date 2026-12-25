@@ -1,8 +1,8 @@
 /* hover-card — reference styles from preview + layout extras */
 .ds .ds-hovercard { position: relative; display: inline-block; }
 .ds .ds-hovercard-panel {
-  position: absolute; z-index: 40; top: calc(100% + 8px); left: 0; width: 300px;
-  padding: 16px; border-radius: 20px; border: 1px solid var(--border); background: var(--surface);
+  position: absolute; z-index: 40; top: calc(100% + var(--space-2, 8px)); left: 0; width: 300px;
+  padding: var(--space-4, 16px); border-radius: 20px; border: 1px solid var(--border); background: var(--surface);
   box-shadow: var(--shadow-overlay);
 }
 .ds .ds-hovercard-panel[hidden] { display: none !important; }

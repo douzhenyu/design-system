@@ -1,10 +1,10 @@
 /* tooltip — reference styles from preview + layout extras */
-.ds .ds-tip-btn { width: 36px; height: 36px; border-radius: 8px; }
+.ds .ds-tip-btn { width: 36px; height: 36px; border-radius: 999px; }
 
 .ds .ds-tip-wrap { position: relative; display: inline-flex; }
 .ds .ds-tip {
-  position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%);
-  padding: 4px 8px; border-radius: 12px; background: var(--text); color: var(--surface);
+  position: absolute; left: 50%; bottom: calc(100% + var(--space-2, 8px)); transform: translateX(-50%);
+  padding: var(--space-1, 4px) var(--space-2, 8px); border-radius: 12px; background: var(--text); color: var(--surface);
   font-size: 12px; line-height: 16px; white-space: nowrap; pointer-events: none;
   opacity: 0; transition: opacity 120ms ease;
 }

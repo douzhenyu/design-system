@@ -1,5 +1,5 @@
 /* upload — reference styles from preview + layout extras */
-.ds .ds-drop { border-radius: 20px; border: 1px dashed var(--inputBorder); background: var(--surface); padding: 24px; text-align: center; transition: border-color 120ms ease, background-color 120ms ease; }
+.ds .ds-drop { border-radius: 20px; border: 1px dashed var(--inputBorder); background: var(--surface); padding: var(--space-5, 24px); text-align: center; transition: border-color 120ms ease, background-color 120ms ease; }
 
 .ds .ds-drop:hover { border-color: var(--textSecondary); }
 
@@ -8,8 +8,8 @@
 .ds .ds-drop.ds-disabled { background: var(--disabledBg); border-color: var(--border); }
 
 .ds .ds-upload { max-width: 420px; }
-.ds .ds-upload-list { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.ds .ds-upload-list { margin-top: var(--space-3, 12px); display: flex; flex-direction: column; gap: var(--space-2, 8px); }
 .ds .ds-upload-row {
-  display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 12px;
+  display: flex; align-items: center; gap: var(--space-2, 8px); padding: var(--space-2, 8px) var(--space-3, 12px); border-radius: 12px;
   border: 1px solid var(--border); background: var(--surface); font-size: 14px;
 }
