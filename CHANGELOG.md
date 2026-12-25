@@ -12,6 +12,10 @@
 
 ## [Unreleased]
 
+### 文档
+
+- **README**：重做说明页，加入从 `examples/index.html` 截取的深色和浅色预览，包括组件概览、状态灯与灯带、图标一览、页面布局骨架和 Terminal / Log。组件清单补上 Terminal / Log，「AI 对话」由 5 个改为 6 个，与 45 个组件一致。
+
 ### 新增
 
 - **Terminal / Log 终端或日志**：新增第 45 个组件，规范 `components/terminal.md`，网页参照 `src/components/terminal.css` 和 `src/components/terminal.js`。用于持续追加 shell 输出和运行日志：标题栏有 `terminal` 图标、状态灯和停止、下载、跟随最新；输出区用等宽字体，命令行带提示符 `$`，日志行可带时间和级别；底部状态行显示跟随状态和行数。状态包括默认、等待、持续输出、跟随最新、暂停跟随、完成、错误、空、悬停、聚焦和禁用。级别不用黄色：错误红、信息或运行蓝、成功绿、警告和普通输出用中性色。
