@@ -606,10 +606,10 @@ export function mountUpload(root) {
     [...files].forEach((f) => {
       const row = document.createElement("div");
       row.className = "ds-upload-row";
-      row.innerHTML = ledHTML("info") + "<span>" + f.name + "</span><span class=\"ds-mono\" style=\"margin-left:auto;font-size:11px\">UPLOADING</span>";
+      row.innerHTML = ledHTML("info") + "<span>" + f.name + "</span><span class=\"ds-mono\" style=\"margin-left:auto;font-size:12px\">UPLOADING</span>";
       list?.appendChild(row);
       setTimeout(() => {
-        row.innerHTML = ledHTML("success") + "<span>" + f.name + "</span><span class=\"ds-mono\" style=\"margin-left:auto;font-size:11px\">DONE</span>";
+        row.innerHTML = ledHTML("success") + "<span>" + f.name + "</span><span class=\"ds-mono\" style=\"margin-left:auto;font-size:12px\">DONE</span>";
       }, 900);
     });
   }
@@ -770,7 +770,7 @@ export function mountSteps(root) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "ds-step-btn ds-focus" + (clickable ? " ds-clickable" : "");
-      btn.innerHTML = '<span class="ds-mono" style="font-size:11px;color:var(--textSecondary);margin-right:6px">0' + (i + 1) + '</span>' +
+      btn.innerHTML = '<span class="ds-mono" style="font-size:12px;color:var(--textSecondary);margin-right:8px">0' + (i + 1) + '</span>' +
         '<span class="ds-step-title' + (s === "todo" ? " ds-todo" : "") + '">' + t + "</span>";
       if (clickable) btn.addEventListener("click", () => { if (view) view.textContent = "查看：" + t; }, { signal: __dsAc.signal });
       const desc = document.createElement("div");

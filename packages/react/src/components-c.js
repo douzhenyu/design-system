@@ -292,7 +292,7 @@ export function Steps({
             className: cx("ds-step-btn", "ds-focus", clickable && "ds-clickable"),
             disabled: !clickable,
           },
-            h("span", { className: "ds-mono", style: { fontSize: 12, color: "var(--textSecondary)", marginRight: 6 } }, String(i + 1).padStart(2, "0")),
+            h("span", { className: "ds-mono", style: { fontSize: 12, color: "var(--textSecondary)", marginRight: 8 } }, String(i + 1).padStart(2, "0")),
             h("span", { className: cx("ds-step-title", state === "todo" && "ds-todo") }, s.label ?? s),
           ),
           h("div", { className: cx("ds-step-desc", state === "failed" && "ds-failed") },

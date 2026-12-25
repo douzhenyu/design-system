@@ -349,7 +349,7 @@ export const Steps = defineComponent({
             class: cx("ds-step-btn", "ds-focus", clickable && "ds-clickable"),
             disabled: !clickable,
           }, [
-            h("span", { class: "ds-mono", style: { fontSize: "12px", color: "var(--textSecondary)", marginRight: "6px" } }, String(i + 1).padStart(2, "0")),
+            h("span", { class: "ds-mono", style: { fontSize: "12px", color: "var(--textSecondary)", marginRight: "8px" } }, String(i + 1).padStart(2, "0")),
             h("span", { class: cx("ds-step-title", state === "todo" && "ds-todo") }, s.label ?? s),
           ]),
           h("div", { class: cx("ds-step-desc", state === "failed" && "ds-failed") },
