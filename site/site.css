@@ -158,7 +158,7 @@ main { flex: 1; }
   position: absolute; left: var(--space-3, 12px); top: 50%; transform: translateY(-50%);
   color: var(--color-textSecondary); pointer-events: none; display: flex;
 }
-.site-search input { padding-left: 36px; }
+.site-search input.ds-input { padding-left: 36px; }
 .site-result { margin: 0; font-size: 12px; line-height: 16px; color: var(--color-textSecondary); white-space: nowrap; }
 
 .site-comp-grid {

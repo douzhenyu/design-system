@@ -12,6 +12,8 @@
 
 ## [Unreleased]
 
+- 组件和图标搜索框的搜索图标不再和占位文字重叠。首页标题上方的「K · LED STRIP」和下面的说明「黑白灰做界面。颜色只表示成功、进行中和错误。进度用灯带亮起的数量表示。」已去掉。
+
 - 根路径增加跳转到 `site/index.html`，并加入 `.nojekyll`，避免 GitHub Pages 忽略以下划线开头的组件文件。
 - 仓库改为公开后，安装说明不再写仓库是私有的。
 - 端到端检查后的修复：补上站点图标 `favicon.svg`；Steps 序号和 Upload 状态文字从阶梯外的 11px 改回 12px；Steps 序号与文字的间距从 6px 改为 8px，React 和 Vue 封装同步；文档页不再把未打包的 Noto Sans SC 写成已本地托管。
