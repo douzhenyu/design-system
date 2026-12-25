@@ -1,5 +1,5 @@
 /**
- * Hover motion for the icons, and state swaps for bell and folder. Uses Kubai Line Icons' motion runtime (kubai-motion.js, unmodified)
+ * Hover and keyboard-focus motion for the icons, and state swaps for bell and folder. Uses Kubai Line Icons' motion runtime (kubai-motion.js, unmodified)
  * and each icon's own fx definition. See components/icons.md.
  */
 import { attach, replace } from "./kubai-motion.js";
@@ -109,13 +109,25 @@ function onOut(e) {
   for (const s of prev) if (!next.includes(s) && s.__dsHover) leave(s);
 }
 
-/** Start hover binding for every icon on the page, including icons added later. */
+function isKeyboardFocus(el) {
+  if (!(el instanceof Element)) return false;
+  try { return el.matches(":focus-visible"); } catch { return false; }
+}
+
+function onFocusIn(e) {
+  const target = e.target;
+  if (!isKeyboardFocus(target)) return;
+  for (const s of iconsFor(target)) playIconMotion(s);
+}
+
+/** Start hover and keyboard-focus binding for every icon on the page, including icons added later. */
 export function mountIconMotion(root = document) {
   if (listening || typeof document === "undefined") return;
   listening = true;
   const doc = root.ownerDocument || root;
   doc.addEventListener("pointerover", onOver, true);
   doc.addEventListener("pointerout", onOut, true);
+  doc.addEventListener("focusin", onFocusIn, true);
 }
 
 /** Play one icon's hover motion once (for example from a keyboard shortcut or a demo). */
