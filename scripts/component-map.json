@@ -286,5 +286,11 @@
     [
       ".ds-approval"
     ]
+  ],
+  [
+    "terminal",
+    [
+      ".ds-term"
+    ]
   ]
 ]

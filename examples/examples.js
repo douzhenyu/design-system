@@ -1,3 +1,4 @@
+import { mountTerminal } from "../src/components/terminal.js";
 import { mountSlider } from "../src/components/slider.js";
 import { mountDrawer } from "../src/components/drawer.js";
 import { mountToolbar } from "../src/components/toolbar.js";
@@ -205,3 +206,62 @@ document.querySelectorAll("[data-layout-demo]").forEach((demo) => {
   window.addEventListener("resize", update);
   update();
 });
+
+// Terminal / Log
+const terminals = new Map();
+document.querySelectorAll("[data-term]").forEach((el) => {
+  const ctl = mountTerminal(el);
+  terminals.set(el.id, ctl);
+  el.querySelector("[data-term-stop]")?.addEventListener("click", () => {
+    if (el.getAttribute("data-state") === "running") ctl.setState("done");
+  });
+  el.querySelector("[data-term-download]")?.addEventListener("click", () => {
+    const text = [...el.querySelectorAll(".ds-term-line")].map((l) => l.textContent).join("\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], { type: "text/plain" }));
+    a.download = el.querySelector(".ds-term-title")?.textContent || "log.txt";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+});
+const liveTerm = terminals.get("term-live");
+const liveRoot = document.getElementById("term-live");
+const liveSeed = liveRoot ? liveRoot.querySelector("[data-term-lines]").innerHTML : "";
+const extraLines = [
+  { time: "10:17:04", level: "run", text: "检查组件样式" },
+  { time: "10:17:05", level: "ok", text: "间距都在阶梯上" },
+  { time: "10:17:05", text: "检查图标" },
+  { time: "10:17:06", level: "info", text: "图标已接入" },
+  { time: "10:17:06", level: "run", text: "生成预览" },
+  { time: "10:17:07", level: "ok", text: "预览已更新" },
+];
+let extraAt = 0;
+let liveTimer = 0;
+function nextLiveLine() {
+  if (!liveTerm) return;
+  liveTerm.append(extraLines[extraAt % extraLines.length]);
+  extraAt += 1;
+}
+function replayLive() {
+  if (!liveTerm || !liveRoot) return;
+  clearInterval(liveTimer);
+  liveRoot.querySelector("[data-term-lines]").innerHTML = liveSeed;
+  extraAt = 0;
+  liveTerm.setState("running");
+  liveTerm.follow();
+  liveTimer = setInterval(() => {
+    nextLiveLine();
+    if (extraAt >= extraLines.length) {
+      clearInterval(liveTimer);
+      liveTerm.setState("done");
+    }
+  }, 900);
+}
+document.querySelector("[data-term-append]")?.addEventListener("click", () => {
+  if (!liveTerm || !liveRoot) return;
+  if (liveRoot.getAttribute("data-state") !== "running") liveTerm.setState("running");
+  nextLiveLine();
+});
+document.querySelector("[data-term-replay]")?.addEventListener("click", replayLive);
+const pausedRoot = document.getElementById("term-paused");
+if (pausedRoot) pausedRoot.querySelector(".ds-term-body").scrollTop = 0;

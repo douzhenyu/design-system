@@ -32,6 +32,16 @@ export const ICON_FX = {
   "at": {"t":"draw","on":["ring","tail"]},
   "bell-off": [{"t":"draw","on":["slash"]},{"t":"keys","on":["body","rim","clapper"],"o":[12,2],"r":[7,-3],"ms":300}],
   "folder-open": {"t":"bounce","on":"all","o":[12,22]},
+  "paperclip": {"t":"keys","on":"all","y":[1,-0.3]},
+  "file": {"t":"bounce","on":"all","o":[12,23],"amp":0.5},
+  "terminal": {"t":"keys","on":["cursor"],"a":[0,1,0,1],"ms":720},
+  "square": {"t":"rotate","on":"all","deg":90,"dip":0.08},
+  "play": {"t":"keys","on":"all","x":[1.2],"ms":420},
+  "wrench": {"t":"keys","on":"all","o":[15.6,8.3],"r":[7,-3],"ms":380},
+  "download": {"t":"draw","on":["shaft","head"]},
+  "rotate-ccw": {"t":"rotate","on":"all","deg":-360,"dip":0.07},
+  "settings": {"t":"rotate","on":"all","deg":90},
+  "bot": {"t":"keys","on":["eyes"],"o":[12,14],"sy":[0.1,1,0.1],"ms":420},
 };
 
 // Interactive or display parents whose hover also plays the icon inside them.

@@ -12,7 +12,7 @@
 - 线条不填充（fill 为 none），描边颜色用 `currentColor`，跟随所在文字。
 - 少数图标里的小圆点（info 的点、more 的三个点、calendar 的日期点、bell 的铃舌）按来源画法为实心，填充同样用 `currentColor`。
 
-22 个图标和 2 个状态图标（bell-off、folder-open）使用 Kubai Line Icons 的线性风格：24×24、线宽 1.5、outline 变体，颜色为 `currentColor`。网页参照文件保持上面的统一写法。SVG 里带有 Kubai 的动效分层（`data-l`），静止时的外观和普通静态 SVG 相同。
+32 个图标和 2 个状态图标（bell-off、folder-open）使用 Kubai Line Icons 的线性风格：24×24、线宽 1.5、outline 变体，颜色为 `currentColor`。网页参照文件保持上面的统一写法。SVG 里带有 Kubai 的动效分层（`data-l`），静止时的外观和普通静态 SVG 相同。
 
 ## 尺寸
 
@@ -37,11 +37,28 @@
 
 ## 图标清单
 
-共 22 个，另有 2 个状态图标，文件在 `src/icons/<名称>.svg`，网页参照里用 `src/components/icons.js` 的 `icon(名称, 尺寸)` 或 `iconHTML(名称, 尺寸)`。
+共 32 个，另有 2 个状态图标，文件在 `src/icons/<名称>.svg`，网页参照里用 `src/components/icons.js` 的 `icon(名称, 尺寸)` 或 `iconHTML(名称, 尺寸)`。
 
 `src/components/icons.js` 输出的内容和对应的 SVG 文件一致。copy 和 bell-off 用到遮罩，同一页面出现多个时，每个实例会使用各自的遮罩 id。
 
-bold、italic、underline、undo、redo、copy、trash、check、close、chevron、calendar、clock、folder、search、plus、minus、send、bell、info、upload、more、at。
+bold、italic、underline、undo、redo、copy、trash、check、close、chevron、calendar、clock、folder、search、plus、minus、send、bell、info、upload、more、at、paperclip、file、terminal、square、play、wrench、download、rotate-ccw、settings、bot。
+
+后补的 10 个用于 agent harness 一类的工具：
+
+| 图标 | 用途 |
+| --- | --- |
+| paperclip | 附件。上传动作用 upload，附件本身用 paperclip |
+| file | 文件、附件和产物。目录用 folder |
+| terminal | 终端或日志入口 |
+| square | 停止生成或停止运行 |
+| play | 运行或继续 |
+| wrench | 工具调用 |
+| download | 下载产物、日志或差异 |
+| rotate-ccw | 重新生成或重试 |
+| settings | 设置，以及模型和运行配置 |
+| bot | Agent 身份 |
+
+左右方向不另设图标，旋转 chevron 即可。
 
 状态图标只表示对应图标的另一种状态，不单独当作新图标使用：
 
@@ -89,6 +106,16 @@ bold、italic、underline、undo、redo、copy、trash、check、close、chevron
 | at | @ 的内圈和外圈依次描画一遍 |
 | bell-off | 斜线重新描画一遍，铃身随之轻晃 |
 | folder-open | 整体轻轻弹跳 |
+| paperclip | 整体向下轻移再弹回 |
+| file | 整体从底部轻轻弹跳 |
+| terminal | 光标横线明暗闪动 |
+| square | 整体旋转 90° |
+| play | 整体向右轻移再弹回 |
+| wrench | 绕扳手头摆动一下再回正 |
+| download | 箭头的竖线和箭头重新描画一遍 |
+| rotate-ccw | 整体逆时针转一整圈 |
+| settings | 齿轮旋转 90° |
+| bot | 眼睛眨一下 |
 
 ## 状态切换
 

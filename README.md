@@ -42,17 +42,17 @@ node scripts/build-tokens.mjs
 
 - `tokens/base.json`：固定数值，包括字体、间距、圆角、焦点描边、动效、文字提示延时、灯带、呼吸光晕、浮层阴影、页面布局，以及版本号 `meta.version`
 - `tokens/themes.json`：颜色配置。`dark` 和 `light` 两套方向 K，默认 `dark`
-- `components/`：44 个组件的状态，以及什么时候用、什么时候不用
+- `components/`：45 个组件的状态，以及什么时候用、什么时候不用
 - `components/layout.md`：页面布局规范（断点、内容宽度、栅格与 8 列跨列映射、用途间距、安全边距、工具软件骨架、响应式收起、独立滚动）
 - `components/icons.md`：图标规范（描边、24×24 网格、线宽 1.5、尺寸 16 / 18 / 20、颜色和名称要求）
 - `components/typography.md`：字体规范（字族、字号、等宽数字与短标签、网页本地字体与中文子集说明）
 - `components/accessibility.md`：统一无障碍规范（对比度实测、焦点与键盘、语义、减弱动效、热区底线）
-- `src/icons/`：22 个描边图标和 2 个状态图标（bell-off、folder-open）SVG，网页参照用
+- `src/icons/`：32 个描边图标和 2 个状态图标（bell-off、folder-open）SVG，网页参照用
 - `src/fonts/`：Inter 与 Space Mono 本地 woff2 字体与 `fonts.css`，网页参照用
 - `scripts/build-tokens.mjs`：从 JSON 生成 `dist/tokens.css` 与 `dist/tokens.js`
 - `dist/tokens.css` / `dist/tokens.js`：代码可直接读取的 token（由脚本生成，勿手改）
 - `src/components/`：网页参照实现（每组件一个 CSS，有交互的另有 JS）
-- `examples/index.html`：44 个组件的本地预览，末尾有图标一览和页面布局预览，可切换深色 / 浅色
+- `examples/index.html`：45 个组件的本地预览，末尾有图标一览和页面布局预览，可切换深色 / 浅色
 - `CHANGELOG.md`：版本策略与各版本变更记录
 - `AGENTS.md`：给其他 agent 的接入指南与缺项自绘规则
 

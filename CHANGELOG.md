@@ -14,6 +14,8 @@
 
 ### 新增
 
+- **Terminal / Log 终端或日志**：新增第 45 个组件，规范 `components/terminal.md`，网页参照 `src/components/terminal.css` 和 `src/components/terminal.js`。用于持续追加 shell 输出和运行日志：标题栏有 `terminal` 图标、状态灯和停止、下载、跟随最新；输出区用等宽字体，命令行带提示符 `$`，日志行可带时间和级别；底部状态行显示跟随状态和行数。状态包括默认、等待、持续输出、跟随最新、暂停跟随、完成、错误、空、悬停、聚焦和禁用。级别不用黄色：错误红、信息或运行蓝、成功绿、警告和普通输出用中性色。
+- **10 个图标**：从 Kubai Line 线性风格补入 paperclip、file、terminal、square、play、wrench、download、rotate-ccw、settings、bot，24×24、线宽 1.5、`currentColor`，保留 `data-l` 动效分层，并接入各自的悬停动作。图标共 32 个，另有 2 个状态图标。
 - **用途间距**：`tokens/base.json` 新增 `space.role.inline` 8、`space.role.stack` 8、`space.role.insetCompact` 12、`space.role.inset` 16、`space.role.insetLoose` 24、`space.role.section` 32，由 `scripts/build-tokens.mjs` 生成到 `dist/tokens.css` 和 `dist/tokens.js`。
 - **安全边距**：新增 `layout.safeMargin.default` 24 和 `layout.safeMargin.compact` 16，规则写入 `components/layout.md`。内容留在页面内边距之内；浮层、对话框、轻提示离边缘至少留同样距离；有系统安全区时在其外再叠加。网页参照在 `.ds-shell` 外缘和 `.ds-container` 左右内边距叠加 `env(safe-area-inset-*)`；对话框和命令面板宽度不超过 `100% − 2 × 安全边距`。
 - **8 列跨列映射**：可用宽度 640–959 时，`.ds-col-N` 按 1→1、2→2、3→2、4→4、5→4、6→4、7→6、8→8、9→8、10→8、11→8、12→8 换算，容器查询和媒体查询一致。媒体查询下可用宽度 < 640 时补上所有跨列占满 4 列。
