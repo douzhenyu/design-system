@@ -1,3 +1,4 @@
+import { bindOnce } from "./bind.js";
 /**
  * Hover and keyboard-focus motion for the icons, and state swaps for bell and folder. Uses Kubai Line Icons' motion runtime (kubai-motion.js, unmodified)
  * and each icon's own fx definition. See components/icons.md.
@@ -122,12 +123,14 @@ function onFocusIn(e) {
 
 /** Start hover and keyboard-focus binding for every icon on the page, including icons added later. */
 export function mountIconMotion(root = document) {
-  if (listening || typeof document === "undefined") return;
-  listening = true;
-  const doc = root.ownerDocument || root;
-  doc.addEventListener("pointerover", onOver, true);
-  doc.addEventListener("pointerout", onOut, true);
-  doc.addEventListener("focusin", onFocusIn, true);
+  const doc = root?.ownerDocument || document;
+  const el = (!root || root === document) ? document.documentElement : root;
+  return bindOnce(el, "icon-motion", ({ on }) => {
+    on(doc, "pointerover", onOver, true);
+    on(doc, "pointerout", onOut, true);
+    on(doc, "focusin", onFocusIn, true);
+    return {};
+  });
 }
 
 /** Play one icon's hover motion once (for example from a keyboard shortcut or a demo). */

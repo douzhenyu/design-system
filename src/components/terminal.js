@@ -1,3 +1,4 @@
+import { bindOnce } from "./bind.js";
 /**
  * Terminal / Log — follow the newest line, pause following when the user scrolls up.
  * See components/terminal.md.
@@ -19,6 +20,10 @@ function atBottom(body) {
 }
 
 export function mountTerminal(root) {
+  return bindOnce(root, "mountTerminal", ({ track }) => {
+  const __dsAc = new AbortController();
+  track(() => __dsAc.abort());
+
   const body = root.querySelector(".ds-term-body");
   const lines = root.querySelector("[data-term-lines]");
   const followBtn = root.querySelector("[data-term-follow]");
@@ -128,18 +133,18 @@ export function mountTerminal(root) {
     renderFollow();
   }
 
-  followBtn?.addEventListener("click", () => setFollowing(!following));
+  followBtn?.addEventListener("click", () => setFollowing(!following), { signal: __dsAc.signal });
   latestBtn?.addEventListener("click", () => {
     setFollowing(true);
     body?.focus({ preventScroll: true });
-  });
+  }, { signal: __dsAc.signal });
   body?.addEventListener("scroll", () => {
     if (atBottom(body)) {
       if (!following) setFollowing(true, { scroll: false });
     } else if (following) {
       setFollowing(false, { scroll: false });
     }
-  });
+  }, { signal: __dsAc.signal });
 
   if (body && !body.hasAttribute("tabindex")) body.tabIndex = 0;
   syncEmpty();
@@ -155,4 +160,5 @@ export function mountTerminal(root) {
     unfollow: () => setFollowing(false, { scroll: false }),
     isFollowing: () => following,
   };
+  });
 }

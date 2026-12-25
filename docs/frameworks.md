@@ -181,3 +181,72 @@ SwiftUI、Compose、Flutter 等不能引入这些 CSS 和脚本。把 [`tokens/b
 
 - 结构对照：[`examples/index.html`](../examples/index.html)
 - agent 规则：[`AGENTS.md`](../AGENTS.md)
+
+## React / Vue 组件封装
+
+仓库按 Kubai 的结构提供薄封装：核心仍是 CSS、`ds-` class 和现有 `mount*` 脚本；React / Vue 只负责渲染同样的标记，并在挂载 / 卸载时接上或拆掉交互。
+
+导出：
+
+| 路径 | 说明 |
+| --- | --- |
+| `@douzhenyu/design-system/react` | React 18+ |
+| `@douzhenyu/design-system/vue` | Vue 3 |
+
+`react` 与 `vue` 是可选 peer dependency，只装核心时不必安装它们。
+
+安装后仍要引入三份 CSS，并在根节点加 `class="ds"`（可用 `DsProvider`）：
+
+```js
+import "@douzhenyu/design-system/fonts.css";
+import "@douzhenyu/design-system/tokens.css";
+import "@douzhenyu/design-system/components.css";
+```
+
+### React
+
+```jsx
+import { DsProvider, Button, Input, Switch, Slider, Dialog, Icon } from "@douzhenyu/design-system/react";
+
+export function App() {
+  return (
+    <DsProvider>
+      <Button variant="primary">保存</Button>
+      <Switch defaultChecked onCheckedChange={console.log} />
+      <Slider defaultValue={40} onChange={console.log} />
+      <Icon name="folder" size={18} />
+    </DsProvider>
+  );
+}
+```
+
+有状态组件支持受控 / 非受控（如 `checked` / `defaultChecked`、`value` / `defaultValue`、`open` / `defaultOpen`）。深色为默认；浅色用 `<DsProvider theme="light">` 或根节点 `data-theme="light"`。
+
+### Vue
+
+```js
+import { DsProvider, Button, Input, Switch, Slider, Dialog, Icon } from "@douzhenyu/design-system/vue";
+```
+
+```vue
+<template>
+  <DsProvider>
+    <Button variant="primary">保存</Button>
+    <Switch v-model="on" />
+    <Slider v-model="vol" />
+    <Icon name="folder" :size="18" />
+  </DsProvider>
+</template>
+```
+
+Vue 侧优先 `v-model` / `modelValue`。
+
+### 交互挂载
+
+Slider、DatePicker、TimePicker、CommandPalette、Terminal、Navigation 滑动指示等仍复用核心 `mount*`。封装在 `useEffect` / `onMounted` 里挂载，在卸载时调用 `destroy`。核心脚本已做成同一节点可安全重复挂载，并清掉 `document` / `window` 监听，以兼容 React Strict Mode。
+
+Switch、Checkbox、Select、Dialog、Tabs 等由框架自己管状态，不再调用会改 DOM 的 `mountSwitch` 一类函数。
+
+### 不用封装时
+
+仍可按本文前面的 class 用法，直接写 `ds-` 标记并手动调用 `mount*`。

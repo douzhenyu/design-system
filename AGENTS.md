@@ -36,3 +36,9 @@
 
 - 在业务项目开发期间，**不要直接修改** `douzhenyu/design-system` 仓库。
 - 新建的组件、新增的图标，以及发现的规范与业务冲突点，先放在业务项目本地，并在交付时列出清单，后续统一评估是否回填进设计系统。
+
+## Framework packages
+
+- `packages/react` → `@douzhenyu/design-system/react`（peer: react >= 18，可选）
+- `packages/vue` → `@douzhenyu/design-system/vue`（peer: vue >= 3，可选）
+- 接入说明见 `docs/frameworks.md` 的「React / Vue 组件封装」。

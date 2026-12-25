@@ -1,18 +1,18 @@
+import { bindOnce } from "./bind.js";
+
 /** Slider: value from track left edge; thumb has pointer-events:none so it never blocks press. */
 export function mountSlider(root, { value = 40, min = 0, max = 100, disabled = false, onChange } = {}) {
+  return bindOnce(root, "slider", ({ on }) => {
   const track = root.querySelector("[data-slider-track]");
   const fill = root.querySelector("[data-slider-fill]");
   const thumb = root.querySelector("[data-slider-thumb]");
   const readout = root.querySelector("[data-slider-value]");
   let v = value;
   let dragging = false;
-  let clicked = false;
   const reduced = () => document.documentElement.classList.contains("ds-reduced") || root.closest(".ds")?.classList.contains("ds-reduced");
 
   function pctFromClientX(clientX) {
     const r = track.getBoundingClientRect();
-    // Thumb is 18px; map using track usable width so thumb center aligns.
-    // Click uses track geometry; thumb does not capture pointer.
     const ratio = (clientX - r.left - 9) / Math.max(1, r.width - 18);
     return Math.round(Math.min(max, Math.max(min, min + ratio * (max - min))));
   }
@@ -37,13 +37,12 @@ export function mountSlider(root, { value = 40, min = 0, max = 100, disabled = f
     onChange?.(v);
   }
 
-  if (!disabled) {
-    track.addEventListener("pointerdown", (e) => {
+  if (!disabled && track) {
+    on(track, "pointerdown", (e) => {
       e.preventDefault();
-      clicked = true;
       dragging = true;
       setValue(pctFromClientX(e.clientX), true);
-      const move = (ev) => { clicked = false; setValue(pctFromClientX(ev.clientX), false); };
+      const move = (ev) => { setValue(pctFromClientX(ev.clientX), false); };
       const up = () => {
         dragging = false;
         window.removeEventListener("pointermove", move);
@@ -52,12 +51,15 @@ export function mountSlider(root, { value = 40, min = 0, max = 100, disabled = f
       window.addEventListener("pointermove", move);
       window.addEventListener("pointerup", up);
     });
-    thumb.tabIndex = 0;
-    thumb.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight" || e.key === "ArrowUp") { e.preventDefault(); setValue(Math.min(max, v + 1), false); }
-      if (e.key === "ArrowLeft" || e.key === "ArrowDown") { e.preventDefault(); setValue(Math.max(min, v - 1), false); }
-    });
+    if (thumb) {
+      thumb.tabIndex = 0;
+      on(thumb, "keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === "ArrowUp") { e.preventDefault(); setValue(Math.min(max, v + 1), false); }
+        if (e.key === "ArrowLeft" || e.key === "ArrowDown") { e.preventDefault(); setValue(Math.max(min, v - 1), false); }
+      });
+    }
   }
   render(false);
   return { setValue, getValue: () => v };
+  });
 }

@@ -14,6 +14,20 @@
     "./icons.js": "./src/components/icons.js",
     "./components/*.md": "./components/*.md",
     "./components/*": "./src/components/*",
+    "./react": "./packages/react/src/index.js",
+    "./vue": "./packages/vue/src/index.js",
     "./*": "./*"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "vue": ">=3"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
   }
 }

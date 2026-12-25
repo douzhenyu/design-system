@@ -1,7 +1,10 @@
 /** Drawer overlays content; host uses overflow:hidden so left content does not jump. */
+import { bindOnce } from "./bind.js";
+
 const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 export function mountDrawer(host) {
+  return bindOnce(host, "drawer", ({ on }) => {
   const panel = host.querySelector("[data-drawer]");
   const backdrop = host.querySelector("[data-drawer-backdrop]");
   let open = false;
@@ -9,6 +12,7 @@ export function mountDrawer(host) {
 
   function setOpen(v, { restoreFocus = false } = {}) {
     open = v;
+    if (!panel) return;
     panel.dataset.open = v ? "true" : "false";
     panel.setAttribute("aria-hidden", v ? "false" : "true");
     if (backdrop) backdrop.style.opacity = v ? "1" : "0";
@@ -26,7 +30,7 @@ export function mountDrawer(host) {
   setOpen(false);
 
   host.querySelectorAll("[data-drawer-open]").forEach((btn) => {
-    btn.addEventListener("click", () => {
+    on(btn, "click", () => {
       triggerEl = btn;
       const side = btn.getAttribute("data-drawer-open") || "right";
       panel.classList.remove("ds-drawer-right", "ds-drawer-bottom");
@@ -36,11 +40,11 @@ export function mountDrawer(host) {
   });
 
   host.querySelectorAll("[data-drawer-close]").forEach((btn) =>
-    btn.addEventListener("click", () => setOpen(false, { restoreFocus: true }))
+    on(btn, "click", () => setOpen(false, { restoreFocus: true }))
   );
-  backdrop?.addEventListener("click", () => setOpen(false, { restoreFocus: true }));
+  if (backdrop) on(backdrop, "click", () => setOpen(false, { restoreFocus: true }));
 
-  document.addEventListener("keydown", (e) => {
+  on(document, "keydown", (e) => {
     if (!open) return;
     if (e.key === "Escape") {
       e.preventDefault();
@@ -66,4 +70,5 @@ export function mountDrawer(host) {
     open: () => setOpen(true),
     close: () => setOpen(false, { restoreFocus: true }),
   };
+  });
 }

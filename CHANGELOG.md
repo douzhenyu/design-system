@@ -1,3 +1,7 @@
+## Unreleased
+
+- Add React and Vue thin component wrappers.
+
 # 变更记录
 
 格式参考 Keep a Changelog，版本号遵循语义化版本（SemVer）。

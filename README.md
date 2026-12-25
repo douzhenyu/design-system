@@ -75,6 +75,8 @@ node scripts/build-tokens.mjs
 
 React、Vue、Svelte 等框架项目可以用 git 依赖安装本仓库，接入步骤见 [框架接入说明](docs/frameworks.md)。
 
+已提供 React / Vue 薄封装：`@douzhenyu/design-system/react` 与 `@douzhenyu/design-system/vue`（可选 peer）。用法见同一文档的「React / Vue 组件封装」。
+
 ## 文件
 
 | 路径 | 内容 |
@@ -95,8 +97,10 @@ React、Vue、Svelte 等框架项目可以用 git 依赖安装本仓库，接入
 | [`CHANGELOG.md`](CHANGELOG.md) | 版本策略与各版本变更记录 |
 | [`AGENTS.md`](AGENTS.md) | 给其他 agent 的接入指南与缺项自绘规则 |
 | [`docs/images/`](docs/images/) | 本页预览图，截自 `examples/index.html` |
-| [`package.json`](package.json) | 包名 `@douzhenyu/design-system` 与导出路径，供其他项目用 git 依赖安装 |
-| [`docs/frameworks.md`](docs/frameworks.md) | 框架接入说明：git 依赖安装，React、Vue 等网页框架的样式引入、class 和交互脚本用法 |
+| [`package.json`](package.json) | 包名 `@douzhenyu/design-system` 与导出路径（含 `/react`、`/vue`），供其他项目用 git 依赖安装 |
+| [`packages/react`](packages/react) | React 18+ 薄封装 |
+| [`packages/vue`](packages/vue) | Vue 3 薄封装 |
+| [`docs/frameworks.md`](docs/frameworks.md) | 框架接入说明：git 依赖安装，class 用法，以及 React / Vue 组件封装 |
 
 ## 组件
 

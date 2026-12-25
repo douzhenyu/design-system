@@ -1,3 +1,4 @@
+import { bindOnce } from "./bind.js";
 import { swapIcon } from "./icon-motion.js";
 import { icon, iconHTML } from "./icons.js";
 import { ledHTML } from "./_shared.js";
@@ -10,6 +11,10 @@ function reduced(root) {
 
 /** Sliding pill for nav / segmented / tabs */
 export function mountPillGroup(root, { itemSel, selectedAttr = "aria-selected", pillClass = "ds-nav-pill", onChange } = {}) {
+  return bindOnce(root, "mountPillGroup", ({ track }) => {
+  const __dsAc = new AbortController();
+  track(() => __dsAc.abort());
+
   let pill = root.querySelector("." + pillClass.split(" ").join("."));
   if (!pill) {
     pill = document.createElement("span");
@@ -36,11 +41,12 @@ export function mountPillGroup(root, { itemSel, selectedAttr = "aria-selected", 
       items().forEach((b) => b.setAttribute(selectedAttr, b === btn ? "true" : "false"));
       layout(true);
       onChange?.(btn);
-    });
+    }, { signal: __dsAc.signal });
   });
   layout(false);
-  window.addEventListener("resize", () => layout(false));
+  window.addEventListener("resize", () => layout(false), { signal: __dsAc.signal });
   return { layout };
+  });
 }
 
 export function mountSwitch(btn) {
@@ -74,6 +80,10 @@ export function mountRadioGroup(root) {
 }
 
 export function mountSelect(root) {
+  return bindOnce(root, "mountSelect", ({ track }) => {
+  const __dsAc = new AbortController();
+  track(() => __dsAc.abort());
+
   const trigger = root.querySelector(".ds-select-trigger");
   const menu = root.querySelector(".ds-select-menu");
   if (!trigger || !menu) return;
@@ -85,24 +95,31 @@ export function mountSelect(root) {
   trigger.addEventListener("click", () => {
     if (trigger.disabled) return;
     setOpen(menu.hidden);
-  });
+  }, { signal: __dsAc.signal });
   menu.querySelectorAll(".ds-option").forEach((opt) => {
     opt.addEventListener("click", () => {
       if (opt.disabled) return;
       menu.querySelectorAll(".ds-option").forEach((o) => o.setAttribute("aria-selected", o === opt ? "true" : "false"));
       if (label) label.textContent = opt.textContent.trim();
       setOpen(false);
-    });
+    }, { signal: __dsAc.signal });
   });
   document.addEventListener("click", (e) => {
     if (!root.contains(e.target)) setOpen(false);
-  });
+  }, { signal: __dsAc.signal });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") setOpen(false);
+  }, { signal: __dsAc.signal });
+
+  return {};
   });
 }
 
 export function mountTabs(root) {
+  return bindOnce(root, "mountTabs", ({ track }) => {
+  const __dsAc = new AbortController();
+  track(() => __dsAc.abort());
+
   const tabs = [...root.querySelectorAll('[role="tab"]')];
   const panels = [...root.querySelectorAll('[role="tabpanel"]')];
   const list = root.querySelector(".ds-tabs") || root;
@@ -115,9 +132,16 @@ export function mountTabs(root) {
       panels.forEach((p) => { p.hidden = p.id !== id; });
     },
   });
+
+  return {};
+  });
 }
 
 export function mountAccordion(root) {
+  return bindOnce(root, "mountAccordion", ({ track }) => {
+  const __dsAc = new AbortController();
+  track(() => __dsAc.abort());
+
   root.querySelectorAll(".ds-acc-item").forEach((item) => {
     const head = item.querySelector(".ds-acc-head");
     const panel = item.querySelector(".ds-acc-panel");
@@ -127,7 +151,10 @@ export function mountAccordion(root) {
       const open = head.getAttribute("aria-expanded") === "true";
       head.setAttribute("aria-expanded", open ? "false" : "true");
       panel.hidden = open;
-    });
+    }, { signal: __dsAc.signal });
+  });
+
+  return {};
   });
 }
 
@@ -147,6 +174,10 @@ function swapTreeFolder(row, open, animate = true) {
 }
 
 export function mountTree(root) {
+  return bindOnce(root, "mountTree", ({ track }) => {
+  const __dsAc = new AbortController();
+  track(() => __dsAc.abort());
+
   root.querySelectorAll("[data-tree-toggle]").forEach((btn) => {
     swapTreeFolder(btn.closest(".ds-tree-row"), btn.getAttribute("aria-expanded") === "true", false);
   });
@@ -161,17 +192,24 @@ export function mountTree(root) {
       btn.setAttribute("aria-expanded", open ? "false" : "true");
       btn.setAttribute("aria-label", open ? "展开" : "收起");
       swapTreeFolder(row, !open);
-    });
+    }, { signal: __dsAc.signal });
   });
   root.querySelectorAll(".ds-tree-node").forEach((node) => {
     node.addEventListener("click", () => {
       if (node.getAttribute("aria-disabled") === "true") return;
       root.querySelectorAll(".ds-tree-node").forEach((n) => n.setAttribute("aria-selected", n === node ? "true" : "false"));
-    });
+    }, { signal: __dsAc.signal });
+  });
+
+  return {};
   });
 }
 
 export function mountNumberInput(root) {
+  return bindOnce(root, "mountNumberInput", ({ track }) => {
+  const __dsAc = new AbortController();
+  track(() => __dsAc.abort());
+
   const input = root.querySelector("input");
   const min = Number(root.getAttribute("data-min") ?? input?.min ?? 0);
   const max = Number(root.getAttribute("data-max") ?? input?.max ?? 999);
@@ -180,14 +218,21 @@ export function mountNumberInput(root) {
   root.querySelector("[data-num-dec]")?.addEventListener("click", () => {
     if (root.classList.contains("ds-disabled") || input.disabled) return;
     input.value = String(clamp(Number(input.value || 0) - step));
-  });
+  }, { signal: __dsAc.signal });
   root.querySelector("[data-num-inc]")?.addEventListener("click", () => {
     if (root.classList.contains("ds-disabled") || input.disabled) return;
     input.value = String(clamp(Number(input.value || 0) + step));
+  }, { signal: __dsAc.signal });
+
+  return {};
   });
 }
 
 export function mountTagInput(root) {
+  return bindOnce(root, "mountTagInput", ({ track }) => {
+  const __dsAc = new AbortController();
+  track(() => __dsAc.abort());
+
   const box = root.classList.contains("ds-tagbox") ? root : root.querySelector(".ds-tagbox");
   const input = box?.querySelector("input");
   if (!box || !input) return;
@@ -197,7 +242,7 @@ export function mountTagInput(root) {
     const tag = document.createElement("span");
     tag.className = "ds-tag ds-tag-neutral";
     tag.innerHTML = '<span>' + t + '</span><button type="button" class="ds-tag-x" aria-label="移除">' + iconHTML("close", 16) + '</button>';
-    tag.querySelector(".ds-tag-x").addEventListener("click", () => tag.remove());
+    tag.querySelector(".ds-tag-x").addEventListener("click", () => tag.remove(), { signal: __dsAc.signal });
     box.insertBefore(tag, input);
     input.value = "";
   }
@@ -209,11 +254,18 @@ export function mountTagInput(root) {
       const tags = box.querySelectorAll(".ds-tag");
       tags[tags.length - 1]?.remove();
     }
+  }, { signal: __dsAc.signal });
+  box.addEventListener("click", () => input.focus(), { signal: __dsAc.signal });
+
+  return {};
   });
-  box.addEventListener("click", () => input.focus());
 }
 
 export function mountOtp(root) {
+  return bindOnce(root, "mountOtp", ({ track }) => {
+  const __dsAc = new AbortController();
+  track(() => __dsAc.abort());
+
   const inputs = [...root.querySelectorAll(".ds-otp")];
   const hint = root.querySelector(".ds-otp-hint");
   let state = "idle";
@@ -241,7 +293,7 @@ export function mountOtp(root) {
   }
   function focusAt(i) { inputs[Math.max(0, Math.min(inputs.length - 1, i))]?.focus(); }
   inputs.forEach((inp, i) => {
-    inp.addEventListener("focus", () => inp.select());
+    inp.addEventListener("focus", () => inp.select(), { signal: __dsAc.signal });
     inp.addEventListener("input", () => {
       const digits = inp.value.replace(/\D/g, "");
       if (digits.length > 1) {
@@ -255,7 +307,7 @@ export function mountOtp(root) {
       setState("idle", "输入 6 位验证码，试试 123456");
       if (digits) focusAt(i + 1);
       verify();
-    });
+    }, { signal: __dsAc.signal });
     inp.addEventListener("keydown", (e) => {
       if (e.key === "Backspace") {
         e.preventDefault();
@@ -264,12 +316,15 @@ export function mountOtp(root) {
         setState("idle", "输入 6 位验证码，试试 123456");
       } else if (e.key === "ArrowLeft") { e.preventDefault(); focusAt(i - 1); }
       else if (e.key === "ArrowRight") { e.preventDefault(); focusAt(i + 1); }
-    });
+    }, { signal: __dsAc.signal });
   });
   root.querySelector("[data-otp-clear]")?.addEventListener("click", () => {
     inputs.forEach((i) => (i.value = ""));
     setState("idle", "输入 6 位验证码，试试 123456");
     focusAt(0);
+  }, { signal: __dsAc.signal });
+
+  return {};
   });
 }
 
@@ -290,6 +345,10 @@ function dayKey(c) {
 }
 
 export function mountDatePicker(root) {
+  return bindOnce(root, "mountDatePicker", ({ track }) => {
+  const __dsAc = new AbortController();
+  track(() => __dsAc.abort());
+
   const trigger = root.querySelector(".ds-date-trigger");
   const panel = root.querySelector(".ds-date-panel");
   const grid = root.querySelector(".ds-date-grid");
@@ -348,28 +407,35 @@ export function mountDatePicker(root) {
           }
         }
         render();
-      });
+      }, { signal: __dsAc.signal });
       grid.appendChild(btn);
     });
   }
   trigger.addEventListener("click", () => {
     if (trigger.disabled) return;
     setOpen(panel.hidden);
-  });
+  }, { signal: __dsAc.signal });
   root.querySelector('[data-date-shift="-1"]')?.addEventListener("click", () => {
     ym = { y: ym.m === 0 ? ym.y - 1 : ym.y, m: ym.m === 0 ? 11 : ym.m - 1 };
     render();
-  });
+  }, { signal: __dsAc.signal });
   root.querySelector('[data-date-shift="1"]')?.addEventListener("click", () => {
     ym = { y: ym.m === 11 ? ym.y + 1 : ym.y, m: ym.m === 11 ? 0 : ym.m + 1 };
     render();
-  });
-  document.addEventListener("click", (e) => { if (!root.contains(e.target)) setOpen(false); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+  }, { signal: __dsAc.signal });
+  document.addEventListener("click", (e) => { if (!root.contains(e.target)) setOpen(false); }, { signal: __dsAc.signal });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); }, { signal: __dsAc.signal });
   render();
+
+  return {};
+  });
 }
 
 export function mountTimePicker(root) {
+  return bindOnce(root, "mountTimePicker", ({ track }) => {
+  const __dsAc = new AbortController();
+  track(() => __dsAc.abort());
+
   const trigger = root.querySelector(".ds-time-trigger");
   const panel = root.querySelector(".ds-time-panel");
   const valueEl = root.querySelector("[data-time-value]");
@@ -385,14 +451,21 @@ export function mountTimePicker(root) {
     panel.querySelectorAll("[data-hour]").forEach((b) => b.setAttribute("aria-selected", Number(b.getAttribute("data-hour")) === hour ? "true" : "false"));
     panel.querySelectorAll("[data-minute]").forEach((b) => b.setAttribute("aria-selected", Number(b.getAttribute("data-minute")) === minute ? "true" : "false"));
   }
-  trigger.addEventListener("click", () => { if (!trigger.disabled) setOpen(panel.hidden); });
-  panel.querySelectorAll("[data-hour]").forEach((b) => b.addEventListener("click", () => { hour = Number(b.getAttribute("data-hour")); sync(); }));
-  panel.querySelectorAll("[data-minute]").forEach((b) => b.addEventListener("click", () => { minute = Number(b.getAttribute("data-minute")); sync(); setOpen(false); }));
-  document.addEventListener("click", (e) => { if (!root.contains(e.target)) setOpen(false); });
+  trigger.addEventListener("click", () => { if (!trigger.disabled) setOpen(panel.hidden); }, { signal: __dsAc.signal });
+  panel.querySelectorAll("[data-hour]").forEach((b) => b.addEventListener("click", () => { hour = Number(b.getAttribute("data-hour")); sync(); }, { signal: __dsAc.signal }));
+  panel.querySelectorAll("[data-minute]").forEach((b) => b.addEventListener("click", () => { minute = Number(b.getAttribute("data-minute")); sync(); setOpen(false); }, { signal: __dsAc.signal }));
+  document.addEventListener("click", (e) => { if (!root.contains(e.target)) setOpen(false); }, { signal: __dsAc.signal });
   sync();
+
+  return {};
+  });
 }
 
 export function mountCommandPalette(host) {
+  return bindOnce(host, "mountCommandPalette", ({ track }) => {
+  const __dsAc = new AbortController();
+  track(() => __dsAc.abort());
+
   const openBtn = host.querySelector("[data-cmd-open]");
   const panel = host.querySelector(".ds-cmd-panel");
   const input = host.querySelector(".ds-cmd-search");
@@ -431,9 +504,9 @@ export function mountCommandPalette(host) {
     const next = (idx + dir + visible.length) % visible.length;
     visible.forEach((it, i) => it.setAttribute("aria-selected", i === next ? "true" : "false"));
   }
-  openBtn?.addEventListener("click", () => { triggerEl = openBtn; setOpen(true); });
-  host.querySelector("[data-cmd-backdrop]")?.addEventListener("click", () => setOpen(false, { restoreFocus: true }));
-  input?.addEventListener("input", () => filter(input.value));
+  openBtn?.addEventListener("click", () => { triggerEl = openBtn; setOpen(true); }, { signal: __dsAc.signal });
+  host.querySelector("[data-cmd-backdrop]")?.addEventListener("click", () => setOpen(false, { restoreFocus: true }), { signal: __dsAc.signal });
+  input?.addEventListener("input", () => filter(input.value), { signal: __dsAc.signal });
   input?.addEventListener("keydown", (e) => {
     if (e.key === "ArrowDown") { e.preventDefault(); moveSelection(1); }
     if (e.key === "ArrowUp") { e.preventDefault(); moveSelection(-1); }
@@ -441,62 +514,90 @@ export function mountCommandPalette(host) {
       const sel = list.querySelector('.ds-cmd[aria-selected="true"]');
       if (sel) setOpen(false, { restoreFocus: true });
     }
-  });
+  }, { signal: __dsAc.signal });
   document.addEventListener("keydown", (e) => {
     if (panel.hidden) return;
     if (e.key === "Escape") {
       e.preventDefault();
       setOpen(false, { restoreFocus: true });
     }
+  }, { signal: __dsAc.signal });
+  items.forEach((it) => it.addEventListener("click", () => setOpen(false, { restoreFocus: true }), { signal: __dsAc.signal }));
+
+  return {};
   });
-  items.forEach((it) => it.addEventListener("click", () => setOpen(false, { restoreFocus: true })));
 }
 
 export function mountNotification(root) {
+  return bindOnce(root, "mountNotification", ({ track }) => {
+  const __dsAc = new AbortController();
+  track(() => __dsAc.abort());
+
   const btn = root.querySelector("[data-notif-toggle]");
   const panel = root.querySelector(".ds-notif-panel");
   if (!btn || !panel) return;
-  btn.addEventListener("click", () => { panel.hidden = !panel.hidden; });
-  document.addEventListener("click", (e) => { if (!root.contains(e.target)) panel.hidden = true; });
+  btn.addEventListener("click", () => { panel.hidden = !panel.hidden; }, { signal: __dsAc.signal });
+  document.addEventListener("click", (e) => { if (!root.contains(e.target)) panel.hidden = true; }, { signal: __dsAc.signal });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !panel.hidden) {
       panel.hidden = true;
       btn.focus({ preventScroll: true });
     }
+  }, { signal: __dsAc.signal });
+
+  return {};
   });
 }
 
 export function mountPopconfirm(root) {
+  return bindOnce(root, "mountPopconfirm", ({ track }) => {
+  const __dsAc = new AbortController();
+  track(() => __dsAc.abort());
+
   const btn = root.querySelector("[data-popconfirm-open]");
   const panel = root.querySelector(".ds-popconfirm-panel");
   if (!btn || !panel) return;
-  btn.addEventListener("click", () => { panel.hidden = !panel.hidden; });
+  btn.addEventListener("click", () => { panel.hidden = !panel.hidden; }, { signal: __dsAc.signal });
   root.querySelectorAll("[data-popconfirm-close]").forEach((b) => b.addEventListener("click", () => {
     panel.hidden = true;
     btn.focus({ preventScroll: true });
-  }));
-  document.addEventListener("click", (e) => { if (!root.contains(e.target)) panel.hidden = true; });
+  }, { signal: __dsAc.signal }));
+  document.addEventListener("click", (e) => { if (!root.contains(e.target)) panel.hidden = true; }, { signal: __dsAc.signal });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !panel.hidden) {
       panel.hidden = true;
       btn.focus({ preventScroll: true });
     }
+  }, { signal: __dsAc.signal });
+
+  return {};
   });
 }
 
 export function mountHoverCard(root) {
+  return bindOnce(root, "mountHoverCard", ({ track }) => {
+  const __dsAc = new AbortController();
+  track(() => __dsAc.abort());
+
   const panel = root.querySelector(".ds-hovercard-panel");
   if (!panel) return;
   let t = null;
   function show() { clearTimeout(t); panel.hidden = false; }
   function hide() { t = setTimeout(() => { panel.hidden = true; }, 200); }
-  root.addEventListener("mouseenter", show);
-  root.addEventListener("mouseleave", hide);
-  root.addEventListener("focusin", show);
-  root.addEventListener("focusout", hide);
+  root.addEventListener("mouseenter", show, { signal: __dsAc.signal });
+  root.addEventListener("mouseleave", hide, { signal: __dsAc.signal });
+  root.addEventListener("focusin", show, { signal: __dsAc.signal });
+  root.addEventListener("focusout", hide, { signal: __dsAc.signal });
+
+  return {};
+  });
 }
 
 export function mountUpload(root) {
+  return bindOnce(root, "mountUpload", ({ track }) => {
+  const __dsAc = new AbortController();
+  track(() => __dsAc.abort());
+
   const drop = root.querySelector(".ds-drop");
   const input = root.querySelector('input[type="file"]');
   const list = root.querySelector(".ds-upload-list");
@@ -512,33 +613,47 @@ export function mountUpload(root) {
       }, 900);
     });
   }
-  drop.addEventListener("click", () => input?.click());
-  drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("ds-dragover"); });
-  drop.addEventListener("dragleave", () => drop.classList.remove("ds-dragover"));
+  drop.addEventListener("click", () => input?.click(), { signal: __dsAc.signal });
+  drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("ds-dragover"); }, { signal: __dsAc.signal });
+  drop.addEventListener("dragleave", () => drop.classList.remove("ds-dragover"), { signal: __dsAc.signal });
   drop.addEventListener("drop", (e) => {
     e.preventDefault();
     drop.classList.remove("ds-dragover");
     addFiles(e.dataTransfer.files);
+  }, { signal: __dsAc.signal });
+  input?.addEventListener("change", () => addFiles(input.files || []), { signal: __dsAc.signal });
+
+  return {};
   });
-  input?.addEventListener("change", () => addFiles(input.files || []));
 }
 
 export function mountComposer(root) {
+  return bindOnce(root, "mountComposer", ({ track }) => {
+  const __dsAc = new AbortController();
+  track(() => __dsAc.abort());
+
   const ta = root.querySelector("textarea");
   const menu = root.querySelector(".ds-composer-menu");
   root.querySelector("[data-composer-more]")?.addEventListener("click", () => {
     if (menu) menu.hidden = !menu.hidden;
-  });
+  }, { signal: __dsAc.signal });
   document.addEventListener("click", (e) => {
     if (menu && !root.contains(e.target)) menu.hidden = true;
-  });
+  }, { signal: __dsAc.signal });
   ta?.addEventListener("input", () => {
     ta.style.height = "auto";
     ta.style.height = Math.min(120, ta.scrollHeight) + "px";
+  }, { signal: __dsAc.signal });
+
+  return {};
   });
 }
 
 export function mountApproval(root) {
+  return bindOnce(root, "mountApproval", ({ track }) => {
+  const __dsAc = new AbortController();
+  track(() => __dsAc.abort());
+
   const status = root.querySelector("[data-approval-status]");
   const actions = root.querySelector(".ds-approval-actions");
   function set(s, text) {
@@ -549,11 +664,18 @@ export function mountApproval(root) {
     if (title) title.textContent = text;
     if (actions) actions.hidden = s !== "off";
   }
-  root.querySelector("[data-approval-ok]")?.addEventListener("click", () => set("success", "已批准"));
-  root.querySelector("[data-approval-no]")?.addEventListener("click", () => set("off", "已拒绝"));
+  root.querySelector("[data-approval-ok]")?.addEventListener("click", () => set("success", "已批准"), { signal: __dsAc.signal });
+  root.querySelector("[data-approval-no]")?.addEventListener("click", () => set("off", "已拒绝"), { signal: __dsAc.signal });
+
+  return {};
+  });
 }
 
 export function mountDialog(stage) {
+  return bindOnce(stage, "mountDialog", ({ track }) => {
+  const __dsAc = new AbortController();
+  track(() => __dsAc.abort());
+
   const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
   const root = stage.querySelector("[data-dialog-root]");
   const dialog = stage.querySelector(".ds-dialog");
@@ -573,10 +695,10 @@ export function mountDialog(stage) {
     }
   }
   stage.querySelectorAll("[data-open-dialog]").forEach((b) =>
-    b.addEventListener("click", () => { triggerEl = b; setOpen(true); })
+    b.addEventListener("click", () => { triggerEl = b; setOpen(true); }, { signal: __dsAc.signal })
   );
   stage.querySelectorAll("[data-close-dialog]").forEach((b) =>
-    b.addEventListener("click", () => setOpen(false, { restoreFocus: true }))
+    b.addEventListener("click", () => setOpen(false, { restoreFocus: true }), { signal: __dsAc.signal })
   );
   document.addEventListener("keydown", (e) => {
     if (!root || root.hidden) return;
@@ -598,10 +720,17 @@ export function mountDialog(stage) {
         first.focus({ preventScroll: true });
       }
     }
+  }, { signal: __dsAc.signal });
+
+  return {};
   });
 }
 
 export function mountSteps(root) {
+  return bindOnce(root, "mountSteps", ({ track }) => {
+  const __dsAc = new AbortController();
+  track(() => __dsAc.abort());
+
   const titles = ["选择方向", "配置 Tokens", "补齐组件", "发布"];
   const descs = ["确定视觉方向", "颜色、字体、圆角", "状态与用法", "写入仓库"];
   let scenario = root.getAttribute("data-scenario") || "running";
@@ -643,7 +772,7 @@ export function mountSteps(root) {
       btn.className = "ds-step-btn ds-focus" + (clickable ? " ds-clickable" : "");
       btn.innerHTML = '<span class="ds-mono" style="font-size:11px;color:var(--textSecondary);margin-right:6px">0' + (i + 1) + '</span>' +
         '<span class="ds-step-title' + (s === "todo" ? " ds-todo" : "") + '">' + t + "</span>";
-      if (clickable) btn.addEventListener("click", () => { if (view) view.textContent = "查看：" + t; });
+      if (clickable) btn.addEventListener("click", () => { if (view) view.textContent = "查看：" + t; }, { signal: __dsAc.signal });
       const desc = document.createElement("div");
       desc.className = "ds-step-desc" + (s === "failed" ? " ds-failed" : "");
       desc.textContent = s === "failed" ? "失败：组件说明缺少状态" : s === "warning" ? "注意：有 2 处待确认" : descs[i];
@@ -675,15 +804,22 @@ export function mountSteps(root) {
       scenario = b.getAttribute("data-steps-scenario");
       root.querySelectorAll("[data-steps-scenario]").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
       refresh();
-    });
+    }, { signal: __dsAc.signal });
   });
   refresh();
+
+  return {};
+  });
 }
 
 export { icon, iconHTML, reduced };
 
 // Code block: copy (shows 已复制 for 1.5s) and expand/collapse.
 export function mountCodeBlock(root) {
+  return bindOnce(root, "mountCodeBlock", ({ track }) => {
+  const __dsAc = new AbortController();
+  track(() => __dsAc.abort());
+
   const btn = root.querySelector("[data-copy]");
   if (btn) {
     let timer = 0;
@@ -699,7 +835,7 @@ export function mountCodeBlock(root) {
       btn.textContent = "已复制";
       clearTimeout(timer);
       timer = setTimeout(() => { btn.textContent = "复制"; }, 1500);
-    });
+    }, { signal: __dsAc.signal });
   }
   const more = root.querySelector("[data-code-expand]");
   if (more) {
@@ -710,12 +846,19 @@ export function mountCodeBlock(root) {
       more.setAttribute("aria-expanded", open ? "true" : "false");
       all.forEach((l, i) => { l.hidden = !open && i >= 6; });
       more.textContent = open ? "收起" : "展开全部（" + total + " 行）";
-    });
+    }, { signal: __dsAc.signal });
   }
+
+  return {};
+  });
 }
 
 // Chart: legend selects a series; hovering/focusing a point shows the reading bubble.
 export function mountChart(root) {
+  return bindOnce(root, "mountChart", ({ track }) => {
+  const __dsAc = new AbortController();
+  track(() => __dsAc.abort());
+
   const keys = [...root.querySelectorAll(".ds-chart-key")];
   keys.forEach((k) => {
     k.addEventListener("click", () => {
@@ -723,7 +866,7 @@ export function mountChart(root) {
       const next = root.getAttribute("data-series") === id ? "" : id;
       if (next) root.setAttribute("data-series", next); else root.removeAttribute("data-series");
       keys.forEach((o) => o.setAttribute("aria-pressed", next && o.getAttribute("data-series") !== next ? "false" : "true"));
-    });
+    }, { signal: __dsAc.signal });
   });
   keys.forEach((o) => o.setAttribute("aria-pressed", "true"));
   const plot = root.querySelector(".ds-chart-plot");
@@ -737,17 +880,24 @@ export function mountChart(root) {
   };
   const hide = () => { tip.hidden = true; };
   root.querySelectorAll(".ds-chart-pt").forEach((pt) => {
-    pt.addEventListener("mouseenter", () => show(pt));
-    pt.addEventListener("mouseleave", hide);
+    pt.addEventListener("mouseenter", () => show(pt), { signal: __dsAc.signal });
+    pt.addEventListener("mouseleave", hide, { signal: __dsAc.signal });
     const hit = pt.querySelector(".ds-chart-hit");
-    hit?.addEventListener("focus", () => show(pt));
-    hit?.addEventListener("blur", hide);
+    hit?.addEventListener("focus", () => show(pt), { signal: __dsAc.signal });
+    hit?.addEventListener("blur", hide, { signal: __dsAc.signal });
+  });
+
+  return {};
   });
 }
 
 // Streaming text: segments appear one by one, each fades in 150ms (ds-fadein).
 // Reduced motion shows the full text immediately. Not character by character.
 export function mountStreamingText(root, segments, { intervalMs = 650, loopPauseMs = 0 } = {}) {
+  return bindOnce(root, "mountStreamingText", ({ track }) => {
+  const __dsAc = new AbortController();
+  track(() => __dsAc.abort());
+
   const out = root.querySelector("[data-stream-text]") || root;
   let timers = [];
   const clear = () => { timers.forEach(clearTimeout); timers = []; };
@@ -782,4 +932,5 @@ export function mountStreamingText(root, segments, { intervalMs = 650, loopPause
   new MutationObserver(() => { if (reduced(root)) showAll(); }).observe(host, { attributes: true, attributeFilter: ["class"] });
   play();
   return { play, showAll };
+  });
 }
