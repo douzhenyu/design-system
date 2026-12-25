@@ -1,19 +1,6 @@
-import { createElement as h, forwardRef, useEffect, useRef, useState } from "react";
-import { cx, useControllable, omit } from "./utils.js";
-import {
-  mountPillGroup,
-  mountSelect,
-  mountDialog,
-  mountDatePicker,
-  mountTimePicker,
-  mountCommandPalette,
-  mountTabs,
-  mountAccordion,
-  mountTree,
-  mountSteps,
-} from "../../../src/components/interactions.js";
-import { mountDrawer } from "../../../src/components/drawer.js";
-import { mountToolbar } from "../../../src/components/toolbar.js";
+import { createElement as h, useEffect, useRef, useState } from "react";
+import { cx, useControllable } from "./utils.js";
+import { mountPillGroup } from "../../../src/components/interactions.js";
 
 function mergeRefs(...refs) {
   return (value) => {
@@ -24,7 +11,8 @@ function mergeRefs(...refs) {
   };
 }
 
-/* ---------- List / Navigation / Segmented / Tabs ---------- */
+const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 export function List({ value, defaultValue, onValueChange, className, children, ...rest }) {
   const [val, setVal] = useControllable(value, defaultValue, onValueChange);
   return h("div", {
@@ -54,7 +42,6 @@ export function ListRow({ selected, value, className, children, led, ...rest }) 
 export function Navigation({ value, defaultValue, onValueChange, items = [], className, children, ...rest }) {
   const [val, setVal] = useControllable(value, defaultValue ?? items[0]?.value, onValueChange);
   const rootRef = useRef(null);
-
   const pillApi = useRef(null);
   useEffect(() => {
     const el = rootRef.current;
@@ -100,8 +87,8 @@ export function SegmentedControl({ value, defaultValue, onValueChange, items = [
     const el = rootRef.current;
     if (!el) return undefined;
     const api = mountPillGroup(el, {
-      itemSel: ".ds-seg-item",
-      selectedAttr: "aria-selected",
+      itemSel: ".ds-seg",
+      selectedAttr: "aria-checked",
       pillClass: "ds-seg-pill",
       onChange: (btn) => setVal(btn.getAttribute("data-value") ?? btn.textContent?.trim()),
     });
@@ -113,17 +100,18 @@ export function SegmentedControl({ value, defaultValue, onValueChange, items = [
   return h("div", {
     ...rest,
     ref: rootRef,
-    className: cx("ds-seg", className),
-    role: "tablist",
+    className: cx("ds-seg-group", className),
+    "data-seg-group": "",
+    role: "radiogroup",
   },
     h("span", { className: "ds-seg-pill", "aria-hidden": "true" }),
     items.map((it) => h("button", {
       key: it.value,
       type: "button",
-      role: "tab",
-      className: "ds-seg-item ds-focus",
+      role: "radio",
+      className: "ds-seg ds-focus",
       "data-value": it.value,
-      "aria-selected": val === it.value ? "true" : "false",
+      "aria-checked": val === it.value ? "true" : "false",
       disabled: it.disabled,
     }, it.label ?? it.value)),
   );
@@ -131,8 +119,29 @@ export function SegmentedControl({ value, defaultValue, onValueChange, items = [
 
 export function Tabs({ value, defaultValue, onValueChange, items = [], className, children, ...rest }) {
   const [val, setVal] = useControllable(value, defaultValue ?? items[0]?.value, onValueChange);
-  return h("div", { ...rest, className: cx("ds-tabs", className), "data-tabs": "" },
-    h("div", { className: "ds-tablist", role: "tablist" },
+  const listRef = useRef(null);
+  const inkApi = useRef(null);
+
+  useEffect(() => {
+    const el = listRef.current;
+    if (!el) return undefined;
+    const api = mountPillGroup(el, {
+      itemSel: '[role="tab"]',
+      selectedAttr: "aria-selected",
+      pillClass: "ds-tab-ink",
+      onChange: (tab) => {
+        const v = tab.getAttribute("data-value") ?? tab.id?.replace(/^tabbtn-/, "");
+        if (v != null) setVal(v);
+      },
+    });
+    inkApi.current = api;
+    return () => { api?.destroy?.(); inkApi.current = null; };
+  }, [items.length]);
+  useEffect(() => { inkApi.current?.layout?.(true); }, [val]);
+
+  return h("div", { ...rest, className, "data-tabs": "" },
+    h("div", { ref: listRef, className: "ds-tabs", role: "tablist" },
+      h("span", { className: "ds-tab-ink", "aria-hidden": "true" }),
       items.map((it) => h("button", {
         key: it.value,
         type: "button",
@@ -140,21 +149,22 @@ export function Tabs({ value, defaultValue, onValueChange, items = [], className
         className: "ds-tab ds-focus",
         "data-value": it.value,
         "aria-selected": val === it.value ? "true" : "false",
-        id: "tab-" + it.value,
+        "aria-controls": "tab-" + it.value,
+        id: "tabbtn-" + it.value,
         onClick: () => setVal(it.value),
       }, it.label ?? it.value)),
     ),
     items.map((it) => h("div", {
       key: "panel-" + it.value,
       role: "tabpanel",
+      id: "tab-" + it.value,
       hidden: val !== it.value,
-      "aria-labelledby": "tab-" + it.value,
-      className: "ds-tabpanel",
+      "aria-labelledby": "tabbtn-" + it.value,
+      className: "ds-tab-panel",
     }, val === it.value ? (it.content ?? children) : null)),
   );
 }
 
-/* ---------- Select ---------- */
 export function Select({
   value, defaultValue, onValueChange, options = [], placeholder = "请选择",
   disabled, className, ...rest
@@ -205,31 +215,55 @@ export function Select({
   );
 }
 
-/* ---------- Dialog ---------- */
 export function Dialog({
   open, defaultOpen = false, onOpenChange, title, children, footer, className, ...rest
 }) {
   const [isOpen, setOpen] = useControllable(open, defaultOpen, onOpenChange);
   const stageRef = useRef(null);
+  const triggerRef = useRef(null);
 
   useEffect(() => {
     const stage = stageRef.current;
-    if (!stage || !isOpen) return undefined;
-    // Use core focus trap / escape when open; sync data-open attrs ourselves.
+    if (!stage) return undefined;
     const root = stage.querySelector("[data-dialog-root]");
     const backdrop = stage.querySelector(".ds-backdrop");
     const dialog = stage.querySelector(".ds-dialog");
+
+    if (!isOpen) {
+      if (backdrop) backdrop.dataset.open = "false";
+      if (dialog) dialog.dataset.open = "false";
+      if (root) root.hidden = true;
+      return undefined;
+    }
+
+    if (!triggerRef.current) {
+      triggerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    }
     if (root) root.hidden = false;
     if (backdrop) backdrop.dataset.open = "true";
     if (dialog) {
       dialog.dataset.open = "true";
-      const focusable = dialog.querySelector("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])");
+      const focusable = dialog.querySelector(FOCUSABLE);
       focusable?.focus?.({ preventScroll: true });
     }
+
     const onKey = (e) => {
       if (e.key === "Escape") {
         e.preventDefault();
         setOpen(false);
+        return;
+      }
+      if (e.key !== "Tab" || !dialog) return;
+      const focusables = [...dialog.querySelectorAll(FOCUSABLE)].filter((el) => !el.hidden);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
       }
     };
     document.addEventListener("keydown", onKey);
@@ -238,19 +272,23 @@ export function Dialog({
       if (backdrop) backdrop.dataset.open = "false";
       if (dialog) dialog.dataset.open = "false";
       if (root) root.hidden = true;
+      const prev = triggerRef.current;
+      triggerRef.current = null;
+      prev?.focus?.({ preventScroll: true });
     };
   }, [isOpen, setOpen]);
 
   return h("div", {
     ...rest,
     ref: stageRef,
-    className: cx("ds-dialog-host", className),
+    className,
     "data-dialog-stage": "",
   },
     h("div", { "data-dialog-root": "", hidden: !isOpen },
       h("div", {
         className: "ds-backdrop",
         "data-open": isOpen ? "true" : "false",
+        "data-close-dialog": "",
         onClick: () => setOpen(false),
       }),
       h("div", {
@@ -259,7 +297,7 @@ export function Dialog({
         "aria-modal": "true",
         "data-open": isOpen ? "true" : "false",
       },
-        title ? h("h3", { className: "ds-dialog-title" }, title) : null,
+        title ? h("h3", null, title) : null,
         children,
         footer,
       ),
@@ -271,12 +309,12 @@ export function DialogTrigger({ onOpen, children, ...rest }) {
   return h("div", rest, typeof children === "function" ? children({ open: onOpen }) : children);
 }
 
-/* ---------- Drawer ---------- */
 export function Drawer({
   open, defaultOpen = false, onOpenChange, side = "right", title, children, className, ...rest
 }) {
   const [isOpen, setOpen] = useControllable(open, defaultOpen, onOpenChange);
   const hostRef = useRef(null);
+  const triggerRef = useRef(null);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -293,7 +331,15 @@ export function Drawer({
       backdrop.style.opacity = isOpen ? "1" : "0";
       backdrop.style.pointerEvents = isOpen ? "auto" : "none";
     }
-    if (!isOpen) return undefined;
+    if (!isOpen) {
+      const prev = triggerRef.current;
+      triggerRef.current = null;
+      prev?.focus?.({ preventScroll: true });
+      return undefined;
+    }
+    if (!triggerRef.current) {
+      triggerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    }
     const onKey = (e) => {
       if (e.key === "Escape") {
         e.preventDefault();
@@ -312,15 +358,18 @@ export function Drawer({
     h("div", {
       className: "ds-drawer-backdrop",
       "data-drawer-backdrop": "",
+      "data-drawer-close": "",
       onClick: () => setOpen(false),
     }),
     h("aside", {
       className: cx("ds-drawer", side === "bottom" ? "ds-drawer-bottom" : "ds-drawer-right"),
+      role: "dialog",
+      "aria-modal": "true",
       "data-drawer": "",
       "data-open": isOpen ? "true" : "false",
       "aria-hidden": isOpen ? "false" : "true",
     },
-      title ? h("div", { className: "ds-drawer-title" }, title) : null,
+      title ? h("strong", null, title) : null,
       children,
       h("button", {
         type: "button",

@@ -1,58 +1,42 @@
-import { createElement as h, forwardRef, useEffect, useRef, useState, useMemo } from "react";
+import { createElement as h, useEffect, useRef, useState, useMemo } from "react";
 import { cx, useControllable } from "./utils.js";
 import { Led } from "./Led.js";
-import {
-  mountDatePicker,
-  mountTimePicker,
-  mountCommandPalette,
-  mountNumberInput,
-  mountTagInput,
-  mountOtp,
-  mountAccordion,
-  mountTree,
-  mountSteps,
-  mountCodeBlock,
-  mountChart,
-  mountStreamingText,
-  mountNotification,
-  mountPopconfirm,
-  mountHoverCard,
-  mountUpload,
-  mountComposer,
-  mountApproval,
-} from "../../../src/components/interactions.js";
-import { mountTerminal } from "../../../src/components/terminal.js";
 import { mountToolbar } from "../../../src/components/toolbar.js";
 
-function mergeRefs(...refs) {
-  return (value) => {
-    for (const r of refs) {
-      if (typeof r === "function") r(value);
-      else if (r) r.current = value;
-    }
-  };
-}
-
-/* ---------- Tooltip / Popover / Popconfirm / HoverCard ---------- */
 export function Tooltip({ content, children, className, ...rest }) {
-  return h("span", { ...rest, className: cx("ds-tooltip-wrap", className) },
+  return h("span", { ...rest, className: cx("ds-tip-wrap", className) },
     children,
-    h("span", { className: "ds-tooltip", role: "tooltip" }, content),
+    h("span", { className: "ds-tip", role: "tooltip" }, content),
   );
 }
 
 export function Popover({ open, defaultOpen = false, onOpenChange, content, children, className, ...rest }) {
   const [isOpen, setOpen] = useControllable(open, defaultOpen, onOpenChange);
-  return h("span", { ...rest, className: cx("ds-popover-wrap", className) },
+  const rootRef = useRef(null);
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const onDoc = (e) => {
+      if (!rootRef.current?.contains(e.target)) setOpen(false);
+    };
+    const onKey = (e) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("click", onDoc);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("click", onDoc);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [isOpen, setOpen]);
+  return h("div", { ...rest, ref: rootRef, className: cx("ds-pop", className), "data-popover": "" },
     typeof children === "function"
       ? children({ open: isOpen, setOpen })
       : h("button", {
           type: "button",
           className: "ds-btn ds-btn-secondary ds-focus",
+          "data-popover-open": "",
           "aria-expanded": isOpen ? "true" : "false",
           onClick: () => setOpen(!isOpen),
         }, children),
-    h("div", { className: "ds-popover", hidden: !isOpen, role: "dialog" }, content),
+    h("div", { className: "ds-menu", hidden: !isOpen, role: "menu" }, content),
   );
 }
 
@@ -70,24 +54,27 @@ export function Popconfirm({
     document.addEventListener("click", onDoc);
     return () => document.removeEventListener("click", onDoc);
   }, [open]);
-  return h("span", { ...rest, ref: rootRef, className: cx("ds-popconfirm", className), "data-popconfirm": "" },
+  return h("div", { ...rest, ref: rootRef, className: cx("ds-popconfirm", className), "data-popconfirm": "" },
     h("button", {
       type: "button",
       className: "ds-btn ds-btn-danger ds-focus",
+      "data-popconfirm-open": "",
       "aria-expanded": open ? "true" : "false",
       onClick: () => setOpen((o) => !o),
     }, children || "删除"),
     h("div", { className: "ds-popconfirm-panel", hidden: !open, role: "dialog" },
       h("div", null, title),
-      h("div", { className: "ds-popconfirm-actions" },
+      h("div", { className: "ex-row", style: { gap: 8, marginTop: 8 } },
         h("button", {
           type: "button",
           className: "ds-btn ds-btn-secondary ds-focus",
+          "data-popconfirm-close": "",
           onClick: () => { setOpen(false); onCancel?.(); },
         }, cancelText),
         h("button", {
           type: "button",
           className: "ds-btn ds-btn-danger ds-focus",
+          "data-popconfirm-close": "",
           onClick: () => { setOpen(false); onConfirm?.(); },
         }, confirmText),
       ),
@@ -97,74 +84,88 @@ export function Popconfirm({
 
 export function HoverCard({ content, children, className, ...rest }) {
   const [open, setOpen] = useState(false);
-  return h("span", {
+  return h("div", {
     ...rest,
-    className: cx("ds-hovercard-wrap", className),
+    className: cx("ds-hovercard", className),
+    "data-hovercard": "",
     onMouseEnter: () => setOpen(true),
     onMouseLeave: () => setOpen(false),
     onFocus: () => setOpen(true),
     onBlur: () => setOpen(false),
   },
     children,
-    h("div", { className: "ds-hovercard", hidden: !open, role: "dialog" }, content),
+    h("div", { className: "ds-hovercard-panel", hidden: !open, role: "dialog" }, content),
   );
 }
 
-/* ---------- Toast / Notification ---------- */
-export function Toast({ tone, title, description, className, onClose, ...rest }) {
+export function Toast({ tone, children, className, onClose, ...rest }) {
+  const ledKind = tone === "danger" ? "alert" : tone === "success" ? "success" : tone === "info" ? "info" : tone === "warning" ? "off" : null;
   return h("div", {
     ...rest,
-    className: cx("ds-toast", tone && "ds-toast-" + tone, className),
+    className: cx("ds-toast", className),
     role: "status",
   },
-    tone ? h(Led, { kind: tone === "danger" ? "alert" : tone === "success" ? "success" : tone === "warning" ? "warn" : "info" }) : null,
-    h("div", { className: "ds-toast-body" },
-      title ? h("div", { className: "ds-toast-title" }, title) : null,
-      description ? h("div", { className: "ds-toast-desc" }, description) : null,
-    ),
+    ledKind ? h(Led, { kind: ledKind }) : null,
+    h("span", null, children),
     onClose ? h("button", {
       type: "button",
-      className: "ds-iconbtn ds-focus",
+      className: "ds-toast-x ds-focus",
       "aria-label": "关闭",
+      title: "关闭",
       onClick: onClose,
     }, "×") : null,
   );
 }
 
-export function Notification({ items = [], className, ...rest }) {
-  const rootRef = useRef(null);
-  useEffect(() => {
-    const el = rootRef.current;
-    if (!el) return undefined;
-    const api = mountNotification(el);
-    return () => api?.destroy?.();
-  }, [items.length]);
-  return h("div", { ...rest, ref: rootRef, className: cx("ds-notif", className), "data-notif": "" },
-    items.map((it, i) => h("div", {
-      key: it.id ?? i,
-      className: cx("ds-notif-item", it.tone && "ds-notif-" + it.tone),
-    },
-      h(Led, { kind: it.led || "info" }),
-      h("div", null,
-        h("div", { className: "ds-notif-title" }, it.title),
-        it.body ? h("div", { className: "ds-notif-body" }, it.body) : null,
-      ),
-    )),
+export function Notification({
+  items = [],
+  open,
+  defaultOpen = false,
+  onOpenChange,
+  className,
+  ...rest
+}) {
+  const [isOpen, setOpen] = useControllable(open, defaultOpen, onOpenChange);
+  const hasAlert = items.some((it) => it.led === "alert" || it.tone === "danger");
+  return h("div", {
+    ...rest,
+    className: cx("ds-notif-bell", className),
+    "data-notification": "",
+  },
+    h("button", {
+      type: "button",
+      className: "ds-iconbtn ds-focus",
+      "data-notif-toggle": "",
+      "aria-label": "通知",
+      title: "通知",
+      "aria-expanded": isOpen ? "true" : "false",
+      onClick: () => setOpen(!isOpen),
+    }, "🔔"),
+    hasAlert ? h("span", { className: "ds-notif-dot ds-led ds-led-alert", "aria-hidden": "true" }) : null,
+    h("div", { className: "ds-notif-panel", hidden: !isOpen },
+      items.map((it, i) => h("div", {
+        key: it.id ?? i,
+        className: "ds-notif-item",
+      },
+        h(Led, { kind: it.led || (it.tone === "danger" ? "alert" : it.tone === "success" ? "success" : "info") }),
+        h("div", null,
+          h("div", null, it.title),
+          it.body ? h("div", { style: { fontSize: 12, color: "var(--textSecondary)" } }, it.body) : null,
+        ),
+      )),
+    ),
   );
 }
 
-/* ---------- Table / Toolbar / Accordion / Tree / Steps ---------- */
 export function Table({ columns = [], rows = [], className, ...rest }) {
-  return h("div", { ...rest, className: cx("ds-table-wrap", className) },
-    h("table", { className: "ds-table" },
-      h("thead", null, h("tr", null, columns.map((c) => h("th", { key: c.key || c }, c.label ?? c)))),
-      h("tbody", null, rows.map((row, i) => h("tr", { key: row.id ?? i },
-        columns.map((c) => {
-          const key = c.key || c;
-          return h("td", { key }, row[key]);
-        }),
-      ))),
-    ),
+  return h("table", { ...rest, className },
+    h("thead", null, h("tr", null, columns.map((c) => h("th", { key: c.key || c }, c.label ?? c)))),
+    h("tbody", null, rows.map((row, i) => h("tr", { key: row.id ?? i, className: "ds-tr" },
+      columns.map((c) => {
+        const key = c.key || c;
+        return h("td", { key }, row[key]);
+      }),
+    ))),
   );
 }
 
@@ -200,16 +201,16 @@ export function Accordion({ items = [], value, defaultValue, onValueChange, mult
     }
   }
 
-  return h("div", { ...rest, className: cx("ds-accordion", className), "data-accordion": "" },
+  return h("div", { ...rest, className: cx("ds-acc", className), "data-accordion": "" },
     items.map((it) => {
       const open = openSet.has(it.value);
       return h("div", { key: it.value, className: "ds-acc-item" },
         h("button", {
           type: "button",
-          className: "ds-acc-trigger ds-focus",
+          className: "ds-acc-head ds-focus",
           "aria-expanded": open ? "true" : "false",
           onClick: () => toggle(it.value),
-        }, it.label, h("span", { className: "ds-acc-caret" })),
+        }, h("span", null, it.label), h("span", { className: "ds-acc-caret", "aria-hidden": "true" }, "▾")),
         h("div", { className: "ds-acc-panel", hidden: !open }, it.content),
       );
     }),
@@ -229,6 +230,7 @@ export function TreeNode({ label, selected, expanded, onExpandChange, onSelect, 
         ? h("button", {
             type: "button",
             className: "ds-tree-toggle",
+            "data-tree-toggle": "",
             "aria-expanded": open ? "true" : "false",
             onClick: () => setOpen(!open),
           })
@@ -244,63 +246,105 @@ export function TreeNode({ label, selected, expanded, onExpandChange, onSelect, 
   );
 }
 
-export function Steps({ steps = [], current = 0, status = "running", className, ...rest }) {
-  return h("ol", { ...rest, className: cx("ds-steps", className), "data-steps": "", "data-status": status },
+export function Steps({
+  steps = [],
+  current = 0,
+  status = "running",
+  vertical = false,
+  className,
+  ...rest
+}) {
+  return h("div", {
+    ...rest,
+    className: cx("ds-steps", vertical ? "ds-steps-v" : "ds-steps-h", className),
+    "data-steps": "",
+    "data-scenario": status,
+  },
     steps.map((s, i) => {
       let state = "todo";
-      if (i < current) state = "done";
-      if (i === current) state = status === "failed" ? "failed" : status === "warning" ? "warning" : "current";
-      return h("li", {
-        key: s.value ?? i,
-        className: cx("ds-step", "ds-step-" + state),
-        "aria-current": i === current ? "step" : undefined,
-      },
-        h("span", { className: "ds-step-index" }, i + 1),
-        h("span", { className: "ds-step-label" }, s.label ?? s),
+      if (status === "done") state = i === steps.length - 1 ? "success" : "done";
+      else if (i < current) state = "done";
+      else if (i === current) {
+        state = status === "failed" ? "failed" : status === "warning" ? "warning" : "active";
+      }
+      const ledKind = state === "done" ? "on" : state === "success" ? "success" : state === "active" ? "info" : state === "failed" ? "alert" : "off";
+      const next = i < steps.length - 1
+        ? (status === "done" ? (i + 1 === steps.length - 1 ? "success" : "done") : (i + 1 < current ? "done" : i + 1 === current ? (status === "failed" ? "failed" : "active") : "todo"))
+        : null;
+      const passed = i < steps.length - 1 && (state === "done" || state === "success") && next !== "todo";
+      const clickable = state === "done" || state === "success";
+      return h("div", { key: s.value ?? i, className: "ds-step" },
+        h("div", { className: "ds-step-rail" },
+          h(Led, { kind: ledKind }),
+          i < steps.length - 1 ? h("span", { className: cx("ds-step-line", passed && "ds-passed"), "aria-hidden": "true" }) : null,
+        ),
+        h("div", { className: "ds-step-body" },
+          h("button", {
+            type: "button",
+            className: cx("ds-step-btn", "ds-focus", clickable && "ds-clickable"),
+            disabled: !clickable,
+          },
+            h("span", { className: "ds-mono", style: { fontSize: 11, color: "var(--textSecondary)", marginRight: 6 } }, String(i + 1).padStart(2, "0")),
+            h("span", { className: cx("ds-step-title", state === "todo" && "ds-todo") }, s.label ?? s),
+          ),
+          h("div", { className: cx("ds-step-desc", state === "failed" && "ds-failed") },
+            state === "failed" ? (s.failedDesc || "失败") : state === "warning" ? (s.warningDesc || "注意") : (s.description || ""),
+          ),
+        ),
       );
     }),
   );
 }
 
-/* ---------- NumberInput / TagInput / OneTimeCode ---------- */
 export function NumberInput({
   value, defaultValue = 0, min, max, step = 1, onChange, disabled, className, ...rest
 }) {
   const [val, setVal] = useControllable(value, defaultValue, onChange);
   function clamp(n) {
     let x = Number(n);
+    if (Number.isNaN(x)) x = 0;
     if (min != null && x < min) x = min;
     if (max != null && x > max) x = max;
     return x;
   }
-  return h("div", { ...rest, className: cx("ds-number", className), "data-number": "" },
-    h("button", {
-      type: "button",
-      className: "ds-number-btn ds-focus",
-      disabled,
-      "aria-label": "减少",
-      onClick: () => setVal(clamp(Number(val) - step)),
-    }, "−"),
+  return h("div", {
+    ...rest,
+    className: cx("ds-num", disabled && "ds-disabled", className),
+    "data-numfield": "",
+    "data-min": min,
+    "data-max": max,
+    "data-step": step,
+  },
     h("input", {
-      className: "ds-input ds-focus",
-      type: "number",
+      className: "ds-focus",
       value: val,
       disabled,
-      min, max, step,
+      inputMode: "numeric",
       onChange: (e) => setVal(clamp(e.target.value)),
     }),
     h("button", {
       type: "button",
-      className: "ds-number-btn ds-focus",
+      className: "ds-numbtn",
+      "data-num-dec": "",
+      disabled,
+      "aria-label": "减少",
+      title: "减少",
+      onClick: () => setVal(clamp(Number(val) - step)),
+    }, "−"),
+    h("button", {
+      type: "button",
+      className: "ds-numbtn",
+      "data-num-inc": "",
       disabled,
       "aria-label": "增加",
+      title: "增加",
       onClick: () => setVal(clamp(Number(val) + step)),
     }, "+"),
   );
 }
 
 export function TagInput({
-  value, defaultValue = [], onChange, placeholder = "添加标签", className, ...rest
+  value, defaultValue = [], onChange, placeholder = "添加标签，回车确认", className, ...rest
 }) {
   const [tags, setTags] = useControllable(value, defaultValue, onChange);
   const [text, setText] = useState("");
@@ -313,20 +357,26 @@ export function TagInput({
   function remove(t) {
     setTags(tags.filter((x) => x !== t));
   }
-  return h("div", { ...rest, className: cx("ds-taginput", className), "data-taginput": "" },
-    tags.map((t) => h("span", { key: t, className: "ds-tag" },
+  return h("div", { ...rest, className: cx("ds-tagbox", className), "data-tagbox": "" },
+    tags.map((t) => h("span", { key: t, className: "ds-tag ds-tag-neutral" },
       t,
-      h("button", { type: "button", className: "ds-tag-remove", "aria-label": "移除", onClick: () => remove(t) }, "×"),
+      h("button", {
+        type: "button",
+        className: "ds-tag-x",
+        "aria-label": "移除",
+        title: "移除",
+        onClick: () => remove(t),
+      }, "×"),
     )),
     h("input", {
-      className: "ds-taginput-field ds-focus",
+      className: "ds-focus",
       value: text,
       placeholder,
       onChange: (e) => setText(e.target.value),
       onKeyDown: (e) => {
         if (e.key === "Enter" || e.key === ",") {
           e.preventDefault();
-          add(text);
+          add(text.replace(/,/g, ""));
         } else if (e.key === "Backspace" && !text && tags.length) {
           remove(tags[tags.length - 1]);
         }
@@ -341,6 +391,7 @@ export function OneTimeCode({
   const [val, setVal] = useControllable(value, defaultValue, onChange);
   const digits = String(val).padEnd(length, " ").slice(0, length).split("");
   const refs = useRef([]);
+  const gapAt = Math.floor(length / 2);
   function updateAt(i, ch) {
     const arr = String(val).padEnd(length, " ").split("");
     arr[i] = ch;
@@ -348,11 +399,13 @@ export function OneTimeCode({
     setVal(next);
     if (next.length === length) onComplete?.(next);
   }
-  return h("div", { ...rest, className: cx("ds-otp", className), "data-otp": "" },
-    Array.from({ length }, (_, i) => h("input", {
+  const cells = [];
+  for (let i = 0; i < length; i++) {
+    if (i === gapAt) cells.push(h("span", { key: "gap", className: "ds-otp-gap", "aria-hidden": "true" }));
+    cells.push(h("input", {
       key: i,
       ref: (el) => { refs.current[i] = el; },
-      className: "ds-otp-cell ds-focus",
+      className: "ds-otp ds-focus",
       inputMode: "numeric",
       maxLength: 1,
       value: (digits[i] || "").trim(),
@@ -366,6 +419,9 @@ export function OneTimeCode({
           refs.current[i - 1].focus();
         }
       },
-    })),
+    }));
+  }
+  return h("div", { ...rest, className, "data-otp": "" },
+    h("div", { className: "ds-otp-row" }, cells),
   );
 }

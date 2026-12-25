@@ -1,6 +1,7 @@
 ## Unreleased
 
 - Add React and Vue thin component wrappers.
+- Fix React/Vue wrapper markup to match examples and CSS (Slider rail/thumb, Badge as Tag, Progress LED strip, SegmentedControl, Tabs, Tooltip, Accordion, NumberInput, Table, EmptyState, and related host class names); fix Vue Select/Dialog listener lifecycle and Dialog focus return; keep page-level icon motion when Icon hooks unmount.
 
 # 变更记录
 
@@ -35,6 +36,8 @@
 - **8 列跨列映射**：可用宽度 640–959 时，`.ds-col-N` 按 1→1、2→2、3→2、4→4、5→4、6→4、7→6、8→8、9→8、10→8、11→8、12→8 换算，容器查询和媒体查询一致。媒体查询下可用宽度 < 640 时补上所有跨列占满 4 列。
 
 ### 修复
+
+- **React / Vue 封装标记**：组件 DOM 与 class 对齐 `examples/index.html` 与组件 CSS。修正 Slider、Badge/Tag、Progress 灯带、SegmentedControl、Tabs、Tooltip、Accordion、NumberInput、Table、EmptyState 等；清理错误宿主 class；Vue Select 在 setup 注册卸载清理；Dialog 归还焦点；Icon 动效钩子不再拆掉页面级监听。
 
 - **组件间距回到阶梯**：组件和示例页的 padding / margin / gap 改为引用间距 token。阶梯外的 6 收到 8，10 收到 8 或 12，14 收到 12 或 16，2 和 3 收到 4，对话框内边距 20 改为 24，示例页 28 改为 32、80 改为 32。表格单元格上下内边距改回规范的 8；消息气泡内边距改为上下 8、左右 16，规范和实现一致。灯带点间距 5 保留。
 - **圆角**：折叠面板每项和思考过程外框由 16 改为 20；标签页由 8 改为 999；文字提示的触发按钮去掉 8 的覆盖，恢复按钮胶囊 999；轻提示关闭按钮改为 999；单独使用的图标按钮由 8 改为 12，工具栏内的图标按钮保留嵌套结果 8；图表图例按钮和步骤按钮由 4 改为 12。下拉选项、命令面板条目、时间选择选项的 16 是嵌套结果 20 − 4，保留。

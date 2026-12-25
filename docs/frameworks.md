@@ -182,9 +182,22 @@ SwiftUI、Compose、Flutter 等不能引入这些 CSS 和脚本。把 [`tokens/b
 - 结构对照：[`examples/index.html`](../examples/index.html)
 - agent 规则：[`AGENTS.md`](../AGENTS.md)
 
-## React / Vue 组件封装
+## 9. React / Vue 组件封装
 
 仓库按 Kubai 的结构提供薄封装：核心仍是 CSS、`ds-` class 和现有 `mount*` 脚本；React / Vue 只负责渲染同样的标记，并在挂载 / 卸载时接上或拆掉交互。
+
+封装输出的 class 必须以 `examples/index.html` 为准。常见对应：
+
+- Badge → `ds-tag` / `ds-tag-success|info|danger|neutral`（不是 `ds-badge`）
+- Progress → `ds-progress-row` + `ds-led-strip`（不是进度条 fill）
+- SegmentedControl → `ds-seg-group` + `ds-seg`，`role="radio"` / `aria-checked`
+- Tabs → `ds-tabs` + `ds-tab-ink` + `ds-tab-panel`
+- Tooltip → `ds-tip-wrap` + `ds-tip`
+- Accordion → `ds-acc` / `ds-acc-head` / `ds-acc-panel`
+- NumberInput → `ds-num` / `ds-numbtn`
+- Table 行 → `ds-tr`（表格本身不必加 `ds-table`）
+
+
 
 导出：
 
@@ -243,7 +256,7 @@ Vue 侧优先 `v-model` / `modelValue`。
 
 ### 交互挂载
 
-Slider、DatePicker、TimePicker、CommandPalette、Terminal、Navigation 滑动指示等仍复用核心 `mount*`。封装在 `useEffect` / `onMounted` 里挂载，在卸载时调用 `destroy`。核心脚本已做成同一节点可安全重复挂载，并清掉 `document` / `window` 监听，以兼容 React Strict Mode。
+Slider、DatePicker、TimePicker、CommandPalette、Terminal、Navigation 滑动指示等仍复用核心 `mount*`。封装在 `useEffect` / `onMounted` 里挂载，在卸载时调用 `destroy`。核心脚本已做成同一节点可安全重复挂载，并清掉 `document` / `window` 监听，以兼容 React Strict Mode。`icons.js` 会在页面级挂上图标动效；`useIconMotion` 不要拆掉 `document.documentElement` 上的那组监听。
 
 Switch、Checkbox、Select、Dialog、Tabs 等由框架自己管状态，不再调用会改 DOM 的 `mountSwitch` 一类函数。
 

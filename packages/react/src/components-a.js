@@ -1,34 +1,7 @@
-import { createElement as h, forwardRef, useEffect, useRef, useId, useCallback } from "react";
-import { cx, useControllable, useDsMount, omit } from "./utils.js";
-import { Led } from "./Led.js";
+import { createElement as h, forwardRef, useEffect, useRef } from "react";
+import { cx, useControllable } from "./utils.js";
+import { Led, Tag } from "./Led.js";
 import { mountSlider } from "../../../src/components/slider.js";
-import {
-  mountPillGroup,
-  mountSelect,
-  mountDialog,
-  mountDatePicker,
-  mountTimePicker,
-  mountCommandPalette,
-  mountNumberInput,
-  mountTagInput,
-  mountOtp,
-  mountAccordion,
-  mountTree,
-  mountTabs,
-  mountSteps,
-  mountCodeBlock,
-  mountChart,
-  mountStreamingText,
-  mountNotification,
-  mountPopconfirm,
-  mountHoverCard,
-  mountUpload,
-  mountComposer,
-  mountApproval,
-} from "../../../src/components/interactions.js";
-import { mountDrawer } from "../../../src/components/drawer.js";
-import { mountTerminal } from "../../../src/components/terminal.js";
-import { mountToolbar } from "../../../src/components/toolbar.js";
 
 function mergeRefs(...refs) {
   return (value) => {
@@ -39,7 +12,6 @@ function mergeRefs(...refs) {
   };
 }
 
-/* ---------- Button ---------- */
 export const Button = forwardRef(function Button(props, ref) {
   const { variant = "primary", loading, className, children, disabled, type = "button", ...rest } = props;
   return h("button", {
@@ -51,7 +23,6 @@ export const Button = forwardRef(function Button(props, ref) {
   }, loading ? h("span", { className: "ds-spin" }) : null, children);
 });
 
-/* ---------- Input / Field / Textarea ---------- */
 export const Input = forwardRef(function Input(props, ref) {
   const { error, className, ...rest } = props;
   return h("input", {
@@ -78,7 +49,6 @@ export const Textarea = forwardRef(function Textarea(props, ref) {
   });
 });
 
-/* ---------- Card / Badge / Avatar / Progress / Empty ---------- */
 export const Card = forwardRef(function Card(props, ref) {
   const { pressed, onPressedChange, className, children, as = "button", ...rest } = props;
   const [val, setVal] = useControllable(pressed, false, onPressedChange);
@@ -96,11 +66,38 @@ export const Card = forwardRef(function Card(props, ref) {
   }, children);
 });
 
-export function Badge({ tone, className, children, ...rest }) {
+/** Badge uses Tag markup (ds-tag), matching examples. */
+export function Badge({
+  tone = "neutral",
+  glow,
+  led,
+  onClose,
+  className,
+  children,
+  ...rest
+}) {
+  const ledKind = led || (tone === "success" ? "success" : tone === "info" ? "info" : tone === "danger" ? "alert" : null);
+  const doGlow = glow ?? (tone === "success" || tone === "info" || tone === "danger");
   return h("span", {
     ...rest,
-    className: cx("ds-badge", tone && "ds-badge-" + tone, className),
-  }, children);
+    className: cx(
+      "ds-tag",
+      tone && "ds-tag-" + tone,
+      doGlow && "ds-cglow",
+      doGlow && tone && tone !== "neutral" && "ds-cglow-" + tone,
+      className,
+    ),
+  },
+    ledKind ? h(Led, { kind: ledKind }) : null,
+    children,
+    onClose ? h("button", {
+      type: "button",
+      className: "ds-tag-x",
+      "aria-label": "关闭",
+      title: "关闭",
+      onClick: onClose,
+    }, "×") : null,
+  );
 }
 
 export function Avatar({ name, src, size, className, ...rest }) {
@@ -112,27 +109,36 @@ export function Avatar({ name, src, size, className, ...rest }) {
   }, src ? h("img", { src, alt: name || "" }) : initials);
 }
 
-export function Progress({ value = 0, max = 100, className, ...rest }) {
-  const pct = Math.max(0, Math.min(100, (Number(value) / Number(max)) * 100));
+/** Progress is an LED strip (ds-progress-row + ds-led-strip), not a bar. */
+export function Progress({ value = 0, max = 12, count, className, ...rest }) {
+  const total = count ?? max ?? 12;
+  const lit = Math.max(0, Math.min(total, Math.round(Number(value))));
+  const leds = [];
+  for (let i = 0; i < total; i++) {
+    leds.push(h(Led, { key: i, kind: i < lit ? "on" : "off" }));
+  }
   return h("div", {
     ...rest,
-    className: cx("ds-progress", className),
+    className: cx("ds-progress-row", className),
     role: "progressbar",
-    "aria-valuenow": value,
+    "aria-valuenow": lit,
     "aria-valuemin": 0,
-    "aria-valuemax": max,
-  }, h("div", { className: "ds-progress-fill", style: { width: pct + "%" } }));
+    "aria-valuemax": total,
+  },
+    h("span", { className: "ds-led-strip" }, leds),
+    h("span", { className: "ds-mono", style: { fontSize: 11 } }, lit + "/" + total),
+  );
 }
 
 export function EmptyState({ title, description, action, className, children, ...rest }) {
   return h("div", { ...rest, className: cx("ds-empty", className) },
+    h(Led, { kind: "off" }),
     title ? h("div", { className: "ds-empty-title" }, title) : null,
-    description ? h("div", { className: "ds-empty-desc" }, description) : null,
+    description ? h("div", null, description) : null,
     action || children,
   );
 }
 
-/* ---------- Switch / Checkbox / Radio ---------- */
 export const Switch = forwardRef(function Switch(props, ref) {
   const { checked, defaultChecked = false, onCheckedChange, className, disabled, ...rest } = props;
   const [on, setOn] = useControllable(checked, defaultChecked, onCheckedChange);
@@ -202,7 +208,6 @@ export function RadioGroup({ value, defaultValue, onValueChange, className, chil
   }, typeof children === "function" ? children({ value: val, setValue: setVal }) : children);
 }
 
-/* ---------- Slider ---------- */
 export const Slider = forwardRef(function Slider(props, ref) {
   const {
     value, defaultValue = 40, min = 0, max = 100, disabled, onChange, className, showValue = true, ...rest
@@ -223,7 +228,7 @@ export const Slider = forwardRef(function Slider(props, ref) {
     });
     apiRef.current = api;
     return () => api?.destroy?.();
-  }, [min, max, disabled]); // remount when range/disabled changes
+  }, [min, max, disabled]);
 
   useEffect(() => {
     if (apiRef.current && value !== undefined) {
@@ -235,20 +240,25 @@ export const Slider = forwardRef(function Slider(props, ref) {
     ...rest,
     ref: mergeRefs(rootRef, ref),
     className: cx("ds-slider", disabled && "ds-disabled", className),
-    "data-slider": "",
+    "data-slider-root": "",
   },
     h("div", { className: "ds-slider-track", "data-slider-track": "" },
+      h("div", { className: "ds-slider-rail" }),
       h("div", { className: "ds-slider-fill", "data-slider-fill": "" }),
-      h("div", {
-        className: "ds-slider-thumb",
+      h("button", {
+        type: "button",
+        className: "ds-slider-thumb ds-focus",
         "data-slider-thumb": "",
         role: "slider",
         "aria-valuemin": min,
         "aria-valuemax": max,
         "aria-valuenow": val,
         "aria-disabled": disabled ? "true" : undefined,
+        disabled: disabled || undefined,
       }),
     ),
-    showValue ? h("span", { className: "ds-slider-value", "data-slider-value": "" }, val + "%") : null,
+    showValue ? h("div", { className: "ds-slider-value", "data-slider-value": "" }, val + "%") : null,
   );
 });
+
+export { Tag };

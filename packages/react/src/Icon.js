@@ -71,10 +71,19 @@ export const Icon = forwardRef(function Icon(props, ref) {
   });
 });
 
-/** Call once under a .ds root so hover/focus play works for data-icon hosts and .ds-icon svgs. */
+/**
+ * Ensure icon hover/focus motion is mounted.
+ * icons.js already mounts listeners on document.documentElement at import time.
+ * Never destroy that page-level binding — doing so would break examples and other icons.
+ * Only scoped roots (non-document elements) get a destroy on unmount.
+ */
 export function useIconMotion(rootRef) {
   useEffect(() => {
-    const root = rootRef?.current || document;
+    const root = rootRef?.current;
+    if (!root || root === document || root === document.documentElement) {
+      mountIconMotion(); // idempotent; keep page-level listeners
+      return undefined;
+    }
     const api = mountIconMotion(root);
     return () => api?.destroy?.();
   }, [rootRef]);

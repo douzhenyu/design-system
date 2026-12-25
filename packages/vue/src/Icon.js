@@ -59,11 +59,21 @@ export const Icon = defineComponent({
 
 export function useIconMotion(rootRef) {
   let api = null;
+  let scoped = false;
   onMounted(() => {
-    const root = rootRef?.value || document;
+    const root = rootRef?.value;
+    if (!root || root === document || root === document.documentElement) {
+      mountIconMotion();
+      scoped = false;
+      return;
+    }
     api = mountIconMotion(root);
+    scoped = true;
   });
-  onBeforeUnmount(() => { api?.destroy?.(); api = null; });
+  onBeforeUnmount(() => {
+    if (scoped) api?.destroy?.();
+    api = null;
+  });
 }
 
 export { playIconMotion, swapIcon, toggleIconSwap, ICON_SWAP };
