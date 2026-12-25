@@ -9,7 +9,7 @@
 ```bash
 npm install github:douzhenyu/design-system
 pnpm add github:douzhenyu/design-system
-yarn add douzhenyu/design-system
+yarn add https://github.com/douzhenyu/design-system.git
 ```
 
 钉到分支或提交：
@@ -18,6 +18,8 @@ yarn add douzhenyu/design-system
 npm install github:douzhenyu/design-system#main
 npm install github:douzhenyu/design-system#<提交号>
 ```
+
+yarn 用 HTTPS 地址，因为 `douzhenyu/design-system` 这种简写会走 SSH；没有配置 SSH key 时会失败。钉版本时在地址后加 `#main` 或 `#<提交号>`。
 
 不写 `#` 时跟随默认分支 `main`。标签 `v0.1.0` 早于后来的未发布改动（见 `CHANGELOG.md` 的 Unreleased），`#v0.1.0` 装到的内容不包含这些改动。当前版本号仍是 `0.1.0`。
 
