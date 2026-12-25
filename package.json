@@ -1,6 +1,6 @@
 {
   "name": "@douzhenyu/design-system",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "不二设计「K · 灯带状态」：token、网页参照样式与交互脚本。规范本身不绑定平台。",
   "type": "module",

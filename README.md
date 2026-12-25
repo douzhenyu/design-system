@@ -2,7 +2,7 @@
 
 之后做工具类软件时共用的设计规范。目前不绑定平台。
 
-当前版本 `v0.1.0`，变更记录见 [`CHANGELOG.md`](CHANGELOG.md)。
+当前版本 `v0.2.0`，变更记录见 [`CHANGELOG.md`](CHANGELOG.md)。
 
 展示网站在 [`site/index.html`](site/index.html)，用静态服务器打开。页面包括首页、组件、图标和文档。
 
@@ -292,4 +292,4 @@ React、Vue、Svelte 等框架项目可以用 git 依赖安装本仓库，接入
 
 ## 版本
 
-当前 `v0.1.0`。版本策略和变更记录见 [`CHANGELOG.md`](CHANGELOG.md)。
+当前 `v0.2.0`。版本策略和变更记录见 [`CHANGELOG.md`](CHANGELOG.md)。

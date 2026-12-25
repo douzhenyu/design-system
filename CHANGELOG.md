@@ -1,11 +1,3 @@
-## Unreleased
-
-- 对外名称改为「不二设计」。网站、README、组件参照页和 package 描述使用这个名字。仓库名和包名仍是 `design-system`。
-- Add design-system website in `site/`: home, components, icons, and docs, using direction K and existing components.
-- Fix React/Vue default markup for Upload, Composer, Chart, Notification, Toast and missing icon placeholders (close, bell, calendar, chevron, plus, minus); progress and steps labels use 12px.
-- Add React and Vue thin component wrappers.
-- Fix React/Vue wrapper markup to match examples and CSS (Slider rail/thumb, Badge as Tag, Progress LED strip, SegmentedControl, Tabs, Tooltip, Accordion, NumberInput, Table, EmptyState, and related host class names); fix Vue Select/Dialog listener lifecycle and Dialog focus return; keep page-level icon motion when Icon hooks unmount.
-
 # 变更记录
 
 格式参考 Keep a Changelog，版本号遵循语义化版本（SemVer）。
@@ -20,8 +12,13 @@
 
 ## [Unreleased]
 
+## [v0.2.0] - 2026-12-25
+
+在 v0.1.0 之后的一次发布。对外名称改为「不二设计」。
+
 ### 变更
 
+- **名称**：对外名称改为「不二设计」。网站、README、组件参照页和 package 描述使用这个名字。仓库名和包名仍是 `design-system`。
 - **图标展示与聚焦动效**：组件参照页的图标展示格和 README 图标预览把展示用图标放到 32px，英文名和中文名保留但减轻。32 只用于展示，使用尺寸仍是 16、18、20。键盘焦点（`focus-visible`）落到图标或它所在的控件时播放一次动作，减少动态时保持静止。图标区说明写明悬停或聚焦会播放。README 开头增加目录。
 - **图标展示格名称**：展示格名称保持 caption 12 和次要文字色，避免对比度不足。
 
@@ -31,6 +28,7 @@
 
 ### 新增
 
+- **React / Vue 封装**：新增薄封装，入口是 `@douzhenyu/design-system/react` 和 `@douzhenyu/design-system/vue`。封装直接输出与组件参照相同的标记，挂载后接入交互，卸载时清理。
 - **展示网站**：新增 `site/`，包括首页、组件浏览、图标浏览和文档。页面结构参考枯白网站的分区，外观和组件使用方向 K。README 增加网站入口。
 - **框架接入**：新增根目录 `package.json`，包名 `@douzhenyu/design-system`，版本 `0.1.0`，`private: true`。其他项目可以用 `npm install github:douzhenyu/design-system` 以 git 依赖安装。导出路径包括 `./fonts.css`、`./tokens.css`、`./tokens`、`./tokens.js`、`./components.css`、`./icons.js`、`./components/*`，并用 `./*` 保留按仓库路径引用。新增 `docs/frameworks.md`，说明安装、样式引入、根节点与主题、React 和 Vue 的 class 写法、交互脚本的挂载时机，以及非网页项目的对照方式。README 和 AGENTS.md 指向这份说明。
 - **Terminal / Log 终端或日志**：新增第 45 个组件，规范 `components/terminal.md`，网页参照 `src/components/terminal.css` 和 `src/components/terminal.js`。用于持续追加 shell 输出和运行日志：标题栏有 `terminal` 图标、状态灯和停止、下载、跟随最新；输出区用等宽字体，命令行带提示符 `$`，日志行可带时间和级别；底部状态行显示跟随状态和行数。状态包括默认、等待、持续输出、跟随最新、暂停跟随、完成、错误、空、悬停、聚焦和禁用。级别不用黄色：错误红、信息或运行蓝、成功绿、警告和普通输出用中性色。
