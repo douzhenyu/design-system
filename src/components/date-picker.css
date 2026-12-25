@@ -16,6 +16,14 @@
 }
 .ds .ds-date-trigger:hover:not(:disabled) { border-color: var(--textSecondary); }
 .ds .ds-date-trigger[aria-expanded="true"] { border-color: var(--focus); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--focus); }
+.ds .ds-date-trigger:focus,
+.ds .ds-date-trigger:focus-visible,
+.ds .ds-date-trigger.ds-focus:focus,
+.ds .ds-date-trigger.ds-focus:focus-visible { outline: none; }
+.ds .ds-date-trigger:focus-visible:not([aria-expanded="true"]) {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--focus);
+}
 .ds .ds-date-trigger.ds-error { border-color: var(--danger); }
 .ds .ds-date-trigger:disabled { background: var(--disabledBg); color: var(--disabledText); cursor: not-allowed; }
 .ds .ds-date-trigger .ds-ph { color: var(--textSecondary); }

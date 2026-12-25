@@ -1,5 +1,6 @@
 /* tooltip — reference styles from preview + layout extras */
-.ds .ds-tip-btn { width: 36px; height: 36px; border-radius: 999px; }
+/* Square hit area only for icon-only tooltip triggers, not text buttons. */
+.ds .ds-tip-btn:not(.ds-btn) { width: 36px; height: 36px; border-radius: 999px; }
 
 .ds .ds-tip-wrap { position: relative; display: inline-flex; }
 .ds .ds-tip {

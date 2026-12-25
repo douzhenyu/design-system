@@ -9,6 +9,9 @@
 
 .ds .ds-composer textarea { display: block; width: 100%; border: none; outline: none; resize: none; background: transparent; color: var(--text); font-size: 15px; line-height: 22px; padding: 0; overflow-y: auto; transition: height 120ms ease; }
 
+.ds.ds .ds-composer textarea:focus,
+.ds.ds .ds-composer textarea:focus-visible { outline: none; }
+
 .ds .ds-composer textarea:disabled { color: var(--disabledText); }
 
 .ds .ds-round { width: 32px; height: 32px; padding: 0; border: none; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex: none; transition: background-color 120ms ease, transform 120ms ease; }

@@ -2,6 +2,10 @@
 .ds .ds-otp { width: 40px; height: 40px; padding: 0; text-align: center; border-radius: 12px; border: 1px solid var(--inputBorder); background: var(--inputBg); color: var(--text); font-size: 20px; line-height: 28px; font-weight: 300; font-variant-numeric: tabular-nums; outline: none; caret-color: var(--text); transition: border-color 120ms ease, box-shadow 120ms ease; }
 
 .ds .ds-otp:focus { border-color: var(--focus); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--focus); }
+.ds .ds-otp:focus,
+.ds .ds-otp:focus-visible,
+.ds .ds-otp.ds-focus:focus,
+.ds .ds-otp.ds-focus:focus-visible { outline: none; }
 
 .ds .ds-otp.ds-error { border-color: var(--danger); }
 

@@ -24,6 +24,9 @@
 .ds .ds-tag-danger { background: var(--dangerSoft); color: var(--dangerText); }
 .ds .ds-tag-neutral { background: var(--surfaceMuted); color: var(--textSecondary); }
 .ds .ds-tag-x {
-  width: 16px; height: 16px; border: none; border-radius: 999px; background: transparent;
+  width: 14px; height: 14px; margin-right: 0; border: none; border-radius: 999px; background: transparent;
   color: inherit; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0;
+  flex: none;
 }
+.ds .ds-tag-x svg { width: 10px; height: 10px; }
+.ds .ds-tag:has(.ds-tag-x) { padding-right: 6px; gap: 4px; }

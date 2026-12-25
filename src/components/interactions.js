@@ -390,13 +390,21 @@ export function mountDatePicker(root) {
       if (isSel) btn.setAttribute("aria-pressed", "true");
       else btn.setAttribute("aria-pressed", "false");
       if (inRange) btn.classList.add("ds-in-range");
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
         if (mode === "single") {
           selected = cell;
           if (valueEl) { valueEl.textContent = dayKey(cell); valueEl.classList.remove("ds-ph"); }
           setOpen(false);
         } else {
-          if (!rangeStart || (rangeStart && rangeEnd)) { rangeStart = cell; rangeEnd = null; }
+          if (!rangeStart || (rangeStart && rangeEnd)) {
+            rangeStart = cell;
+            rangeEnd = null;
+            if (valueEl) {
+              valueEl.textContent = dayKey(rangeStart);
+              valueEl.classList.remove("ds-ph");
+            }
+          }
           else {
             if (dayKey(cell) < dayKey(rangeStart)) { rangeEnd = rangeStart; rangeStart = cell; }
             else rangeEnd = cell;

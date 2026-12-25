@@ -201,7 +201,7 @@ demos.tabs = () =>
 
 demos.table = () =>
   '<table><thead><tr><th>名称</th><th>状态</th><th></th></tr></thead><tbody>' +
-  [["tokens.css","完成","on"],["button.css","进行中","info"],["preview","失败","alert"]].map(([n,s,k]) =>
+  [["tokens.css","完成","success"],["button.css","进行中","info"],["preview","失败","alert"]].map(([n,s,k]) =>
     '<tr class="ds-tr"><td>' + n + '</td><td>' + led(k) + ' ' + s + '</td><td><button class="ds-mini ds-rowact ds-focus">打开</button></td></tr>'
   ).join("") +
   "</tbody></table>";
@@ -332,8 +332,8 @@ demos["command-palette"] = () =>
   '<div class="ds-cmd-panel" role="dialog" aria-modal="true" aria-label="命令面板" hidden>' +
   '<input class="ds-cmd-search ds-focus" placeholder="搜索命令…" />' +
   '<div class="ds-cmd-list">' +
-  ["新建文件","打开主题","切换浅色","导出 Tokens","退出"].map((t,i) =>
-    '<button type="button" class="ds-cmd ds-focus" aria-selected="' + (i===0) + '">' + icon("search", 16) + "<span>" + t + "</span></button>"
+  [["新建文件","plus"],["打开主题","folder-open"],["切换浅色","settings"],["导出 Tokens","download"],["退出","close"]].map(([t, ic], i) =>
+    '<button type="button" class="ds-cmd ds-focus" aria-selected="' + (i===0) + '">' + icon(ic, 16) + "<span>" + t + "</span></button>"
   ).join("") +
   '</div><div class="ex-caption ex-stage-pad" data-cmd-empty hidden>无匹配结果</div>' +
   "</div></div>";
