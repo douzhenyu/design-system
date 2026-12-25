@@ -76,7 +76,7 @@ demos.card = () =>
 
 demos.list = () =>
   '<div class="ds-list" data-list>' +
-  ["设计系统","组件预览","主题配置"].map((t,i) =>
+  ["不二设计","组件预览","主题配置"].map((t,i) =>
     '<button class="ds-list-row ds-focus" aria-selected="' + (i===0) + '">' + t + led(i===0?"on":"off") + "</button>"
   ).join("") + "</div>";
 
@@ -542,7 +542,7 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>设计系统 · 组件参照</title>
+<title>不二设计 · 组件参照</title>
 <link rel="stylesheet" href="../src/fonts/fonts.css" />
 <link rel="stylesheet" href="../dist/tokens.css" />
 <link rel="stylesheet" href="../src/components/index.css" />
@@ -551,7 +551,7 @@ const html = `<!DOCTYPE html>
 <body class="ds">
 <header class="ex-top">
   <div>
-    <h1>设计系统 · 组件参照</h1>
+    <h1>不二设计 · 组件参照</h1>
     <p>方向 K · 灯带状态 · 网页参照实现（规范本身不绑定平台）</p>
   </div>
   <div class="ex-controls">

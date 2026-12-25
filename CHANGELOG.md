@@ -1,5 +1,6 @@
 ## Unreleased
 
+- 对外名称改为「不二设计」。网站、README、组件参照页和 package 描述使用这个名字。仓库名和包名仍是 `design-system`。
 - Add design-system website in `site/`: home, components, icons, and docs, using direction K and existing components.
 - Fix React/Vue default markup for Upload, Composer, Chart, Notification, Toast and missing icon placeholders (close, bell, calendar, chevron, plus, minus); progress and steps labels use 12px.
 - Add React and Vue thin component wrappers.
