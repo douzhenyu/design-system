@@ -176,6 +176,33 @@ main { flex: 1; }
 .site-comp-h a { color: var(--color-textSecondary); font-size: 12px; line-height: 16px; text-decoration: none; }
 .site-comp-h a:hover { color: var(--color-text); }
 .site-comp-b { padding: var(--space-4, 16px); overflow: auto; max-height: 420px; }
+.site-comp:has(
+  .ds-date-panel:not([hidden]),
+  .ds-time-panel:not([hidden]),
+  .ds-select-menu:not([hidden]),
+  .ds-menu:not([hidden]),
+  .ds-popconfirm-panel:not([hidden]),
+  .ds-notif-panel:not([hidden]),
+  .ds-hovercard-panel:not([hidden]),
+  .ds-tip-wrap:hover,
+  .ds-tip-wrap:focus-within
+) {
+  overflow: visible;
+  z-index: 3;
+}
+.site-comp-b:has(
+  .ds-date-panel:not([hidden]),
+  .ds-time-panel:not([hidden]),
+  .ds-select-menu:not([hidden]),
+  .ds-menu:not([hidden]),
+  .ds-popconfirm-panel:not([hidden]),
+  .ds-notif-panel:not([hidden]),
+  .ds-hovercard-panel:not([hidden]),
+  .ds-tip-wrap:hover,
+  .ds-tip-wrap:focus-within
+) {
+  overflow: visible;
+}
 .site-comp-b .ex-stage { max-width: 100%; }
 .site-empty { color: var(--color-textSecondary); font-size: 14px; line-height: 20px; }
 
@@ -218,6 +245,7 @@ main { flex: 1; }
   font-family: "Space Mono", ui-monospace, monospace; font-size: 12px; line-height: 18px;
 }
 .site-doc table { width: 100%; border-collapse: collapse; margin: 0 0 var(--space-4, 16px); font-size: 14px; line-height: 20px; }
+.site-doc th, .site-doc td { overflow-wrap: anywhere; }
 .site-doc th, .site-doc td { text-align: left; padding: var(--space-2, 8px) var(--space-3, 12px); border-bottom: 1px solid var(--color-border); vertical-align: top; }
 .site-doc th { color: var(--color-textSecondary); font-weight: 600; }
 .site-codewrap { position: relative; }

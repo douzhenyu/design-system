@@ -1,3 +1,4 @@
+import "../../../src/components/overlay-fit.js";
 /** Vue 3 bindings for @douzhenyu/design-system. Peer: vue >= 3. */
 export { DsProvider } from "./DsProvider.js";
 export { Icon, useIconMotion, playIconMotion, swapIcon, toggleIconSwap, ICON_SWAP } from "./Icon.js";

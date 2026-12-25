@@ -1,4 +1,5 @@
 import { bindOnce } from "./bind.js";
+import "./overlay-fit.js";
 import { swapIcon } from "./icon-motion.js";
 import { icon, iconHTML } from "./icons.js";
 import { ledHTML } from "./_shared.js";

@@ -1,3 +1,4 @@
+import "../../../src/components/overlay-fit.js";
 /** React bindings for @douzhenyu/design-system. Peer: react >= 18. */
 export { DsProvider } from "./DsProvider.js";
 export { Icon, useIconMotion, playIconMotion, swapIcon, toggleIconSwap, ICON_SWAP } from "./Icon.js";

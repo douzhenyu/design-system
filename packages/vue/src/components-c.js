@@ -158,12 +158,16 @@ export const Toast = defineComponent({
 
 export const Notification = defineComponent({
   name: "DsNotification",
-  props: { items: { type: Array, default: () => [] }, modelValue: Boolean, class: String },
+  props: { items: { type: Array, default: () => [] }, modelValue: { type: Boolean, default: undefined }, class: String },
   emits: ["update:modelValue"],
   setup(props, { attrs, emit }) {
+    const inner = ref(false);
     const open = computed({
-      get: () => !!props.modelValue,
-      set: (v) => emit("update:modelValue", v),
+      get: () => (props.modelValue !== undefined ? props.modelValue : inner.value),
+      set: (v) => {
+        inner.value = v;
+        emit("update:modelValue", v);
+      },
     });
     const hasAlert = computed(() => props.items.some((it) => it.led === "alert" || it.tone === "danger"));
     return () => h("div", {
