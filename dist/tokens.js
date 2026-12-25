@@ -3,7 +3,7 @@ export const tokens = {
   "meta": {
     "direction": "K · 灯带状态",
     "platform": "neutral",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "note": "颜色不在这里定义，见 themes.json。方向 K 参考 Nothing 的简约科技感，但不照搬其品牌。"
   },
   "defaultTheme": "dark",

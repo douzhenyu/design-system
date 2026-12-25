@@ -21,7 +21,7 @@ npm install github:douzhenyu/design-system#<提交号>
 
 yarn 用 HTTPS 地址，因为 `douzhenyu/design-system` 这种简写会走 SSH；没有配置 SSH key 时会失败。钉版本时在地址后加 `#main` 或 `#<提交号>`。
 
-不写 `#` 时跟随默认分支 `main`。可以用标签钉版本，例如 `npm install github:douzhenyu/design-system#v0.2.0`。`#v0.1.0` 不包含 v0.2.0 的改动。
+不写 `#` 时跟随默认分支 `main`。可以用标签钉版本，例如 `npm install github:douzhenyu/design-system#v0.2.1`。`#v0.2.0` 不包含 v0.2.1 的改动。
 
 包名是 `@douzhenyu/design-system`。`"private": true` 只阻止发布到 npm，不影响 git 依赖安装。包里没有 install / prepare 脚本，安装时不会改文件。
 
