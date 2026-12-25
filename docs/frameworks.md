@@ -4,7 +4,7 @@
 
 ## 1. 安装
 
-仓库是私有的 `douzhenyu/design-system`，安装的机器需要对它有读取权限（已登录的 git 凭据或 SSH key）。
+仓库 `douzhenyu/design-system` 是公开的。
 
 ```bash
 npm install github:douzhenyu/design-system

@@ -13,6 +13,7 @@
 ## [Unreleased]
 
 - 根路径增加跳转到 `site/index.html`，并加入 `.nojekyll`，避免 GitHub Pages 忽略以下划线开头的组件文件。
+- 仓库改为公开后，安装说明不再写仓库是私有的。
 
 ## [v0.2.0] - 2026-12-25
 
