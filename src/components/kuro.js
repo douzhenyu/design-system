@@ -199,6 +199,14 @@ function springTo(state, key, target, dt, freq, zeta) {
   state[key] += state[vk] * dt;
 }
 
+function clamp(v, lo, hi) {
+  return Math.max(lo, Math.min(hi, v));
+}
+
+function clampScale(v, maxDelta) {
+  return clamp(v, 1 - maxDelta, 1 + maxDelta);
+}
+
 function catmullRomPath(pts, tension) {
   const k = (tension === undefined ? 1 : tension) / 6;
   let d = `M ${pts[0].x.toFixed(2)} ${pts[0].y.toFixed(2)}`;
@@ -560,14 +568,26 @@ export function mountKuro(container, options = {}) {
   };
 
   const life = {
-    nextEarAt: performance.now() + 2600 + Math.random() * 2800,
+    nextEarAt: performance.now() + 1400 + Math.random() * 1600,
     earAt: -1,
     earSide: 1,
-    nextSaccadeAt: performance.now() + 1800,
+    nextSaccadeAt: performance.now() + 1400,
     saccadeX: 0,
     saccadeY: 0,
     saccadeUntil: 0,
     doubleBlink: false,
+    weightSide: 1,
+    weightTarget: 1,
+    nextWeightAt: performance.now() + 900,
+    headTilt: 0,
+    headTiltV: 0,
+    headTiltTarget: 0,
+    nextHeadTiltAt: performance.now() + 1200,
+    thinkDir: 1,
+    thinkHoldUntil: 0,
+    nextThinkFlipAt: performance.now() + 450,
+    doneNextBounceAt: -1,
+    readyPhase: 0,
   };
 
   const earSamples = { l: null, r: null };
@@ -640,27 +660,29 @@ export function mountKuro(container, options = {}) {
     let targetPose = POSE_TARGETS.stand34;
     if (!inStates) {
       targetPose = POSE_TARGETS[sm.poseKey] || POSE_TARGETS.stand34;
+    } else if (isReady) {
+      targetPose = { ...POSE_TARGETS.stand34, bodyY: -2, earPerk: 0.55, headY: -3 };
     } else if (isListening) {
-      targetPose = POSE_TARGETS.lookup;
+      targetPose = { ...POSE_TARGETS.lookup, bodyRot: -4, bodySX: 1, bodySY: 1, earPerk: 0.85 };
     } else if (isAsleep) {
       targetPose = POSE_TARGETS.asleep;
     } else if (isWorking) {
-      targetPose = { ...POSE_TARGETS.stand34, bodyY: 6, bodyRot: 8, bodySX: 1.05, bodySY: 0.96, headX: -6, headY: 6, headRot: 3 };
+      targetPose = { ...POSE_TARGETS.stand34, bodyY: 5, bodyRot: 6, bodySX: 1.04, bodySY: 0.97, headX: -4, headY: 4, headRot: 2, earPerk: 0.35 };
     } else if (isThinking) {
-      targetPose = { ...POSE_TARGETS.stand34, headRot: -14, earPerk: 0.4 };
+      targetPose = { ...POSE_TARGETS.stand34, headRot: 0, earPerk: 0.55, headY: -3 };
     } else if (isBlocked) {
-      targetPose = { ...POSE_TARGETS.stand34, earPerk: 0.8 };
+      targetPose = { ...POSE_TARGETS.stand34, earPerk: 0.75 };
     }
 
     const r = sm.rig;
-    const poseFreq = isAsleep ? 1.35 : 2.15;
+    const poseFreq = isAsleep ? 1.4 : 2.45;
     for (const k of Object.keys(POSE_TARGETS.stand34)) {
-      springTo(r, k, targetPose[k], dt, poseFreq, 1.0);
+      springTo(r, k, targetPose[k], dt, poseFreq, 0.92);
     }
     for (let i = 0; i < 9; i++) {
       const targetW = inStates && sm.status === i ? 1 : 0;
       const holder = { w: stateW[i], wV: stateWV[i] };
-      springTo(holder, "w", targetW, dt, 2.4, 1.0);
+      springTo(holder, "w", targetW, dt, 2.9, 0.9);
       stateW[i] = holder.w;
       stateWV[i] = holder.wV;
     }
@@ -670,112 +692,229 @@ export function mountKuro(container, options = {}) {
     const wThink = stateW[3];
     const wWork = stateW[4];
     const wWait = stateW[5];
+    const wDone = stateW[6];
     const wSleep = stateW[7];
     const wBlock = stateW[8];
 
     r.zzzAlpha = lerp(r.zzzAlpha, isAsleep ? 1 : 0, Math.min(1, dt * 4));
     r.blockedAlpha = lerp(r.blockedAlpha, isBlocked ? 1 : 0, Math.min(1, dt * 10));
 
-    // Breathing
-    const breathPeriod = 2.4 + wReady * 0.8 + wSleep * 1.4;
-    const breathAmpY = (0.02 - wReady * 0.01 + wSleep * 0.012) * motionScale;
+    // Breathing — readable, silhouette-safe (~3–4%)
+    const breathPeriod = 2.05 + wReady * 0.55 + wSleep * 1.35 - wWork * 0.25;
+    const breathAmpY = (0.035 + wIdle * 0.01 + wSleep * 0.018 - wReady * 0.008) * motionScale;
     const breathPhase = (t / breathPeriod) * Math.PI * 2;
     const breathSin = Math.sin(breathPhase);
     const breathSY = 1 + breathSin * breathAmpY;
-    const breathSX = 1 - breathSin * (breathAmpY * 0.55);
-    const chestLift = breathSin * (3.2 + wSleep * 1.6) * motionScale;
+    const breathSX = 1 - breathSin * (breathAmpY * 0.6);
+    const chestLift = breathSin * (5.5 + wSleep * 3 + wIdle * 1.5) * motionScale;
 
     const pounceFloatY = !inStates && sm.poseKey === "pounce" ? Math.sin(t * 4.2) * 7 * motionScale : 0;
     const stretchBreath = !inStates && sm.poseKey === "stretch" ? Math.sin(t * 2.2) * 4 * motionScale : 0;
 
-    // Listening
-    const lp = (t % 1.7) / 1.7;
-    const lWave = lp < 0.72 ? Math.sin((lp / 0.72) * Math.PI) : 0;
-    const listenLiftY = -lWave * 12 * wListen * motionScale;
-    const listenHeadLift = lWave * 6 * wListen * motionScale;
+    // Secondary life: weight rock + head tilt (no silhouette morph)
+    const idleRock = Math.sin(t * 0.95);
+    if (!reduceMotion && now > life.nextWeightAt) {
+      life.weightTarget = life.weightTarget > 0 ? -1 : 1;
+      life.nextWeightAt = now + 1500 + Math.random() * 1600;
+    }
+    life.weightSide += (life.weightTarget - life.weightSide) * Math.min(1, dt * 2.4);
 
-    // Working
+    const headCycle = (t * 0.68) % 1;
+    let idleHeadTarget = 0;
+    if (headCycle < 0.3) idleHeadTarget = -11;
+    else if (headCycle < 0.4) idleHeadTarget = -11;
+    else if (headCycle < 0.7) idleHeadTarget = 10;
+    else if (headCycle < 0.8) idleHeadTarget = 10;
+    if (!reduceMotion && now > life.nextHeadTiltAt) {
+      const roll = Math.random();
+      if (roll < 0.45) life.headTiltTarget = (Math.random() < 0.5 ? -1 : 1) * (8 + Math.random() * 5);
+      else if (roll < 0.7) life.headTiltTarget = 0;
+      else life.headTiltTarget = (Math.random() < 0.5 ? -1 : 1) * (4 + Math.random() * 3);
+      life.nextHeadTiltAt = now + 1700 + Math.random() * 2200;
+    }
+    springTo(
+      life,
+      "headTilt",
+      idleHeadTarget * (wIdle + wReady * 0.4 + wDone * 0.15) + life.headTiltTarget * 0.35,
+      dt,
+      2.2,
+      0.78
+    );
+
+    if (!reduceMotion && now > life.nextThinkFlipAt) {
+      if (now > life.thinkHoldUntil) {
+        life.thinkDir *= -1;
+        life.thinkHoldUntil = now + 380 + Math.random() * 280;
+        life.nextThinkFlipAt = life.thinkHoldUntil + 520 + Math.random() * 480;
+      }
+    }
+    const thinkHold = now < life.thinkHoldUntil ? 0.35 : 1;
+    const thinkSwayBase = life.thinkDir * (20 + Math.sin(t * 1.05) * 4) * thinkHold;
+    const thinkHeadShift = life.thinkDir * (10 + Math.sin(t * 0.95) * 2) * thinkHold;
+    const thinkBodyLean = life.thinkDir * (5 + Math.sin(t * 0.85) * 1.5) * thinkHold;
+    const thinkEarBias = life.thinkDir * (5 + Math.sin(t * 1.4) * 2) * thinkHold;
+
+    // Listening — lean in + staggered ears; keep side profile
+    const listenCycle = 1.75;
+    const lp = (t % listenCycle) / listenCycle;
+    let lWave = 0, lSettle = 0;
+    if (lp < 0.22) lSettle = Math.sin((lp / 0.22) * Math.PI);
+    else if (lp < 0.88) lWave = Math.sin(((lp - 0.22) / 0.66) * Math.PI);
+    const earLead = ((t + 0.4) % listenCycle) / listenCycle;
+    let earLeadWave = 0;
+    if (earLead > 0.22 && earLead < 0.9) earLeadWave = Math.sin(((earLead - 0.22) / 0.68) * Math.PI);
+    const listenLiftY = (-lWave * 14 + lSettle * 6) * wListen * motionScale;
+    const listenLean = (lWave * 16 - lSettle * 7) * wListen * motionScale;
+    const listenHeadLift = (lWave * 9 - lSettle * 4) * wListen * motionScale;
+    const listenEarL = (earLeadWave * 11 - lSettle * 3) * wListen * motionScale;
+    const listenEarR = (lWave * 10 - lSettle * 2) * wListen * motionScale;
+    const listenBodyRot = (-lWave * 6 + lSettle * 3) * wListen * motionScale;
+
+    // Ready bounce (translate)
+    life.readyPhase += dt * 2.2;
+    const readyPop = Math.max(0, Math.sin(life.readyPhase * 2));
+    const readyBobY = (-readyPop * 10 + Math.sin(life.readyPhase) * 2) * wReady * motionScale;
+
+    // Working — crouch / lunge / land; scale ≤8%
     let workLungeX = 0, workLungeY = 0, workLungeSX = 1, workLungeSY = 1, workPawPhase = 0, workCrouch = 0;
     {
-      const wp = (t % 1.25) / 1.25;
+      const wp = (t % 1.35) / 1.35;
       let lx = 0, ly = 0, sx = 1, sy = 1, paw = 0, crouch = 0;
-      if (wp < 0.22) {
-        const k = Math.sin((wp / 0.22) * Math.PI);
-        lx = k * 9; ly = k * 6;
+      if (wp < 0.2) {
+        const k = Math.sin((wp / 0.2) * Math.PI);
+        lx = k * 8; ly = k * 7;
         sx = 1 - k * 0.06; sy = 1 + k * 0.05;
         crouch = k;
-      } else if (wp < 0.52) {
-        const u = (wp - 0.22) / 0.30;
-        const ease = 1 - Math.pow(1 - u, 3);
-        lx = -ease * 30;
-        ly = -Math.sin(u * Math.PI) * 16;
-        sx = 1 + Math.sin(u * Math.PI) * 0.11;
-        sy = 1 - Math.sin(u * Math.PI) * 0.07;
+      } else if (wp < 0.5) {
+        const u = (wp - 0.2) / 0.3;
+        const ease = 1 - Math.pow(1 - u, 2.6);
+        lx = -ease * 38;
+        ly = -Math.sin(u * Math.PI) * 22;
+        sx = 1 + Math.sin(u * Math.PI) * 0.07;
+        sy = 1 - Math.sin(u * Math.PI) * 0.05;
         paw = Math.sin(u * Math.PI);
+      } else if (wp < 0.64) {
+        const u = (wp - 0.5) / 0.14;
+        const land = Math.sin(u * Math.PI);
+        lx = -38 * (1 - u * 0.5);
+        ly = land * 8;
+        sx = 1 + land * 0.07;
+        sy = 1 - land * 0.07;
+        paw = -(1 - u) * 0.7;
       } else {
-        const u = (wp - 0.52) / 0.48;
-        const ease = 1 - Math.pow(1 - u, 2.5);
-        lx = -30 * (1 - ease);
+        const u = (wp - 0.64) / 0.36;
+        const ease = 1 - Math.pow(1 - u, 2.2);
+        lx = -19 * (1 - ease);
         ly = Math.sin(u * Math.PI) * 3;
-        paw = -(1 - ease) * 0.45;
+        paw = -(1 - ease) * 0.35;
       }
       workLungeX = lx * wWork * motionScale;
       workLungeY = ly * wWork * motionScale;
-      workLungeSX = 1 + (sx - 1) * wWork * motionScale;
-      workLungeSY = 1 + (sy - 1) * wWork * motionScale;
+      workLungeSX = clampScale(1 + (sx - 1) * wWork * motionScale, 0.08);
+      workLungeSY = clampScale(1 + (sy - 1) * wWork * motionScale, 0.08);
       workPawPhase = paw * wWork * motionScale;
       workCrouch = crouch * wWork;
     }
 
-    // Waiting
-    const wPhase = t * ((Math.PI * 2) / 3.2);
-    const waitDriftX = Math.sin(wPhase) * 26 * wWait * motionScale;
-    const waitStepBob = -Math.abs(Math.sin(wPhase * 2)) * 4.2 * wWait * motionScale;
-    const waitPawShift = Math.cos(wPhase) * 16 * wWait * motionScale;
+    // Waiting — walk, pause, look back (head only; never frontAmt)
+    let waitDriftX = 0, waitStepBob = 0, waitPawShift = 0, waitHeadGlance = 0, waitGaitOn = 0, waitBodyRot = 0;
+    const wPhase = t * ((Math.PI * 2) / 2.9); // still drives leg bend helpers
+    {
+      const cycle = 3.5;
+      const u = (t % cycle) / cycle;
+      let walkDir = 0, walkAmp = 0, look = 0, local = 0;
+      if (u < 1.0 / 3.5) {
+        walkDir = -1; local = u / (1.0 / 3.5); walkAmp = Math.sin(local * Math.PI);
+      } else if (u < 1.75 / 3.5) {
+        local = (u - 1.0 / 3.5) / (0.75 / 3.5); look = -1;
+      } else if (u < 2.75 / 3.5) {
+        walkDir = 1; local = (u - 1.75 / 3.5) / (1.0 / 3.5); walkAmp = Math.sin(local * Math.PI);
+      } else {
+        local = (u - 2.75 / 3.5) / (0.75 / 3.5); look = 1;
+      }
+      const step = Math.sin(t * 8.5);
+      waitGaitOn = walkAmp;
+      waitDriftX = (walkDir * walkAmp * 42 + idleRock * 4) * wWait * motionScale;
+      waitStepBob = walkDir !== 0
+        ? -Math.abs(step) * 7 * walkAmp * wWait * motionScale
+        : -Math.abs(Math.sin(t * 2.0)) * 2.5 * wWait * motionScale;
+      waitPawShift = (walkDir * walkAmp * 18 + step * 10 * walkAmp) * wWait * motionScale;
+      waitHeadGlance = look * (12 + Math.sin(local * Math.PI) * 4) * wWait * motionScale;
+      waitBodyRot = walkDir * walkAmp * 4 * wWait * motionScale;
+    }
 
-    // Done hop
+    // Done — hop + ≤8% land squash + small keep-alive bounces
     let doneY = 0, doneSX = 1, doneSY = 1;
     if (sm.doneDropTime > 0) {
       const elap = (now - sm.doneDropTime) / 1000;
-      if (elap < 0.18) {
-        const u = elap / 0.18;
-        doneY = 8 * Math.sin(u * Math.PI) * motionScale;
-        doneSX = 1 + 0.04 * Math.sin(u * Math.PI);
-        doneSY = 1 - 0.05 * Math.sin(u * Math.PI);
+      if (elap < 0.16) {
+        const u = elap / 0.16;
+        doneY = 7 * Math.sin(u * Math.PI) * motionScale;
+        doneSX = 1 + 0.05 * Math.sin(u * Math.PI);
+        doneSY = 1 - 0.055 * Math.sin(u * Math.PI);
       } else if (elap < 0.42) {
-        const u = (elap - 0.18) / 0.24;
-        doneY = -78 * Math.sin(u * Math.PI) * motionScale;
-        doneSX = 0.94;
-        doneSY = 1.1;
+        const u = (elap - 0.16) / 0.26;
+        doneY = -86 * Math.sin(u * Math.PI) * motionScale;
+        doneSX = 0.95;
+        doneSY = 1.07;
       } else if (elap < 0.58) {
         const u = (elap - 0.42) / 0.16;
         const sq = Math.sin(u * Math.PI);
-        doneY = 4 * sq * motionScale;
-        doneSX = 1 + sq * 0.16 * motionScale;
-        doneSY = 1 - sq * 0.17 * motionScale;
-      } else if (elap < 0.98) {
-        const u = (elap - 0.58) / 0.40;
-        const decay = Math.exp(-u * 5.5);
-        const osc = Math.sin(u * Math.PI * 2.0);
-        doneSX = 1 - osc * 0.05 * decay * motionScale;
-        doneSY = 1 + osc * 0.055 * decay * motionScale;
-        doneY = -osc * 6 * decay * motionScale;
+        doneY = 5 * sq * motionScale;
+        doneSX = 1 + sq * 0.07 * motionScale;
+        doneSY = 1 - sq * 0.075 * motionScale;
+      } else if (elap < 0.95) {
+        const u = (elap - 0.58) / 0.37;
+        const decay = Math.exp(-u * 4.8);
+        const osc = Math.sin(u * Math.PI * 2.2);
+        doneSX = 1 - osc * 0.04 * decay * motionScale;
+        doneSY = 1 + osc * 0.045 * decay * motionScale;
+        doneY = -osc * 8 * decay * motionScale;
       } else {
         sm.doneDropTime = -1;
+        life.doneNextBounceAt = now + 320;
+      }
+    }
+    if (sm.doneDropTime < 0 && wDone > 0.35 && !reduceMotion) {
+      if (life.doneNextBounceAt < 0) life.doneNextBounceAt = now + 240;
+      if (now >= life.doneNextBounceAt) {
+        life.doneNextBounceAt = now + 900 + Math.random() * 400;
+        sm.doneDropTime = now - 150;
+      }
+    }
+    if (wDone > 0.2) {
+      const happy = Math.sin(t * 5.2);
+      doneY += -Math.abs(happy) * 10 * wDone * motionScale;
+      doneSX *= 1 + Math.abs(happy) * 0.025 * wDone * motionScale;
+      doneSY *= 1 - Math.abs(happy) * 0.03 * wDone * motionScale;
+    }
+    doneSX = clampScale(doneSX, 0.08);
+    doneSY = clampScale(doneSY, 0.08);
+
+    // Blocked — stamp + head shake
+    let blockedShakeX = 0, blockedShakeRot = 0, blockedStampY = 0, blockedStampSY = 1;
+    {
+      const bp = t % 1.9;
+      if (bp < 0.5) {
+        const env = Math.sin((bp / 0.5) * Math.PI);
+        const osc = Math.sin((bp / 0.5) * Math.PI * 4.5);
+        blockedShakeX = osc * 14 * env * wBlock * motionScale;
+        blockedShakeRot = osc * 7 * env * wBlock * motionScale;
+        if (bp < 0.16) {
+          const st = Math.sin((bp / 0.16) * Math.PI);
+          blockedStampY = st * 8 * wBlock * motionScale;
+          blockedStampSY = 1 - st * 0.06 * wBlock * motionScale;
+        }
       }
     }
 
-    // Blocked shake
-    let blockedShakeX = 0, blockedShakeRot = 0;
-    {
-      const bp = t % 1.75;
-      if (bp < 0.48) {
-        const env = Math.sin((bp / 0.48) * Math.PI);
-        const osc = Math.sin((bp / 0.48) * Math.PI * 4);
-        blockedShakeX = osc * 12 * env * wBlock * motionScale;
-        blockedShakeRot = osc * 5.2 * env * wBlock * motionScale;
-      }
-    }
+    const idleShift =
+      (idleRock * 14 + life.weightSide * 4) *
+      (wIdle + wReady * 0.45 + wDone * 0.15) * motionScale;
+    const idleBobY =
+      (-Math.abs(idleRock) * 5 + Math.sin(t * 1.9) * 2.5) *
+      (wIdle + wReady * 0.35) * motionScale;
+    const idleBodyRot = idleRock * 4.5 * (wIdle + wReady * 0.3) * motionScale;
 
     // Poke squash/stretch
     let pokeSX = 1, pokeSY = 1, pokeY = 0;
@@ -784,40 +923,40 @@ export function mountKuro(container, options = {}) {
       if (elapsed < 0.56) {
         const decay = Math.exp(-elapsed * 7.6);
         const wave = Math.sin(elapsed * 24);
-        pokeSX = 1 + wave * 0.16 * decay * motionScale;
-        pokeSY = 1 - wave * 0.15 * decay * motionScale;
+        pokeSX = clampScale(1 + wave * 0.08 * decay * motionScale, 0.08);
+        pokeSY = clampScale(1 - wave * 0.08 * decay * motionScale, 0.08);
         pokeY = -Math.max(0, Math.sin(elapsed * 13)) * 18 * decay * motionScale;
       } else {
         sm.pokeTime = -1;
       }
     }
 
-    // Ear flick & twitch
+    // Ear flick & twitch — frequent soft flicks; tips clamped later
     if (!reduceMotion && now > life.nextEarAt && life.earAt < 0) {
       life.earAt = now;
       life.earSide = Math.random() < 0.5 ? -1 : 1;
-      life.nextEarAt = now + 2400 + Math.random() * 3600;
+      life.nextEarAt = now + 1100 + Math.random() * 1800;
     }
     let earTwitch = 0;
     let earFlickTip = 0;
     if (sm.earTwitchTime > 0) {
       const elapsed = (now - sm.earTwitchTime) / 1000;
-      if (elapsed < 0.38) earTwitch = Math.sin(elapsed * 34) * 9 * (1 - elapsed / 0.38) * motionScale;
+      if (elapsed < 0.38) earTwitch = Math.sin(elapsed * 34) * 7 * (1 - elapsed / 0.38) * motionScale;
       else sm.earTwitchTime = -1;
     }
     if (life.earAt > 0) {
       const elapsed = (now - life.earAt) / 1000;
-      if (elapsed < 0.42) {
-        const env = Math.sin((elapsed / 0.42) * Math.PI);
-        earFlickTip = Math.sin(elapsed * 30) * 11 * env * life.earSide * motionScale;
+      if (elapsed < 0.38) {
+        const env = Math.sin((elapsed / 0.38) * Math.PI);
+        earFlickTip = Math.sin(elapsed * 28) * 9 * env * life.earSide * motionScale;
       } else {
         life.earAt = -1;
       }
     }
-    earTwitch += Math.sin(t * 7.2) * 2.6 * wListen * motionScale;
-    if (wBlock > 0.05 && t % 1.75 < 0.48) earTwitch += Math.sin(t * 40) * 5.5 * wBlock * motionScale;
-
-    const idleShift = Math.sin(t * 0.7) * 3.2 * (wIdle + wReady * 0.4) * motionScale;
+    earTwitch += Math.sin(t * 6.8) * 3.2 * wListen * motionScale;
+    earTwitch += listenEarL * 0.15;
+    if (wBlock > 0.05 && (t % 1.9) < 0.5) earTwitch += Math.sin(t * 38) * 5 * wBlock * motionScale;
+    if (wSleep > 0.4 && Math.sin(t * 0.65) > 0.9) earTwitch += Math.sin(t * 16) * 4 * wSleep * motionScale;
 
     // Blink
     if (!isAsleep && r.eyeAlpha > 0.5 && now > sm.nextBlinkAt && sm.blinkTime < 0) {
@@ -858,8 +997,8 @@ export function mountKuro(container, options = {}) {
     if (isAsleep || r.backAmt > 0.5) {
       targetEyeX = 0; targetEyeY = 0;
     } else if (wThink > 0.2) {
-      targetEyeX = Math.sin(t * 2.4) * 85;
-      targetEyeY = -88;
+      targetEyeX = life.thinkDir * 70 * thinkHold + Math.sin(t * 0.85) * 10;
+      targetEyeY = -62;
     } else {
       targetEyeX = sm.targetLookX + life.saccadeX * saccadeOn * (wIdle + wReady + wWait);
       targetEyeY = sm.targetLookY + life.saccadeY * saccadeOn * (wIdle + wReady);
@@ -910,8 +1049,8 @@ export function mountKuro(container, options = {}) {
     el.torsoPath.setAttribute("d", torsoD);
 
     // 6-bone spring tail
-    const tailFreq = 2.1 + wWork * 2.9 + wBlock * 3.6 - wReady * 0.6 - wSleep * 1.1 + wThink * 0.4;
-    const tailAmp = (6.0 - wSleep * 3.6 - wReady * 2.2 + wWork * 3.2 + wThink * 1.4) * motionScale;
+    const tailFreq = 2.35 + wWork * 2.6 + wBlock * 3.2 + wDone * 1.8 + wIdle * 0.4 + wWait * 0.55 + wListen * 0.4 + wThink * 0.5 - wSleep * 1.2 - wReady * 0.3;
+    const tailAmp = (9.5 + wIdle * 3.5 + wDone * 3 + wReady * 2 + wWork * 4 + wThink * 3.5 + wListen * 3 + wWait * 2.5 - wSleep * 8.5) * motionScale;
     const tailBase = {
       x: spineHip.x + 14 - B * 8,
       y: spineHip.y - 16 + A * 28 - ST * 4,
@@ -936,8 +1075,8 @@ export function mountKuro(container, options = {}) {
       const nextRest = restTail[i + 1];
       const restAng = (Math.atan2(nextRest.y - prevRest.y, nextRest.x - prevRest.x) * 180) / Math.PI;
       const len = Math.hypot(nextRest.x - prevRest.x, nextRest.y - prevRest.y);
-      const waveTarget = Math.sin(t * tailFreq - i * 0.72) * tailAmp * (0.45 + i * 0.22);
-      const curl = wThink * Math.sin(t * 1.3) * i * 1.6;
+      const waveTarget = Math.sin(t * tailFreq - i * 0.72) * tailAmp * (0.45 + i * 0.22) * (1 - wSleep * 0.85);
+      const curl = wThink * Math.sin(t * 1.3) * i * 1.6 * (1 - wSleep);
       const holder = { a: follow.tail[i], aV: follow.tailV[i] };
       springTo(holder, "a", waveTarget + curl, dt, 3.4 - i * 0.32, 0.72);
       follow.tail[i] = holder.a;
@@ -958,10 +1097,12 @@ export function mountKuro(container, options = {}) {
     const backLen = lerp(baseLen, 54, ST) + P * 12;
 
     const gait = t * 7.2;
-    const flStep = Math.sin(gait) * wWork;
-    const frStep = Math.sin(gait + Math.PI) * wWork;
-    const blStep = Math.sin(gait + Math.PI * 0.5) * wWork;
-    const brStep = Math.sin(gait + Math.PI * 1.5) * wWork;
+    const waitStep = Math.sin(t * 8.5) * waitGaitOn;
+    const idleStep = Math.sin(t * 2.4) * (wIdle * 0.35 + wReady * 0.2);
+    const flStep = Math.sin(gait) * wWork + waitStep * wWait + idleStep;
+    const frStep = Math.sin(gait + Math.PI) * wWork - waitStep * wWait - idleStep * 0.8;
+    const blStep = Math.sin(gait + Math.PI * 0.5) * wWork + waitStep * 0.85 * wWait + idleStep * 0.7;
+    const brStep = Math.sin(gait + Math.PI * 1.5) * wWork - waitStep * 0.85 * wWait - idleStep * 0.6;
 
     const flAng = 90 + ST * 78 + P * 46 + workPawPhase * 34 + waitPawShift + (!inStates && sm.poseKey === "lookup" ? 14 : 0) + flStep * 10 * motionScale;
     const frAng = 90 + ST * 70 + P * 38 + workPawPhase * 26 - waitPawShift + frStep * 8 * motionScale;
@@ -982,10 +1123,15 @@ export function mountKuro(container, options = {}) {
     const frBend = (Math.sin(gait + Math.PI) * 6 * wWork - Math.sin(wPhase) * 3.5 * wWait) * bendScale;
     const blBend = (Math.sin(gait + 1.2) * 6 * wWork + Math.cos(wPhase) * 3 * wWait) * bendScale;
     const brBend = (Math.sin(gait + 2.4) * 6 * wWork - Math.cos(wPhase) * 3 * wWait) * bendScale;
-    const flLift = Math.max(0, Math.sin(gait)) * 8 * wWork * motionScale + Math.max(0, Math.sin(wPhase * 2)) * 3 * wWait * motionScale;
-    const frLift = Math.max(0, Math.sin(gait + Math.PI)) * 7 * wWork * motionScale;
-    const blLift = Math.max(0, Math.sin(gait + 1.2)) * 7 * wWork * motionScale;
-    const brLift = Math.max(0, Math.sin(gait + 2.4)) * 6 * wWork * motionScale;
+    const flLift = Math.max(0, Math.sin(gait)) * 8 * wWork * motionScale
+      + Math.max(0, Math.sin(t * 8.5)) * 5 * waitGaitOn * wWait * motionScale
+      + Math.max(0, Math.sin(t * 2.4)) * 2.5 * (wIdle + wReady * 0.4) * motionScale;
+    const frLift = Math.max(0, Math.sin(gait + Math.PI)) * 7 * wWork * motionScale
+      + Math.max(0, Math.sin(t * 8.5 + Math.PI)) * 5 * waitGaitOn * wWait * motionScale;
+    const blLift = Math.max(0, Math.sin(gait + 1.2)) * 7 * wWork * motionScale
+      + Math.max(0, Math.sin(t * 8.5 + 0.6)) * 4 * waitGaitOn * wWait * motionScale;
+    const brLift = Math.max(0, Math.sin(gait + 2.4)) * 6 * wWork * motionScale
+      + Math.max(0, Math.sin(t * 8.5 + Math.PI + 0.6)) * 4 * waitGaitOn * wWait * motionScale;
 
     const limbFL = buildLimb(flSX, flSY, flAng, frontLen, flBend, flLift);
     const limbFR = buildLimb(frSX, frSY, frAng, frontLen, frBend, frLift);
@@ -1004,12 +1150,12 @@ export function mountKuro(container, options = {}) {
     el.stretchPawHighlight.setAttribute("opacity", (ST * 0.85).toFixed(3));
     el.asleepTailHighlight.setAttribute("opacity", (A * 0.88).toFixed(3));
 
-    // Root transform
-    const rootX = workLungeX + waitDriftX + blockedShakeX + idleShift;
-    const rootY = pokeY + doneY + workLungeY + waitStepBob + pounceFloatY;
-    const rootSX = pokeSX * doneSX * workLungeSX;
-    const rootSY = pokeSY * doneSY * workLungeSY;
-    const rootRot = blockedShakeRot;
+    // Root transform — scales clamped ≤8%; secondary motion via translate/rotate
+    const rootX = workLungeX + waitDriftX + blockedShakeX + idleShift + listenLean;
+    const rootY = pokeY + doneY + workLungeY + waitStepBob + pounceFloatY + stretchBreath + idleBobY + readyBobY + blockedStampY;
+    let rootSX = clampScale(pokeSX * doneSX * workLungeSX, 0.08);
+    let rootSY = clampScale(pokeSY * doneSY * workLungeSY * blockedStampSY, 0.08);
+    const rootRot = blockedShakeRot + idleBodyRot * 0.35 + waitBodyRot * 0.5;
 
     el.kuroRoot.setAttribute(
       "transform",
@@ -1022,25 +1168,30 @@ export function mountKuro(container, options = {}) {
       `translate(${(256 + rootX).toFixed(2)}, 432) scale(${shadowScale.toFixed(3)}, 1) translate(-256, -432)`
     );
 
-    // Body transform
+    // Body transform — breath + mild status lean; keep side silhouette
+    // Pose bodySX/SY (e.g. asleep loaf) must not be forced toward 1.
     const bSX = r.bodySX * breathSX;
     const bSY = r.bodySY * breathSY;
-    const bodyTy = r.bodyY + listenLiftY;
+    const bodyTy = r.bodyY + listenLiftY + chestLift * 0.35;
+    const bodyRotLive = r.bodyRot + idleBodyRot + listenBodyRot + waitBodyRot + thinkBodyLean * wThink * motionScale;
     el.bodyCtrl.setAttribute(
       "transform",
-      `translate(265, ${(320 + bodyTy).toFixed(2)}) rotate(${r.bodyRot.toFixed(2)}) scale(${bSX.toFixed(4)}, ${bSY.toFixed(4)}) translate(-265, -320)`
+      `translate(265, ${(320 + bodyTy).toFixed(2)}) rotate(${bodyRotLive.toFixed(2)}) scale(${bSX.toFixed(4)}, ${bSY.toFixed(4)}) translate(-265, -320)`
     );
 
     // Head & Ears follow-through
-    const headFloat = Math.sin(breathPhase - 0.65) * (2.6 - wReady * 1.0) * (1 - wSleep * 0.35) * motionScale;
+    const headFloat = Math.sin(breathPhase - 0.65) * (3.4 - wReady * 0.6) * (1 - wSleep * 0.35) * motionScale;
     const bodyVel = (bodyTy - follow.prevBodyY) / Math.max(dt, 0.001);
     follow.prevBodyY = bodyTy;
-    springTo(follow, "headY", -bodyVel * 0.018 * motionScale, dt, 2.6, 0.62);
-    const thinkSway = Math.sin(t * 1.5) * 3.2 * wThink * motionScale;
-    springTo(follow, "headRot", (r.headRot - follow.prevHeadRot) * -0.35 + thinkSway, dt, 2.2, 0.58);
+    springTo(follow, "headY", -bodyVel * 0.022 * motionScale, dt, 2.5, 0.65);
+    const thinkSway =
+      thinkSwayBase * wThink * motionScale +
+      waitHeadGlance +
+      life.headTilt * (wIdle * 1.0 + wReady * 0.5 + wDone * 0.35);
+    springTo(follow, "headRot", (r.headRot - follow.prevHeadRot) * -0.4 + thinkSway, dt, 2.5, 0.62);
     follow.prevHeadRot = r.headRot;
 
-    const headTx = r.headX + headLookX;
+    const headTx = r.headX + headLookX + thinkHeadShift * wThink * motionScale;
     const headTy = r.headY + headFloat + headLookY + follow.headY;
     const finalHeadRot = r.headRot + listenHeadLift + follow.headRot;
     const headTf = `translate(${(185 + headTx).toFixed(2)}, ${(290 + headTy).toFixed(2)}) rotate(${finalHeadRot.toFixed(2)}) translate(-185, -290)`;
@@ -1050,14 +1201,44 @@ export function mountKuro(container, options = {}) {
     el.headEllipse.setAttribute("rx", (83 + F * 7).toFixed(1));
     el.headEllipse.setAttribute("ry", (75 + F * 4).toFixed(1));
 
-    const earLRot = -r.earPerk * 6.5 + earTwitch - F * 5;
-    const earRRot = r.earPerk * 6.5 - earTwitch * 0.8 + F * 5;
-    springTo(follow, "earL", earLRot, dt, 3.0, 0.7);
-    springTo(follow, "earR", earRRot, dt, 3.0, 0.7);
-    const tipDriveL = -follow.headRot * 0.55 + earFlickTip + Math.sin(t * 2.2 - 0.8) * 3.4 * motionScale + wListen * 4;
-    const tipDriveR = follow.headRot * 0.45 - earFlickTip * 0.75 + Math.sin(t * 2.2 - 1.1) * 3.0 * motionScale + wListen * 3.2;
-    springTo(follow, "earLTip", tipDriveL, dt, 2.3, 0.55);
-    springTo(follow, "earRTip", tipDriveR, dt, 2.3, 0.55);
+    const earLRot = clamp(
+      -r.earPerk * 6.5 + earTwitch * 0.85 - F * 5 + listenEarL * 0.35 + Math.sin(t * 1.7) * 2.2 * wIdle * motionScale + thinkEarBias * wThink * motionScale,
+      -12,
+      12
+    );
+    const earRRot = clamp(
+      r.earPerk * 6.5 - earTwitch * 0.7 + F * 5 + listenEarR * 0.35 + Math.sin(t * 1.9 + 1.1) * 2.0 * wIdle * motionScale - thinkEarBias * 0.7 * wThink * motionScale,
+      -12,
+      12
+    );
+    springTo(follow, "earL", earLRot, dt, 3.1, 0.72);
+    springTo(follow, "earR", earRRot, dt, 3.1, 0.72);
+    const tipDriveL = clamp(
+      -follow.headRot * 0.28 +
+        earFlickTip +
+        Math.sin(t * 2.2 - 0.8) * 4.2 * motionScale +
+        listenEarL * 0.55 +
+        wIdle * Math.sin(t * 1.7 + 0.4) * 3.5 * motionScale +
+        wWait * waitGaitOn * Math.sin(t * 8.5) * 3.2 * motionScale,
+      -12,
+      12
+    );
+    const tipDriveR = clamp(
+      follow.headRot * 0.28 -
+        earFlickTip * 0.7 +
+        Math.sin(t * 2.1 - 1.4) * 3.8 * motionScale +
+        listenEarR * 0.55 +
+        wIdle * Math.sin(t * 1.9 + 1.6) * 3.2 * motionScale +
+        wWait * waitGaitOn * Math.sin(t * 8.5 + Math.PI) * 2.8 * motionScale,
+      -12,
+      12
+    );
+    springTo(follow, "earLTip", tipDriveL, dt, 2.6, 0.58);
+    springTo(follow, "earRTip", tipDriveR, dt, 2.5, 0.58);
+    follow.earL = clamp(follow.earL, -12, 12);
+    follow.earR = clamp(follow.earR, -12, 12);
+    follow.earLTip = clamp(follow.earLTip, -12, 12);
+    follow.earRTip = clamp(follow.earRTip, -12, 12);
 
     if (!earSamples.l) {
       earSamples.l = sampleEar(el.earLPath, 56);
@@ -1089,7 +1270,7 @@ export function mountKuro(container, options = {}) {
       const toWorld = (pt) => {
         let x = (pt.x - 265) * bSX;
         let y = (pt.y - 320) * bSY;
-        const br = degToRad(r.bodyRot);
+        const br = degToRad(bodyRotLive);
         let rx = x * Math.cos(br) - y * Math.sin(br) + 265;
         let ry = x * Math.sin(br) + y * Math.cos(br) + 320 + bodyTy;
         x = rx - 256;
