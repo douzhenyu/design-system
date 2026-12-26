@@ -1,20 +1,20 @@
 /* Switch — per components/switch.md: track 44×24, radius 999, off and on both disabledBg + 1px controlBorder, thumb 18×18 ledOn, gap 3. */
 .ds .ds-switch {
-  width: 44px; height: 24px; padding: 0; border: 1px solid var(--controlBorder); border-radius: 999px;
+  width: 44px; height: 24px; padding: 0; border: 1px solid var(--controlBorder); border-radius: var(--radius-pill, 999px);
   position: relative; cursor: pointer; flex: none; background: var(--disabledBg);
-  transition: background-color 220ms ease, filter 120ms ease;
+  transition: background-color var(--motion-move-durationMs, var(--motion-move-durationMs, 220ms)) ease, filter var(--motion-hover-durationMs, var(--motion-hover-durationMs, 120ms)) ease;
 }
 .ds .ds-switch::after {
-  content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 999px;
+  content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: var(--radius-pill, 999px);
   background: var(--ledOn);
-  transition: transform 220ms cubic-bezier(0.34, 1.3, 0.64, 1);
+  transition: transform var(--motion-move-durationMs, var(--motion-move-durationMs, 220ms)) cubic-bezier(0.34, 1.3, 0.64, 1);
 }
 /* absolute offsets are from the padding box, inside the 1px border: 2 + 1 = 3 from the outer edge */
 .ds .ds-switch[aria-checked="true"]::after { transform: translateX(20px); }
 .ds .ds-switch:hover:not(:disabled) { filter: brightness(0.94); }
 .ds .ds-switch:disabled { background: var(--disabledBg); cursor: not-allowed; filter: none; }
 .ds .ds-switch:disabled::after { background: var(--disabledText); }
-.ds.ds-reduced .ds-switch { transition: background-color 150ms ease; }
+.ds.ds-reduced .ds-switch { transition: background-color var(--motion-exit-durationMs, var(--motion-exit-durationMs, 150ms)) ease; }
 .ds.ds-reduced .ds-switch::after { transition: none; }
 @media (prefers-reduced-motion: reduce) {
   .ds .ds-switch::after { transition: none; }

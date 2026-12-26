@@ -3,7 +3,7 @@
 
 .ds.ds-reduced .ds-caret { animation: none; opacity: 1; }
 
-.ds .ds-fadein { animation: ds-fadein 150ms ease-out; }
+.ds .ds-fadein { animation: ds-fadein var(--motion-exit-durationMs, var(--motion-exit-durationMs, 150ms)) ease-out; }
 
 .ds.ds-reduced .ds-fadein { animation: none; }
 
@@ -12,5 +12,5 @@
 @keyframes ds-fadein { from { opacity: 0; } to { opacity: 1; } }
 
 .ds .ds-stream {
-  max-width: 520px; font-size: 15px; line-height: 22px; color: var(--text);
+  max-width: 520px; font-size: var(--font-size-body-size, 15px); line-height: var(--font-size-body-lineHeight, 22px); color: var(--text);
 }

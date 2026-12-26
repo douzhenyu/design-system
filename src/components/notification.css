@@ -1,18 +1,18 @@
 /* notification — reference styles from preview + layout extras */
 .ds .ds-notif-bell { position: relative; display: inline-block; }
 .ds .ds-notif-dot {
-  position: absolute; top: 4px; right: 4px; width: 7px; height: 7px; border-radius: 999px;
+  position: absolute; top: 4px; right: 4px; width: 7px; height: 7px; border-radius: var(--radius-pill, 999px);
 }
 .ds .ds-notif-panel {
-  position: absolute; z-index: 40; top: calc(100% + var(--space-2, 8px)); right: 0; width: 320px;
-  padding: var(--space-4, 16px); border-radius: 20px; border: 1px solid var(--border); background: var(--surface);
+  position: absolute; z-index: var(--z-overlay, 40); top: calc(100% + var(--space-2, 8px)); right: 0; width: 320px;
+  padding: var(--space-4, 16px); border-radius: var(--radius-card, 20px); border: 1px solid var(--border); background: var(--surface);
   box-shadow: var(--shadow-overlay);
 }
 .ds .ds-notif-panel[hidden] { display: none !important; }
 .ds .ds-notif-item {
-  display: flex; align-items: flex-start; gap: var(--space-2, 8px); padding: var(--space-3, 12px); border-radius: 12px; cursor: pointer;
+  display: flex; align-items: flex-start; gap: var(--space-2, 8px); padding: var(--space-3, 12px); border-radius: var(--radius-nested-min, 4px); cursor: pointer;
 }
 .ds .ds-notif-item > .ds-led {
-  margin-top: calc((1lh - 7px) / 2);
+  margin-top: calc((1lh - 7px) / 2); /* optical center for 7px LED */
 }
 .ds .ds-notif-item:hover { background: var(--surfaceMuted); }

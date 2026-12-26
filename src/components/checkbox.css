@@ -1,5 +1,5 @@
 /* checkbox — reference styles from preview + layout extras */
-.ds .ds-check { width: 18px; height: 18px; padding: 0; border-radius: 6px; border: 1.5px solid var(--controlBorder); background: var(--surface); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex: none; transition: border-color 120ms ease, background-color 120ms ease; }
+.ds .ds-check { width: 18px; height: 18px; padding: 0; border-radius: var(--radius-checkbox, 6px); border: 1.5px solid var(--controlBorder); background: var(--surface); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex: none; transition: border-color var(--motion-hover-durationMs, var(--motion-hover-durationMs, 120ms)) ease, background-color 120ms ease; }
 
 .ds .ds-check:hover:not(:disabled) { border-color: var(--primary); }
 

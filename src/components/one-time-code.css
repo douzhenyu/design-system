@@ -1,5 +1,5 @@
 /* one-time-code — reference styles from preview + layout extras */
-.ds .ds-otp { width: 40px; height: 40px; padding: 0; text-align: center; border-radius: 12px; border: 1px solid var(--inputBorder); background: var(--inputBg); color: var(--text); font-size: 20px; line-height: 28px; font-weight: 300; font-variant-numeric: tabular-nums; outline: none; caret-color: var(--text); transition: border-color 120ms ease, box-shadow 120ms ease; }
+.ds .ds-otp { width: 40px; height: 40px; padding: 0; text-align: center; border-radius: var(--radius-control, 12px); border: 1px solid var(--inputBorder); background: var(--inputBg); color: var(--text); font-size: var(--font-size-title-size, 20px); line-height: var(--font-size-title-lineHeight, 28px); font-weight: 300; font-variant-numeric: tabular-nums; outline: none; caret-color: var(--text); transition: border-color var(--motion-hover-durationMs, var(--motion-hover-durationMs, 120ms)) ease, box-shadow 120ms ease; }
 
 .ds .ds-otp:focus { border-color: var(--focus); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--focus); }
 .ds .ds-otp:focus,
@@ -14,7 +14,7 @@
 /* OTP cell is .ds-otp itself (40×40). Row is a separate wrapper. */
 .ds .ds-otp-row { display: inline-flex; align-items: center; gap: var(--space-2, 8px); }
 .ds .ds-otp-gap { width: 8px; height: 1px; background: var(--textSecondary); flex: none; }
-.ds .ds-otp-hint { height: 16px; margin-top: var(--space-1, 4px); display: flex; align-items: center; gap: var(--space-2, 8px); font-size: 12px; line-height: 16px; color: var(--textSecondary); }
+.ds .ds-otp-hint { height: 16px; margin-top: var(--space-1, 4px); display: flex; align-items: center; gap: var(--space-2, 8px); font-size: var(--font-size-caption-size, 12px); line-height: var(--font-size-caption-lineHeight, 16px); color: var(--textSecondary); }
 .ds .ds-otp-hint.ds-ok { color: var(--successText, var(--ledSuccess)); }
 .ds .ds-otp-hint.ds-error { color: var(--dangerText); }
 .ds .ds-otp-hint.ds-info { color: var(--textSecondary); }

@@ -1,7 +1,7 @@
 /* Code Block — per components/code-block.md: radius 12 (radius.input), surface, border, padding 12, header 32. */
-.ds .ds-code { font-family: "Space Mono", ui-monospace, monospace; text-transform: none; letter-spacing: 0; font-size: 12px; line-height: 18px; }
+.ds .ds-code { font-family: var(--font-mono-family, "Space Mono", ui-monospace, monospace); text-transform: none; letter-spacing: 0; font-size: var(--font-size-caption-size, 12px); line-height: 18px; }
 .ds .ds-code-block {
-  position: relative; border-radius: 12px; border: 1px solid var(--border); background: var(--surface);
+  position: relative; border-radius: var(--radius-control, 12px); border: 1px solid var(--border); background: var(--surface);
   overflow: hidden; max-width: 520px;
 }
 .ds .ds-code-head {
@@ -14,10 +14,10 @@
 .ds .ds-code-add { color: var(--successText); }
 .ds .ds-code-del { color: var(--dangerText); }
 .ds .ds-code-copy {
-  width: 64px; height: 24px; padding: 0; border: none; border-radius: 999px; background: transparent;
+  width: 64px; height: 24px; padding: 0; border: none; border-radius: var(--radius-pill, 999px); background: transparent;
   color: var(--textSecondary); cursor: pointer; flex: none;
   display: inline-flex; align-items: center; justify-content: center;
-  transition: background-color 120ms ease;
+  transition: background-color var(--motion-hover-durationMs, var(--motion-hover-durationMs, 120ms)) ease;
 }
 .ds .ds-code-copy:hover:not(:disabled) { background: var(--surfaceMuted); }
 .ds .ds-code-copy:disabled { color: var(--disabledText); cursor: not-allowed; }
@@ -31,7 +31,7 @@
 .ds .ds-code-line[hidden] { display: none !important; }
 .ds .ds-code-foot { border-top: 1px solid var(--border); padding: var(--space-1, 4px) var(--space-2, 8px); }
 .ds .ds-code-more {
-  border: none; background: transparent; color: var(--textSecondary); cursor: pointer; border-radius: 999px;
+  border: none; background: transparent; color: var(--textSecondary); cursor: pointer; border-radius: var(--radius-pill, 999px);
   padding: var(--space-1, 4px) var(--space-2, 8px);
 }
 .ds .ds-code-more:hover { background: var(--surfaceMuted); }

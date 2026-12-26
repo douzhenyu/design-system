@@ -1,6 +1,6 @@
 /* empty-state — reference styles from preview + layout extras */
 .ds .ds-empty {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2, 8px);
-  padding: var(--space-6, 32px) var(--space-4, 16px); text-align: center; color: var(--textSecondary);
+  padding: var(--space-5, 24px); text-align: center; color: var(--textSecondary);
 }
-.ds .ds-empty-title { font-size: 15px; line-height: 22px; color: var(--text); }
+.ds .ds-empty-title { font-size: var(--font-size-body-size, 15px); line-height: var(--font-size-body-lineHeight, 22px); color: var(--text); }

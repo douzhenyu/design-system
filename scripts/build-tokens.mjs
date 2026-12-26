@@ -75,7 +75,9 @@ function flattenBase(obj, prefix, out) {
         path.startsWith("space.") ||
         path.startsWith("motion.") ||
         path.startsWith("glow.breath.") ||
-        path.startsWith("shadow.")
+        path.startsWith("shadow.") ||
+        path.startsWith("borderWidth.") ||
+        path.startsWith("zIndex.")
       ) {
         if (
           !path.endsWith(".note") &&
@@ -210,6 +212,10 @@ function themeBlock(modeName, theme) {
     ["--compOpMax", "--glow-alertComponent-opacityMax"],
     ["--compOpMid", "--glow-alertComponent-reducedMotion-opacity"],
     ["--inputBg", "--color-surface"],
+    ["--scrim", "--color-scrim"],
+    ["--scrimSoft", "--color-scrimSoft"],
+    ["--kuroInk", "--color-kuroInk"],
+    ["--kuroEye", "--color-kuroEye"],
   ];
   for (const [short, long] of alias) {
     lines.push(`  ${short}: var(${long});`);
@@ -230,7 +236,7 @@ for (const k of orderedBase) {
   if (k.startsWith("meta.")) continue;
   let v = baseFlat[k];
   if (typeof v === "number") {
-    if (k.startsWith("space.") || (k.startsWith("radius.") && k !== "radius.nested.min" && typeof baseFlat[k] === "number") || k === "radius.nested.min" || k === "led.dotSize" || k === "led.gap" || k === "focusRing.width" || k === "focusRing.offset") {
+    if (k.startsWith("space.") || (k.startsWith("radius.") && k !== "radius.nested.min" && typeof baseFlat[k] === "number") || k === "radius.nested.min" || k === "led.dotSize" || k === "led.gap" || k === "focusRing.width" || k === "focusRing.offset" || k.startsWith("borderWidth.")) {
       v = v + "px";
     } else if (k.includes("durationMs") || k.endsWith("Ms")) {
       v = v + "ms";
@@ -243,6 +249,16 @@ for (const k of orderedBase) {
   }
   if (k === "focusRing.color") v = "var(--color-focus)";
   baseLines.push(`  ${toCssVar(k)}: ${v};`);
+}
+
+for (const [shortZ, longZ] of [
+  ["--z-sticky", "--zIndex-sticky"],
+  ["--z-overlay", "--zIndex-overlay"],
+  ["--z-popover", "--zIndex-popover"],
+  ["--z-modal", "--zIndex-modal"],
+  ["--z-skipLink", "--zIndex-skipLink"],
+]) {
+  baseLines.push(`  ${shortZ}: var(${longZ});`);
 }
 
 const dark = themesDoc.themes.dark;

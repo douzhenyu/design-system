@@ -1,5 +1,5 @@
 /* accordion — reference styles from preview + layout extras */
-.ds .ds-acc-head { width: 100%; height: 44px; padding: 0 var(--space-4, 16px); border: none; background: transparent; color: var(--text); font-size: 14px; line-height: 20px; font-weight: 400; display: flex; align-items: center; justify-content: space-between; cursor: pointer; text-align: left; transition: background-color 120ms ease; }
+.ds .ds-acc-head { width: 100%; height: 44px; padding: 0 var(--space-4, 16px); border: none; background: transparent; color: var(--text); font-size: var(--font-size-label-size, 14px); line-height: var(--font-size-label-lineHeight, 20px); font-weight: 400; display: flex; align-items: center; justify-content: space-between; cursor: pointer; text-align: left; transition: background-color var(--motion-hover-durationMs, var(--motion-hover-durationMs, 120ms)) ease; }
 
 .ds .ds-acc-head:hover:not(:disabled) { background: var(--surfaceMuted); }
 
@@ -7,13 +7,13 @@
 
 .ds .ds-acc { display: flex; flex-direction: column; gap: var(--space-1, 4px); max-width: 420px; }
 .ds .ds-acc-item {
-  border-radius: 20px; background: var(--surface); border: 1px solid var(--border); overflow: hidden;
+  border-radius: var(--radius-card, 20px); background: var(--surface); border: 1px solid var(--border); overflow: hidden;
 }
 .ds .ds-acc-panel {
-  padding: 0 var(--space-4, 16px) var(--space-3, 12px); color: var(--textSecondary); font-size: 14px; line-height: 20px;
+  padding: var(--space-4, 16px); color: var(--textSecondary); font-size: var(--font-size-label-size, 14px); line-height: var(--font-size-label-lineHeight, 20px);
 }
 .ds .ds-acc-panel[hidden] { display: none !important; }
-.ds .ds-acc-caret { transition: transform 200ms ease; color: var(--textSecondary); }
+.ds .ds-acc-caret { transition: transform var(--motion-enter-durationMs, var(--motion-enter-durationMs, 200ms)) ease; color: var(--textSecondary); }
 .ds .ds-acc-head[aria-expanded="true"] .ds-acc-caret { transform: rotate(180deg); }
 .ds .ds-acc-caret { display: inline-flex; align-items: center; justify-content: center; flex: none; }
 .ds.ds-reduced .ds-acc-caret { transition: none; }

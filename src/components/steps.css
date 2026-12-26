@@ -1,5 +1,5 @@
 /* steps — reference styles from preview + layout extras */
-.ds .ds-step-btn { background: none; border: none; padding: 0; font: inherit; color: inherit; text-align: left; cursor: default; border-radius: 12px; }
+.ds .ds-step-btn { background: none; border: none; padding: 0; font: inherit; color: inherit; text-align: left; cursor: default; border-radius: var(--radius-control, 12px); }
 
 .ds .ds-step-btn.ds-clickable { cursor: pointer; }
 
@@ -18,10 +18,10 @@
 .ds .ds-steps-h .ds-step-line { height: 1px; margin: 0 var(--space-2, 8px); }
 .ds .ds-step-line.ds-passed { background: var(--ledOn); }
 .ds .ds-step-body { min-width: 0; }
-.ds .ds-steps-v .ds-step-body { padding-bottom: var(--space-4, 16px); margin-top: -6px; }
+.ds .ds-steps-v .ds-step-body { padding-bottom: var(--space-4, 16px); margin-top: calc(-1 * var(--space-1, 4px)); }
 .ds .ds-steps-h .ds-step-body { margin-top: var(--space-2, 8px); }
-.ds .ds-step-title { font-size: 14px; line-height: 20px; color: var(--text); }
+.ds .ds-step-title { font-size: var(--font-size-label-size, 14px); line-height: var(--font-size-label-lineHeight, 20px); color: var(--text); }
 .ds .ds-step-title.ds-todo { color: var(--textSecondary); }
-.ds .ds-step-desc { font-size: 12px; line-height: 16px; color: var(--textSecondary); margin-top: var(--space-1, 4px); }
+.ds .ds-step-desc { font-size: var(--font-size-caption-size, 12px); line-height: var(--font-size-caption-lineHeight, 16px); color: var(--textSecondary); margin-top: var(--space-1, 4px); }
 .ds .ds-step-desc.ds-failed { color: var(--dangerText); }
 .ds .ds-step-btn.ds-clickable:hover .ds-step-title { color: var(--text); }

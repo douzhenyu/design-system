@@ -1,9 +1,17 @@
 /* approval-card — reference styles from preview + layout extras */
 .ds .ds-approval {
-  max-width: 420px; border-radius: 20px; border: 1px solid var(--border); background: var(--surface);
+  max-width: 420px; border-radius: var(--radius-card, 20px); border: 1px solid var(--border); background: var(--surface);
   padding: var(--space-4, 16px);
 }
 .ds .ds-approval-head { display: flex; align-items: center; gap: var(--space-2, 8px); margin-bottom: var(--space-2, 8px); }
-.ds .ds-approval-title { font-size: 15px; font-weight: 600; }
-.ds .ds-approval-body { font-size: 14px; line-height: 20px; color: var(--textSecondary); }
+.ds .ds-approval-title { font-size: var(--font-size-body-size, 15px); font-weight: 600; }
+.ds .ds-approval-body { font-size: var(--font-size-label-size, 14px); line-height: var(--font-size-label-lineHeight, 20px); color: var(--textSecondary); }
 .ds .ds-approval-actions { display: flex; gap: var(--space-2, 8px); margin-top: var(--space-3, 12px); }
+.ds .ds-approval-detail {
+  padding: var(--space-3, 12px);
+  border-radius: var(--radius-nested-min, 4px);
+  background: var(--surfaceMuted);
+  font-size: var(--font-size-caption-size, 12px);
+  line-height: var(--font-size-caption-lineHeight, 16px);
+  color: var(--textSecondary);
+}

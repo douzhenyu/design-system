@@ -1,9 +1,9 @@
 /* upload — reference styles from preview + layout extras */
 .ds .ds-drop {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2, 8px);
-  border-radius: 20px; border: 1px dashed color-mix(in srgb, var(--textSecondary) 55%, var(--inputBorder));
+  border-radius: var(--radius-card, 20px); border: 1px dashed color-mix(in srgb, var(--textSecondary) 55%, var(--inputBorder));
   background: var(--surface); padding: var(--space-5, 24px); text-align: center;
-  transition: border-color 120ms ease, background-color 120ms ease;
+  transition: border-color var(--motion-hover-durationMs, var(--motion-hover-durationMs, 120ms)) ease, background-color 120ms ease;
 }
 .ds .ds-drop > svg { display: block; margin: 0 auto; }
 .ds .ds-drop .ex-gap { margin: 0; }
@@ -17,6 +17,6 @@
 .ds .ds-upload { max-width: 420px; }
 .ds .ds-upload-list { margin-top: var(--space-3, 12px); display: flex; flex-direction: column; gap: var(--space-2, 8px); }
 .ds .ds-upload-row {
-  display: flex; align-items: center; gap: var(--space-2, 8px); padding: var(--space-2, 8px) var(--space-3, 12px); border-radius: 12px;
-  border: 1px solid var(--border); background: var(--surface); font-size: 14px;
+  display: flex; align-items: center; gap: var(--space-2, 8px); padding: var(--space-2, 8px) var(--space-3, 12px); border-radius: var(--radius-control, 12px);
+  border: 1px solid var(--border); background: var(--surface); font-size: var(--font-size-label-size, 14px);
 }

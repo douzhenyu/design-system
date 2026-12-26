@@ -1,3 +1,4 @@
+import { mountKuro } from "../src/components/kuro.js";
 import { mountTerminal } from "../src/components/terminal.js";
 import { mountSlider } from "../src/components/slider.js";
 import { mountDrawer } from "../src/components/drawer.js";
@@ -16,15 +17,28 @@ const rootHtml = document.documentElement;
 const body = document.body;
 const themeToggle = document.getElementById("themeToggle");
 const reducedToggle = document.getElementById("reducedToggle");
-themeToggle?.addEventListener("change", () => {
-  rootHtml.setAttribute("data-theme", themeToggle.checked ? "light" : "dark");
+function syncSwitchState(el, on) {
+  if (!el) return;
+  if (el.getAttribute("role") === "switch") el.setAttribute("aria-checked", on ? "true" : "false");
+  else if ("checked" in el) el.checked = on;
+}
+function isSwitchOn(el) {
+  if (!el) return false;
+  return el.getAttribute("role") === "switch" ? el.getAttribute("aria-checked") === "true" : Boolean(el.checked);
+}
+themeToggle?.addEventListener("click", () => {
+  requestAnimationFrame(() => {
+    rootHtml.setAttribute("data-theme", isSwitchOn(themeToggle) ? "light" : "dark");
+  });
 });
 function applyReduced(on) {
   body.classList.toggle("ds-reduced", on);
 }
-reducedToggle?.addEventListener("change", () => applyReduced(reducedToggle.checked));
+reducedToggle?.addEventListener("click", () => {
+  requestAnimationFrame(() => applyReduced(isSwitchOn(reducedToggle)));
+});
 if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
-  if (reducedToggle) reducedToggle.checked = true;
+  syncSwitchState(reducedToggle, true);
   applyReduced(true);
 }
 
@@ -265,3 +279,41 @@ document.querySelector("[data-term-append]")?.addEventListener("click", () => {
 document.querySelector("[data-term-replay]")?.addEventListener("click", replayLive);
 const pausedRoot = document.getElementById("term-paused");
 if (pausedRoot) pausedRoot.querySelector(".ds-term-body").scrollTop = 0;
+
+// Kuro skeletal character demos
+document.querySelectorAll("[data-kuro-demo]").forEach((demo) => {
+  const host = demo.querySelector("[data-kuro-host]");
+  if (!host || host.dataset.kuroMounted === "1") return;
+  host.dataset.kuroMounted = "1";
+  const kuro = mountKuro(host, { status: "idle", size: 176, showRig: false, interactive: true });
+  const statusBtns = [...demo.querySelectorAll("[data-kuro-status]")];
+  const poseBtns = [...demo.querySelectorAll("[data-kuro-pose]")];
+  const rigSwitch = demo.querySelector("[data-kuro-rig]");
+  const pokeBtn = demo.querySelector("[data-kuro-poke]");
+
+  statusBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const s = btn.getAttribute("data-kuro-status");
+      kuro.setStatus(s);
+      statusBtns.forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+      poseBtns.forEach((b) => b.setAttribute("aria-pressed", "false"));
+    });
+  });
+
+  poseBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const p = btn.getAttribute("data-kuro-pose");
+      kuro.setPose(p);
+      poseBtns.forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+      statusBtns.forEach((b) => b.setAttribute("aria-pressed", "false"));
+    });
+  });
+
+  rigSwitch?.addEventListener("click", () => {
+    requestAnimationFrame(() => {
+      kuro.setShowRig(rigSwitch.getAttribute("aria-checked") === "true");
+    });
+  });
+
+  pokeBtn?.addEventListener("click", () => kuro.poke());
+});

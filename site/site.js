@@ -127,13 +127,13 @@ bindIconSwap();
 const GROUPS = [
   { id: "base", label: "基础" },
   { id: "form", label: "表单与选择" },
-  { id: "feedback", label: "反馈与浮层" },
-  { id: "data", label: "数据与布局" },
+  { id: "feedback", label: "浮层与提示" },
+  { id: "data", label: "数据与面板" },
   { id: "inputx", label: "输入扩展" },
   { id: "navx", label: "导航与结构" },
-  { id: "fb2", label: "反馈与资料" },
-  { id: "show", label: "数据展示" },
-  { id: "ai", label: "AI 对话" },
+  { id: "fb2", label: "通知与确认" },
+  { id: "show", label: "代码与图表" },
+  { id: "ai", label: "AI 与角色" },
 ];
 
 async function mountComponents() {

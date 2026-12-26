@@ -1,14 +1,14 @@
 /* dialog — reference styles from preview + layout extras */
 .ds .ds-backdrop {
-  position: absolute; inset: 0; background: rgba(0,0,0,0.48); opacity: 0; pointer-events: none;
-  transition: opacity 150ms ease;
+  position: absolute; inset: 0; background: var(--scrim); opacity: 0; pointer-events: none;
+  transition: opacity var(--motion-exit-durationMs, var(--motion-exit-durationMs, 150ms)) ease;
 }
 .ds .ds-backdrop[data-open="true"] { opacity: 1; pointer-events: auto; }
 .ds .ds-dialog {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(0.96);
-  width: min(400px, calc(100% - 2 * var(--layout-safeMargin-default, 24px))); padding: var(--space-5, 24px); border-radius: 20px;
+  width: min(400px, calc(100% - 2 * var(--layout-safeMargin-default, 24px))); padding: var(--space-5, 24px); border-radius: var(--radius-card, 20px);
   background: var(--surface); border: 1px solid var(--border); color: var(--text);
-  opacity: 0; pointer-events: none; transition: opacity 200ms ease, transform 200ms ease;
+  opacity: 0; pointer-events: none; transition: opacity var(--motion-enter-durationMs, var(--motion-enter-durationMs, 200ms)) ease, transform 200ms ease;
 }
 .ds .ds-dialog[data-open="true"] { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(1); }
-.ds.ds-reduced .ds-dialog { transition: opacity 150ms ease; transform: translate(-50%, -50%); }
+.ds.ds-reduced .ds-dialog { transition: opacity var(--motion-exit-durationMs, var(--motion-exit-durationMs, 150ms)) ease; transform: translate(-50%, -50%); }

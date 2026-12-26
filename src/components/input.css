@@ -1,5 +1,5 @@
 /* input — reference styles from preview + layout extras */
-.ds .ds-input { height: 40px; width: 100%; padding: 0 var(--space-3, 12px); border-radius: 12px; border: 1px solid var(--inputBorder); background: var(--inputBg); color: var(--text); font-size: 15px; line-height: 22px; outline: none; font-variant-numeric: tabular-nums; transition: border-color 120ms ease, box-shadow 120ms ease; }
+.ds .ds-input { height: 40px; width: 100%; padding: 0 var(--space-3, 12px); border-radius: var(--radius-control, 12px); border: 1px solid var(--inputBorder); background: var(--inputBg); color: var(--text); font-size: var(--font-size-body-size, 15px); line-height: var(--font-size-body-lineHeight, 22px); outline: none; font-variant-numeric: tabular-nums; transition: border-color var(--motion-hover-durationMs, var(--motion-hover-durationMs, 120ms)) ease, box-shadow 120ms ease; }
 
 .ds .ds-input:focus { border-color: var(--focus); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--focus); }
 
@@ -9,9 +9,9 @@
 
 .ds .ds-input:disabled { background: var(--disabledBg); color: var(--disabledText); border-color: var(--border); cursor: not-allowed; box-shadow: none; }
 
-.ds.ds-reduced .ds-input { transition: border-color 150ms ease, box-shadow 150ms ease; }
+.ds.ds-reduced .ds-input { transition: border-color var(--motion-exit-durationMs, var(--motion-exit-durationMs, 150ms)) ease, box-shadow 150ms ease; }
 
 .ds .ds-field { display: flex; flex-direction: column; gap: var(--space-1, 4px); max-width: 320px; }
-.ds .ds-field > span { font-size: 12px; line-height: 16px; color: var(--textSecondary); }
-.ds .ds-hint { height: 16px; font-size: 12px; line-height: 16px; color: var(--textSecondary); }
+.ds .ds-field > span { font-size: var(--font-size-caption-size, 12px); line-height: var(--font-size-caption-lineHeight, 16px); color: var(--textSecondary); }
+.ds .ds-hint { height: 16px; font-size: var(--font-size-caption-size, 12px); line-height: var(--font-size-caption-lineHeight, 16px); color: var(--textSecondary); }
 .ds .ds-hint.ds-error { color: var(--dangerText); }

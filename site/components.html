@@ -5,7 +5,7 @@
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>不二设计 · 组件</title>
-<meta name="description" content="45 个组件浏览" />
+<meta name="description" content="46 个组件浏览" />
 <script>
 (function () {
   try {
@@ -41,6 +41,7 @@
     <div class="site-side-list" id="comp-side"></div>
   </aside>
   <div>
+    <div class="site-page-head"><h1>组件</h1></div>
     <div class="site-toolbar">
       <label class="site-search">
         <span class="site-search-icon" data-icon="search" data-size="16"></span>
@@ -49,6 +50,146 @@
       <p class="site-result" id="comp-result" aria-live="polite"></p>
     </div>
     <div class="site-comp-grid" id="comp-grid"></div>
+    <section class="site-dodont-section" aria-labelledby="dodont-title">
+      <h2 id="dodont-title">语义与使用对照（Do / Don't）</h2>
+      <div class="site-dodont-grid">
+        <article class="site-dodont-pair">
+          <div class="site-dodont-title">Button 按钮</div>
+          <div class="site-dodont-case site-dodont-do">
+            <div class="site-dodont-head"><span class="ds-led ds-led-success" aria-hidden="true"></span>DO</div>
+            <div class="site-dodont-stage">
+              <button type="button" class="ds-btn ds-btn-primary ds-focus">保存</button>
+              <button type="button" class="ds-btn ds-btn-secondary ds-focus">取消</button>
+            </div>
+            <p class="site-dodont-note">单区只保留一个主按钮，其余操作降级为次要按钮。</p>
+          </div>
+          <div class="site-dodont-case site-dodont-dont">
+            <div class="site-dodont-head"><span class="ds-led ds-led-alert" aria-hidden="true"></span>DON'T</div>
+            <div class="site-dodont-stage">
+              <button type="button" class="ds-btn ds-btn-primary ds-focus">保存</button>
+              <button type="button" class="ds-btn ds-btn-primary ds-focus">发布</button>
+            </div>
+            <p class="site-dodont-note">同组并排多个主按钮会削弱主操作层级。</p>
+          </div>
+        </article>
+
+        <article class="site-dodont-pair">
+          <div class="site-dodont-title">Switch vs Checkbox</div>
+          <div class="site-dodont-case site-dodont-do">
+            <div class="site-dodont-head"><span class="ds-led ds-led-success" aria-hidden="true"></span>DO</div>
+            <div class="site-dodont-stage">
+              <label class="ds-optlabel"><button type="button" class="ds-switch ds-focus" role="switch" aria-checked="true" data-switch></button>浅色主题</label>
+            </div>
+            <p class="site-dodont-note">即时生效的系统状态使用 Switch。</p>
+          </div>
+          <div class="site-dodont-case site-dodont-dont">
+            <div class="site-dodont-head"><span class="ds-led ds-led-alert" aria-hidden="true"></span>DON'T</div>
+            <div class="site-dodont-stage">
+              <label class="ds-optlabel"><button type="button" class="ds-check ds-focus" role="checkbox" aria-checked="true" data-check></button>浅色主题</label>
+            </div>
+            <p class="site-dodont-note">Checkbox 用于待提交的表单勾选项，不用于即时开关。</p>
+          </div>
+        </article>
+
+        <article class="site-dodont-pair">
+          <div class="site-dodont-title">Segmented Control vs Select</div>
+          <div class="site-dodont-case site-dodont-do">
+            <div class="site-dodont-head"><span class="ds-led ds-led-success" aria-hidden="true"></span>DO</div>
+            <div class="site-dodont-stage">
+              <div class="ds-seg-group" data-seg-group role="radiogroup" aria-label="视图"><span class="ds-seg-pill" aria-hidden="true"></span><button type="button" class="ds-seg ds-focus" role="radio" aria-checked="true">日</button><button type="button" class="ds-seg ds-focus" role="radio" aria-checked="false">周</button><button type="button" class="ds-seg ds-focus" role="radio" aria-checked="false">月</button></div>
+            </div>
+            <p class="site-dodont-note">2–4 项互斥视图切换使用分段控件，超出改用 Select。</p>
+          </div>
+          <div class="site-dodont-case site-dodont-dont">
+            <div class="site-dodont-head"><span class="ds-led ds-led-alert" aria-hidden="true"></span>DON'T</div>
+            <div class="site-dodont-stage">
+              <button type="button" class="ds-mini ds-focus" aria-pressed="true">日</button>
+              <button type="button" class="ds-mini ds-focus" aria-pressed="false">周</button>
+              <button type="button" class="ds-mini ds-focus" aria-pressed="false">月</button>
+              <button type="button" class="ds-mini ds-focus" aria-pressed="false">季</button>
+              <button type="button" class="ds-mini ds-focus" aria-pressed="false">年</button>
+            </div>
+            <p class="site-dodont-note">不用零散迷你按钮或超过 4 项的分段条表达互斥切换。</p>
+          </div>
+        </article>
+
+        <article class="site-dodont-pair">
+          <div class="site-dodont-title">Badge / Tag 状态标签</div>
+          <div class="site-dodont-case site-dodont-do">
+            <div class="site-dodont-head"><span class="ds-led ds-led-success" aria-hidden="true"></span>DO</div>
+            <div class="site-dodont-stage">
+              <span class="ds-tag ds-tag-success ds-cglow ds-cglow-success"><span class="ds-led ds-led-success" aria-hidden="true"></span>ONLINE</span>
+              <span class="ds-tag ds-tag-neutral">默认</span>
+            </div>
+            <p class="site-dodont-note">彩色发光仅用于语义状态，普通分类使用中性灰。</p>
+          </div>
+          <div class="site-dodont-case site-dodont-dont">
+            <div class="site-dodont-head"><span class="ds-led ds-led-alert" aria-hidden="true"></span>DON'T</div>
+            <div class="site-dodont-stage">
+              <span class="ds-tag ds-tag-danger ds-cglow"><span class="ds-led ds-led-alert" aria-hidden="true"></span>工具</span>
+              <span class="ds-tag ds-tag-info ds-cglow ds-cglow-info"><span class="ds-led ds-led-info" aria-hidden="true"></span>备注</span>
+            </div>
+            <p class="site-dodont-note">不把状态色与呼吸光晕当装饰贴给普通分类词。</p>
+          </div>
+        </article>
+
+        <article class="site-dodont-pair">
+          <div class="site-dodont-title">Input 输入框</div>
+          <div class="site-dodont-case site-dodont-do">
+            <div class="site-dodont-head"><span class="ds-led ds-led-success" aria-hidden="true"></span>DO</div>
+            <div class="site-dodont-stage">
+              <input class="ds-input ds-focus" value="已锁定配置" disabled aria-label="禁用输入示例" />
+            </div>
+            <p class="site-dodont-note">禁用框表达暂不可编辑的表单项，只读结果用正文或键值对。</p>
+          </div>
+          <div class="site-dodont-case site-dodont-dont">
+            <div class="site-dodont-head"><span class="ds-led ds-led-alert" aria-hidden="true"></span>DON'T</div>
+            <div class="site-dodont-stage">
+              <input class="ds-input ds-focus" value="只读示例：结果 42" disabled aria-label="错误示范" />
+            </div>
+            <p class="site-dodont-note">不把禁用输入框当作只读结果展示框使用。</p>
+          </div>
+        </article>
+
+        <article class="site-dodont-pair">
+          <div class="site-dodont-title">Dialog / Tooltip 文案</div>
+          <div class="site-dodont-case site-dodont-do">
+            <div class="site-dodont-head"><span class="ds-led ds-led-success" aria-hidden="true"></span>DO</div>
+            <div class="site-dodont-stage">
+              <span class="ex-caption">删除后无法恢复。</span>
+              <span class="ds-tip-wrap"><button type="button" class="ds-iconbtn ds-focus" aria-label="详情"><span data-icon="info" data-size="14"></span></button><span class="ds-tip" role="tooltip">补充说明折叠在提示内</span></span>
+            </div>
+            <p class="site-dodont-note">弹窗正文只留结果说明，低频解释折叠到 Tooltip。</p>
+          </div>
+          <div class="site-dodont-case site-dodont-dont">
+            <div class="site-dodont-head"><span class="ds-led ds-led-alert" aria-hidden="true"></span>DON'T</div>
+            <div class="site-dodont-stage">
+              <span class="ex-caption">危险操作用红字确认，左侧不跳动。</span>
+            </div>
+            <p class="site-dodont-note">不把设计规范或实现细节直接写成界面常驻正文。</p>
+          </div>
+        </article>
+
+        <article class="site-dodont-pair">
+          <div class="site-dodont-title">Kuro 角色</div>
+          <div class="site-dodont-case site-dodont-do">
+            <div class="site-dodont-head"><span class="ds-led ds-led-success" aria-hidden="true"></span>DO</div>
+            <div class="site-dodont-stage">
+              <span class="ds-tag ds-tag-info"><span class="ds-led ds-led-info" aria-hidden="true"></span>working</span>
+              <span class="ds-tag ds-tag-success"><span class="ds-led ds-led-success" aria-hidden="true"></span>done</span>
+            </div>
+            <p class="site-dodont-note">状态与系统真实阶段同步，保持透明背景并走主题变量。</p>
+          </div>
+          <div class="site-dodont-case site-dodont-dont">
+            <div class="site-dodont-head"><span class="ds-led ds-led-alert" aria-hidden="true"></span>DON'T</div>
+            <div class="site-dodont-stage">
+              <span class="ds-tag ds-tag-neutral">同屏堆放多个高幅动作</span>
+            </div>
+            <p class="site-dodont-note">不硬编码深浅主题外的底色，不在高密度表格内堆放角色。</p>
+          </div>
+        </article>
+      </div>
+    </section>
   </div>
 </main>
 <footer class="site-foot">

@@ -1,8 +1,8 @@
 /* popover — reference styles from preview + layout extras */
 .ds .ds-pop { position: relative; display: inline-block; }
 .ds .ds-menu {
-  position: absolute; z-index: 40; top: calc(100% + var(--space-2, 8px)); left: 0; min-width: 180px;
-  padding: var(--space-1, 4px); border-radius: 20px; border: 1px solid var(--border); background: var(--surface);
+  position: absolute; z-index: var(--z-overlay, 40); top: calc(100% + var(--space-2, 8px)); left: 0; min-width: 180px;
+  padding: var(--space-1, 4px); border-radius: var(--radius-card, 20px); border: 1px solid var(--border); background: var(--surface);
   box-shadow: var(--shadow-overlay);
 }
 .ds .ds-menu[hidden] { display: none !important; }

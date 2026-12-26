@@ -3,6 +3,7 @@ import "../../../src/components/overlay-fit.js";
 export { DsProvider } from "./DsProvider.js";
 export { Icon, useIconMotion, playIconMotion, swapIcon, toggleIconSwap, ICON_SWAP } from "./Icon.js";
 export { Led, LedStrip, Tag } from "./Led.js";
+export { Kuro } from "./Kuro.js";
 
 export {
   Button, Input, Field, Textarea, Card, Badge, Avatar, Progress, EmptyState,
@@ -10,7 +11,7 @@ export {
 } from "./components-a.js";
 
 export {
-  List, ListRow, Navigation, SegmentedControl, Tabs, Select, Dialog, Drawer,
+  List, ListRow, Navigation, SegmentedControl, Tabs, Select, Dialog, DialogTrigger, Drawer,
 } from "./components-b.js";
 
 export {

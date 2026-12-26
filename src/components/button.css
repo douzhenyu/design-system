@@ -1,5 +1,5 @@
 /* button — reference styles from preview + layout extras */
-.ds .ds-btn { height: 36px; padding: 0 var(--space-4, 16px); border-radius: 999px; border: none; font-size: 14px; line-height: 20px; font-weight: 400; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2, 8px); white-space: nowrap; transition: background-color 120ms ease, color 120ms ease, transform 120ms ease; }
+.ds .ds-btn { height: 36px; padding: 0 var(--space-4, 16px); border-radius: var(--radius-pill, 999px); border: none; font-size: var(--font-size-label-size, 14px); line-height: var(--font-size-label-lineHeight, 20px); font-weight: 400; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2, 8px); white-space: nowrap; transition: background-color var(--motion-hover-durationMs, var(--motion-hover-durationMs, 120ms)) ease, color 120ms ease, transform 120ms ease; }
 
 .ds .ds-btn-primary { background: var(--primary); color: var(--onPrimary); }
 
@@ -25,7 +25,7 @@
 
 .ds .ds-force-press.ds-btn-primary { background: var(--primaryPressed); transform: scale(0.96); }
 
-.ds.ds-reduced .ds-btn { transition: background-color 150ms ease, color 150ms ease; }
+.ds.ds-reduced .ds-btn { transition: background-color var(--motion-exit-durationMs, var(--motion-exit-durationMs, 150ms)) ease, color 150ms ease; }
 
 .ds.ds-reduced .ds-btn:active:not(:disabled), .ds.ds-reduced .ds-force-press.ds-btn-primary { transform: none; }
 

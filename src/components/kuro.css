@@ -1,0 +1,142 @@
+/* Component: kuro (41-joint / 36-bone procedural SVG character) */
+
+.ds .ds-kuro {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: transparent;
+  width: var(--kuro-size, 160px);
+  height: var(--kuro-size, 160px);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ds .ds-kuro-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  cursor: pointer;
+  border-radius: var(--radius-card, 20px);
+  transition: transform var(--motion-press-durationMs, var(--motion-hover-durationMs, var(--motion-hover-durationMs, 120ms))) ease-out;
+}
+
+.ds .ds-kuro[data-interactive="false"] .ds-kuro-svg {
+  cursor: default;
+}
+
+.ds .ds-kuro-svg:focus-visible {
+  outline: var(--focusRing-width, 2px) solid var(--focus);
+  outline-offset: var(--focusRing-offset, 2px);
+}
+
+.ds .ds-kuro-ink {
+  fill: var(--kuroInk, var(--color-text, #F3EEE6));
+}
+
+.ds .ds-kuro-ink-stroke {
+  fill: none;
+  stroke: var(--kuroInk, var(--color-text, #F3EEE6));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ds .ds-kuro-eye {
+  fill: var(--kuroEye, var(--color-bg, #0A0A0A));
+}
+
+.ds .ds-kuro-rim-line {
+  fill: none;
+  stroke: var(--surface, var(--kuroEye, #0A0A0A));
+  stroke-linecap: round;
+}
+
+.ds .ds-kuro-shadow {
+  fill: rgba(0, 0, 0, 0.16);
+}
+
+[data-theme="dark"] .ds .ds-kuro-shadow,
+:root:not([data-theme="light"]) .ds .ds-kuro-shadow {
+  fill: rgba(0, 0, 0, 0.34);
+}
+
+.ds .ds-kuro-zzz-1,
+.ds .ds-kuro-zzz-2,
+.ds .ds-kuro-zzz-3 {
+  fill: var(--kuroInk, var(--color-text, #F3EEE6));
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-semibold, 600);
+  animation: ds-kuro-zzz 2400ms ease-in-out infinite;
+}
+
+.ds .ds-kuro-zzz-2 { animation-delay: 480ms; }
+.ds .ds-kuro-zzz-3 { animation-delay: 960ms; }
+
+@keyframes ds-kuro-zzz {
+  0%, 100% { transform: translate(0, 0); opacity: 0.35; }
+  50% { transform: translate(4px, -7px); opacity: 0.92; }
+}
+
+.ds.ds-reduced .ds-kuro-zzz-1,
+.ds.ds-reduced .ds-kuro-zzz-2,
+.ds.ds-reduced .ds-kuro-zzz-3 {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds .ds-kuro-zzz-1,
+  .ds .ds-kuro-zzz-2,
+  .ds .ds-kuro-zzz-3 {
+    animation: none;
+  }
+}
+
+.ds .ds-kuro-alert-circle {
+  fill: var(--danger, #FF3B30);
+  stroke: var(--surface, #141414);
+  stroke-width: 3.5;
+}
+
+.ds .ds-kuro-alert-mark {
+  fill: #FFFFFF;
+}
+
+.ds .ds-kuro-rig-frame {
+  fill: none;
+  stroke: var(--info, #0A84FF);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 6;
+  opacity: 0.5;
+}
+
+.ds .ds-kuro-rig-label {
+  fill: var(--info, #0A84FF);
+  font-family: var(--font-mono-family);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ds .ds-kuro-demo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 12px);
+}
+
+.ds .ds-kuro-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  padding: var(--space-4, 16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card, 20px);
+  background: var(--surface);
+}
+
+.ds .ds-kuro-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2, 8px);
+}

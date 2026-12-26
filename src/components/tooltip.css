@@ -1,12 +1,12 @@
 /* tooltip — reference styles from preview + layout extras */
 /* Square hit area only for icon-only tooltip triggers, not text buttons. */
-.ds .ds-tip-btn:not(.ds-btn) { width: 36px; height: 36px; border-radius: 999px; }
+.ds .ds-tip-btn:not(.ds-btn) { width: 36px; height: 36px; border-radius: var(--radius-pill, 999px); }
 
 .ds .ds-tip-wrap { position: relative; display: inline-flex; }
 .ds .ds-tip {
   position: absolute; left: 50%; bottom: calc(100% + var(--space-2, 8px)); transform: translateX(-50%);
-  padding: var(--space-1, 4px) var(--space-2, 8px); border-radius: 12px; background: var(--text); color: var(--surface);
-  font-size: 12px; line-height: 16px; white-space: nowrap; pointer-events: none;
-  opacity: 0; transition: opacity 120ms ease;
+  padding: var(--space-1, 4px) var(--space-2, 8px); border-radius: var(--radius-control, 12px); background: var(--text); color: var(--surface);
+  font-size: var(--font-size-caption-size, 12px); line-height: var(--font-size-caption-lineHeight, 16px); white-space: nowrap; pointer-events: none;
+  opacity: 0; transition: opacity var(--motion-hover-durationMs, var(--motion-hover-durationMs, 120ms)) ease;
 }
 .ds .ds-tip-wrap:hover .ds-tip, .ds .ds-tip-wrap:focus-within .ds-tip { opacity: 1; }

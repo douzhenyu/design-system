@@ -306,6 +306,14 @@ export const Dialog = defineComponent({
   },
 });
 
+export const DialogTrigger = defineComponent({
+  name: "DsDialogTrigger",
+  props: { onOpen: Function },
+  setup(props, { slots, attrs }) {
+    return () => h("div", attrs, slots.default?.({ open: props.onOpen }));
+  },
+});
+
 export const Drawer = defineComponent({
   name: "DsDrawer",
   props: {

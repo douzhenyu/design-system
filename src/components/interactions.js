@@ -811,7 +811,7 @@ export function mountSteps(root) {
   root.querySelectorAll("[data-steps-scenario]").forEach((b) => {
     b.addEventListener("click", () => {
       scenario = b.getAttribute("data-steps-scenario");
-      root.querySelectorAll("[data-steps-scenario]").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+      root.querySelectorAll("[data-steps-scenario]").forEach((x) => x.setAttribute(x.getAttribute("role") === "radio" ? "aria-checked" : "aria-pressed", x === b ? "true" : "false"));
       refresh();
     }, { signal: __dsAc.signal });
   });

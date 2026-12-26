@@ -1,5 +1,5 @@
 /* toolbar — reference styles from preview + layout extras */
-.ds .ds-iconbtn { width: 32px; height: 32px; padding: 0; border: none; border-radius: 12px; background: transparent; color: var(--textSecondary); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex: none; transition: background-color 120ms ease, color 120ms ease, transform 120ms ease; }
+.ds .ds-iconbtn { width: 32px; height: 32px; padding: 0; border: none; border-radius: var(--radius-control, 12px); background: transparent; color: var(--textSecondary); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex: none; transition: background-color var(--motion-hover-durationMs, var(--motion-hover-durationMs, 120ms)) ease, color 120ms ease, transform 120ms ease; }
 
 .ds .ds-iconbtn:hover:not(:disabled) { background: var(--surfaceMuted); color: var(--text); }
 
@@ -9,7 +9,7 @@
 
 .ds .ds-iconbtn:disabled { color: var(--disabledText); cursor: not-allowed; transform: none; }
 
-.ds .ds-topt { height: 32px; width: 100%; padding: 0 var(--space-2, 8px); border: none; border-radius: 16px; background: transparent; color: var(--text); font-size: 14px; font-weight: 300; font-variant-numeric: tabular-nums; cursor: pointer; display: flex; align-items: center; gap: var(--space-2, 8px); transition: background-color 120ms ease; }
+.ds .ds-topt { height: 32px; width: 100%; padding: 0 var(--space-2, 8px); border: none; border-radius: var(--radius-nested-lg, 16px); background: transparent; color: var(--text); font-size: var(--font-size-label-size, 14px); font-weight: 300; font-variant-numeric: tabular-nums; cursor: pointer; display: flex; align-items: center; gap: var(--space-2, 8px); transition: background-color var(--motion-hover-durationMs, var(--motion-hover-durationMs, 120ms)) ease; }
 
 .ds .ds-topt:hover:not(:disabled):not([aria-selected="true"]) { background: var(--surfaceMuted); }
 
@@ -18,13 +18,13 @@
 .ds .ds-topt:disabled { color: var(--disabledText); cursor: not-allowed; }
 
 .ds .ds-toolbar {
-  display: inline-flex; align-items: center; gap: var(--space-1, 4px); padding: var(--space-1, 4px); border-radius: 12px;
+  display: inline-flex; align-items: center; gap: var(--space-1, 4px); padding: var(--space-1, 4px); border-radius: var(--radius-control, 12px);
   border: 1px solid var(--border); background: var(--surface);
 }
 .ds .ds-iconbtn {
-  width: 32px; height: 32px; padding: 0; border: none; border-radius: 12px; background: transparent;
+  width: 32px; height: 32px; padding: 0; border: none; border-radius: var(--radius-control, 12px); background: transparent;
   color: var(--text); display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
-  transition: background-color 120ms ease, color 120ms ease, transform 120ms ease;
+  transition: background-color var(--motion-hover-durationMs, var(--motion-hover-durationMs, 120ms)) ease, color 120ms ease, transform 120ms ease;
 }
 .ds .ds-iconbtn:hover:not(:disabled):not([aria-pressed="true"]) { background: var(--surfaceMuted); }
 .ds .ds-iconbtn:active:not(:disabled) { transform: scale(0.96); }
@@ -33,4 +33,4 @@
 .ds .ds-iconbtn:disabled { color: var(--disabledText); cursor: not-allowed; }
 
 /* Icon buttons nested in the toolbar: radius = toolbar 12 - padding 4 = 8 (nested rule). Standalone icon buttons use control radius 12. */
-.ds .ds-toolbar .ds-iconbtn { border-radius: 8px; }
+.ds .ds-toolbar .ds-iconbtn { border-radius: var(--radius-nested-sm, 8px); }

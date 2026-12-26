@@ -3,7 +3,7 @@
 .ds .ds-tree-row { display: flex; align-items: center; }
 .ds .ds-tree-toggle {
   width: 24px; height: 24px; border: none; background: transparent; color: var(--textSecondary);
-  cursor: pointer; border-radius: 6px; flex: none;
+  cursor: pointer; border-radius: var(--radius-checkbox, 6px); flex: none;
 }
 .ds .ds-tree-toggle:hover { background: var(--surfaceMuted); }
 .ds .ds-tree-children { margin-left: var(--space-3, 12px); border-left: 1px solid var(--border); padding-left: var(--space-1, 4px); }
@@ -11,6 +11,6 @@
 .ds .ds-tree-node[aria-selected="true"] { background: var(--selected); }
 .ds .ds-tree-node[aria-disabled="true"] { color: var(--disabledText); cursor: not-allowed; }
 .ds button.ds-tree-toggle { display: inline-flex; align-items: center; justify-content: center; padding: 0; }
-.ds .ds-tree-toggle svg { transition: transform 200ms ease; }
+.ds .ds-tree-toggle svg { transition: transform var(--motion-enter-durationMs, var(--motion-enter-durationMs, 200ms)) ease; }
 .ds .ds-tree-toggle[aria-expanded="false"] svg { transform: rotate(-90deg); }
 .ds.ds-reduced .ds-tree-toggle svg { transition: none; }

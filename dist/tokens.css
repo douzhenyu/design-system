@@ -3,6 +3,9 @@
 
 :root {
   color-scheme: dark;
+  --borderWidth-medium: 1.5px;
+  --borderWidth-thick: 2px;
+  --borderWidth-thin: 1px;
   --focusRing-color: var(--color-focus);
   --focusRing-offset: 2px;
   --focusRing-width: 2px;
@@ -63,10 +66,13 @@
   --motion-spring-damping: 34;
   --motion-spring-stiffness: 380;
   --radius-card: 20px;
+  --radius-checkbox: 6px;
   --radius-control: 12px;
   --radius-dialog: 20px;
   --radius-input: 12px;
+  --radius-nested-lg: 16px;
   --radius-nested-min: 4px;
+  --radius-nested-sm: 8px;
   --radius-pill: 999px;
   --radius-tag: 999px;
   --shadow-commandPalette: 0 12px 40px rgba(0, 0, 0, 0.35);
@@ -87,6 +93,16 @@
   --tooltipDelay-initialMs: 400ms;
   --tooltipDelay-leaveGraceMs: 200ms;
   --tooltipDelay-resetMs: 400ms;
+  --zIndex-modal: 80;
+  --zIndex-overlay: 40;
+  --zIndex-popover: 50;
+  --zIndex-skipLink: 90;
+  --zIndex-sticky: 30;
+  --z-sticky: var(--zIndex-sticky);
+  --z-overlay: var(--zIndex-overlay);
+  --z-popover: var(--zIndex-popover);
+  --z-modal: var(--zIndex-modal);
+  --z-skipLink: var(--zIndex-skipLink);
   --color-accent: #FF3B30;
   --color-bg: #0A0A0A;
   --color-border: #262626;
@@ -101,6 +117,8 @@
   --color-infoSoft: rgba(10, 132, 255, 0.12);
   --color-infoText: #5AA9FF;
   --color-inputBorder: #333333;
+  --color-kuroEye: #0A0A0A;
+  --color-kuroInk: #F3EEE6;
   --color-ledAlert: #FF3B30;
   --color-ledInfo: #0A84FF;
   --color-ledOff: #2E2E2E;
@@ -110,6 +128,8 @@
   --color-primary: #FFFFFF;
   --color-primaryPressed: #D6D6D6;
   --color-primarySoft: #1F1F1F;
+  --color-scrim: rgba(0, 0, 0, 0.48);
+  --color-scrimSoft: rgba(0, 0, 0, 0.40);
   --color-selected: #1F1F1F;
   --color-success: #30D158;
   --color-successSoft: rgba(48, 209, 88, 0.12);
@@ -207,6 +227,10 @@
   --compOpMax: var(--glow-alertComponent-opacityMax);
   --compOpMid: var(--glow-alertComponent-reducedMotion-opacity);
   --inputBg: var(--color-surface);
+  --scrim: var(--color-scrim);
+  --scrimSoft: var(--color-scrimSoft);
+  --kuroInk: var(--color-kuroInk);
+  --kuroEye: var(--color-kuroEye);
   --track: var(--color-surface);
 }
 
@@ -226,6 +250,8 @@
   --color-infoSoft: rgba(11, 95, 255, 0.10);
   --color-infoText: #0847C7;
   --color-inputBorder: #CFCFCF;
+  --color-kuroEye: #FFFFFF;
+  --color-kuroInk: #111111;
   --color-ledAlert: #D71921;
   --color-ledInfo: #0B5FFF;
   --color-ledOff: #BDBDBD;
@@ -235,6 +261,8 @@
   --color-primary: #0A0A0A;
   --color-primaryPressed: #333333;
   --color-primarySoft: #EDEDED;
+  --color-scrim: rgba(0, 0, 0, 0.42);
+  --color-scrimSoft: rgba(0, 0, 0, 0.32);
   --color-selected: #EDEDED;
   --color-success: #167A36;
   --color-successSoft: rgba(22, 122, 54, 0.10);
@@ -332,6 +360,10 @@
   --compOpMax: var(--glow-alertComponent-opacityMax);
   --compOpMid: var(--glow-alertComponent-reducedMotion-opacity);
   --inputBg: var(--color-surface);
+  --scrim: var(--color-scrim);
+  --scrimSoft: var(--color-scrimSoft);
+  --kuroInk: var(--color-kuroInk);
+  --kuroEye: var(--color-kuroEye);
   --track: var(--color-surfaceMuted);
 }
 

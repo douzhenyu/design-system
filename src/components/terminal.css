@@ -1,29 +1,29 @@
 /* Terminal / Log — per components/terminal.md: radius 20 (radius.card), header 40, body padding 12, mono 12/18. */
 .ds .ds-term {
   position: relative; display: flex; flex-direction: column; width: 100%; max-width: 640px;
-  border-radius: 20px; border: 1px solid var(--border); background: var(--surface); overflow: hidden;
+  border-radius: var(--radius-card, 20px); border: 1px solid var(--border); background: var(--surface); overflow: hidden;
 }
 .ds .ds-term-head {
   height: 40px; flex: none; display: flex; align-items: center; gap: var(--space-role-inline, 8px);
   padding: 0 var(--space-1, 4px) 0 var(--space-role-insetCompact, 12px);
   border-bottom: 1px solid var(--border); color: var(--textSecondary);
 }
-.ds .ds-term-title { color: var(--text); font-size: 14px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ds .ds-term-state { display: inline-flex; align-items: center; gap: var(--space-role-inline, 8px); font-size: 12px; line-height: 16px; color: var(--textSecondary); white-space: nowrap; }
+.ds .ds-term-title { color: var(--text); font-size: var(--font-size-label-size, 14px); line-height: var(--font-size-label-lineHeight, 20px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ds .ds-term-state { display: inline-flex; align-items: center; gap: var(--space-role-inline, 8px); font-size: var(--font-size-caption-size, 12px); line-height: var(--font-size-caption-lineHeight, 16px); color: var(--textSecondary); white-space: nowrap; }
 .ds .ds-term-spacer { flex: 1 1 auto; }
 .ds .ds-term-actions { display: inline-flex; align-items: center; gap: var(--space-1, 4px); flex: none; }
 .ds .ds-term-follow {
-  height: 32px; padding: 0 var(--space-role-insetCompact, 12px); border: none; border-radius: 12px;
-  background: transparent; color: var(--textSecondary); font-size: 12px; line-height: 16px; cursor: pointer; white-space: nowrap;
-  transition: background-color 120ms ease, color 120ms ease;
+  height: 32px; padding: 0 var(--space-role-insetCompact, 12px); border: none; border-radius: var(--radius-nested-lg, 16px);
+  background: transparent; color: var(--textSecondary); font-size: var(--font-size-caption-size, 12px); line-height: var(--font-size-caption-lineHeight, 16px); cursor: pointer; white-space: nowrap;
+  transition: background-color var(--motion-hover-durationMs, var(--motion-hover-durationMs, 120ms)) ease, color 120ms ease;
 }
 .ds .ds-term-follow:hover:not(:disabled) { background: var(--surfaceMuted); color: var(--text); }
 .ds .ds-term-follow[aria-pressed="true"] { color: var(--text); background: var(--surfaceMuted); }
 .ds .ds-term-follow:disabled { color: var(--disabledText); cursor: not-allowed; }
 
 .ds .ds-term-body {
-  font-family: "Space Mono", ui-monospace, monospace; text-transform: none; letter-spacing: 0;
-  font-size: 12px; line-height: 18px; color: var(--text);
+  font-family: var(--font-mono-family, "Space Mono", ui-monospace, monospace); text-transform: none; letter-spacing: 0;
+  font-size: var(--font-size-caption-size, 12px); line-height: 18px; color: var(--text);
   padding: var(--space-role-insetCompact, 12px); height: 240px; overflow: auto; overscroll-behavior: contain;
 }
 .ds .ds-term-line { display: flex; gap: var(--space-role-inline, 8px); white-space: pre; min-height: 18px; }
@@ -42,7 +42,7 @@
 .ds .ds-term-line[data-level="error"] { background: var(--dangerSoft); }
 .ds .ds-term-line[data-level="error"] .ds-term-level,
 .ds .ds-term-line[data-level="error"] .ds-term-text { color: var(--dangerText); }
-.ds .ds-term-line.ds-term-new { animation: ds-term-in 150ms ease-out; }
+.ds .ds-term-line.ds-term-new { animation: ds-term-in var(--motion-exit-durationMs, var(--motion-exit-durationMs, 150ms)) ease-out; }
 @keyframes ds-term-in { from { opacity: 0; } to { opacity: 1; } }
 
 .ds .ds-term-caret {
@@ -53,8 +53,8 @@
 
 .ds .ds-term-empty {
   height: 100%; display: none; flex-direction: column; align-items: center; justify-content: center;
-  gap: var(--space-role-stack, 8px); color: var(--textSecondary); font-family: Inter, "Noto Sans SC", sans-serif;
-  font-size: 14px; line-height: 20px;
+  gap: var(--space-role-stack, 8px); color: var(--textSecondary); font-family: var(--font-family);
+  font-size: var(--font-size-label-size, 14px); line-height: var(--font-size-label-lineHeight, 20px);
 }
 .ds .ds-term-empty-icon { width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; }
 .ds .ds-term.is-empty .ds-term-empty { display: flex; }
@@ -63,12 +63,12 @@
 .ds .ds-term-foot {
   height: 32px; flex: none; display: flex; align-items: center; gap: var(--space-role-inline, 8px);
   padding: 0 var(--space-1, 4px) 0 var(--space-role-insetCompact, 12px);
-  border-top: 1px solid var(--border); font-size: 12px; line-height: 16px; color: var(--textSecondary);
+  border-top: 1px solid var(--border); font-size: var(--font-size-caption-size, 12px); line-height: var(--font-size-caption-lineHeight, 16px); color: var(--textSecondary);
 }
 .ds .ds-term-count { font-variant-numeric: tabular-nums; }
 .ds .ds-term-latest {
-  height: 24px; padding: 0 var(--space-2, 8px); border: none; border-radius: 999px; background: transparent;
-  color: var(--text); font-size: 12px; line-height: 16px; cursor: pointer; transition: background-color 120ms ease;
+  height: 24px; padding: 0 var(--space-2, 8px); border: none; border-radius: var(--radius-pill, 999px); background: transparent;
+  color: var(--text); font-size: var(--font-size-caption-size, 12px); line-height: var(--font-size-caption-lineHeight, 16px); cursor: pointer; transition: background-color var(--motion-hover-durationMs, var(--motion-hover-durationMs, 120ms)) ease;
 }
 .ds .ds-term-latest:hover:not(:disabled) { background: var(--surfaceMuted); }
 .ds .ds-term-latest[hidden] { display: none !important; }

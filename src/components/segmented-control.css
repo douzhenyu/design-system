@@ -1,15 +1,15 @@
 /* segmented-control — reference styles from preview + layout extras */
-.ds .ds-seg { position: relative; z-index: 1; height: 32px; padding: 0 var(--space-3, 12px); border: none; background: transparent; border-radius: 999px; font-size: 14px; line-height: 20px; font-weight: 400; cursor: pointer; transition: color 120ms ease; }
+.ds .ds-seg { position: relative; z-index: 1; height: 32px; padding: 0 var(--space-3, 12px); border: none; background: transparent; border-radius: var(--radius-pill, 999px); font-size: var(--font-size-label-size, 14px); line-height: var(--font-size-label-lineHeight, 20px); font-weight: 400; cursor: pointer; transition: color var(--motion-hover-durationMs, var(--motion-hover-durationMs, 120ms)) ease; }
 
 .ds .ds-seg:disabled { cursor: not-allowed; }
 
 .ds .ds-seg-group {
-  display: inline-flex; gap: var(--space-1, 4px); padding: var(--space-1, 4px); border-radius: 999px; position: relative;
+  display: inline-flex; gap: var(--space-1, 4px); padding: var(--space-1, 4px); border-radius: var(--radius-pill, 999px); position: relative;
   background: var(--surfaceMuted); border: 1px solid var(--border);
 }
 .ds .ds-seg { color: var(--textSecondary); }
 .ds .ds-seg[aria-checked="true"] { color: var(--onPrimary); }
 .ds .ds-seg-pill {
-  position: absolute; z-index: 0; top: 4px; height: 32px; border-radius: 999px; background: var(--primary);
-  transition: left 220ms cubic-bezier(0.4, 0, 0.2, 1), width 220ms cubic-bezier(0.4, 0, 0.2, 1);
+  position: absolute; z-index: 0; top: 4px; height: 32px; border-radius: var(--radius-pill, 999px); background: var(--primary);
+  transition: left var(--motion-move-durationMs, var(--motion-move-durationMs, 220ms)) cubic-bezier(0.4, 0, 0.2, 1), width 220ms cubic-bezier(0.4, 0, 0.2, 1);
 }

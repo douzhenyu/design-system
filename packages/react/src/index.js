@@ -3,6 +3,7 @@ import "../../../src/components/overlay-fit.js";
 export { DsProvider } from "./DsProvider.js";
 export { Icon, useIconMotion, playIconMotion, swapIcon, toggleIconSwap, ICON_SWAP } from "./Icon.js";
 export { Led, LedStrip, Tag } from "./Led.js";
+export { Kuro } from "./Kuro.js";
 
 export {
   Button,

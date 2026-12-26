@@ -1,13 +1,13 @@
 /* toast — reference styles from preview + layout extras */
-.ds .ds-toast-x { border: none; background: transparent; font-size: 12px; line-height: 16px; font-weight: 400; cursor: pointer; padding: 0; border-radius: 999px; }
+.ds .ds-toast-x { border: none; background: transparent; font-size: var(--font-size-caption-size, 12px); line-height: var(--font-size-caption-lineHeight, 16px); font-weight: 400; cursor: pointer; padding: 0; border-radius: var(--radius-pill, 999px); }
 
 .ds .ds-toast-stack { display: flex; flex-direction: column; gap: var(--space-2, 8px); max-width: 360px; }
 .ds .ds-toast {
-  display: flex; align-items: center; gap: var(--space-2, 8px); padding: var(--space-3, 12px) var(--space-4, 16px); border-radius: 12px;
-  background: var(--surface); border: 1px solid var(--border); color: var(--text); font-size: 14px;
+  display: flex; align-items: center; gap: var(--space-2, 8px); padding: var(--space-3, 12px) var(--space-4, 16px); border-radius: var(--radius-control, 12px);
+  background: var(--surface); border: 1px solid var(--border); color: var(--text); font-size: var(--font-size-label-size, 14px);
 }
 .ds .ds-toast-x {
-  margin-left: auto; width: 24px; height: 24px; border: none; border-radius: 999px; background: transparent;
+  margin-left: auto; width: 24px; height: 24px; border: none; border-radius: var(--radius-pill, 999px); background: transparent;
   color: var(--textSecondary); cursor: pointer;
 }
 .ds .ds-toast-x { display: inline-flex; align-items: center; justify-content: center; padding: 0; }

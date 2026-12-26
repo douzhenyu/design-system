@@ -1,8 +1,8 @@
 /* popconfirm — reference styles from preview + layout extras */
 .ds .ds-popconfirm { position: relative; display: inline-block; }
 .ds .ds-popconfirm-panel {
-  position: absolute; z-index: 40; bottom: calc(100% + var(--space-2, 8px)); left: 50%; transform: translateX(-50%);
-  width: 240px; padding: var(--space-3, 12px); border-radius: 20px; border: 1px solid var(--border); background: var(--surface);
+  position: absolute; z-index: var(--z-overlay, 40); bottom: calc(100% + var(--space-2, 8px)); left: 50%; transform: translateX(-50%);
+  width: 240px; padding: var(--space-3, 12px); border-radius: var(--radius-card, 20px); border: 1px solid var(--border); background: var(--surface);
   box-shadow: var(--shadow-overlay);
 }
 .ds .ds-popconfirm-panel[hidden] { display: none !important; }

@@ -152,7 +152,7 @@ export const CommandPalette = defineComponent({
             class: "ds-cmd ds-focus",
             "aria-selected": i === 0 ? "true" : "false",
             onClick: () => { it.onSelect?.(); setOpen(false); },
-          }, [h(IconGlyph, { name: "search", size: 16 }), h("span", null, it.label)]))),
+          }, [h(IconGlyph, { name: it.icon || "search", size: 16 }), h("span", null, it.label)]))),
         h("div", { "data-cmd-empty": "", hidden: true }, "无匹配结果"),
       ]),
     ]);

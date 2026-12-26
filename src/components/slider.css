@@ -1,5 +1,5 @@
 /* slider — reference styles from preview + layout extras */
-.ds .ds-slider-thumb { width: 18px; height: 18px; border-radius: 999px; padding: 0; background: var(--ledOn); border: none; box-shadow: var(--ledGlow); cursor: grab; pointer-events: none; transition: transform 120ms ease, background-color 120ms ease; }
+.ds .ds-slider-thumb { width: 18px; height: 18px; border-radius: var(--radius-pill, 999px); padding: 0; background: var(--ledOn); border: none; box-shadow: var(--ledGlow); cursor: grab; pointer-events: none; transition: transform var(--motion-hover-durationMs, var(--motion-hover-durationMs, 120ms)) ease, background-color 120ms ease; }
 
 .ds .ds-slider-thumb:hover:not(:disabled) { background: var(--primaryPressed); }
 
@@ -14,18 +14,18 @@
   position: relative; flex: 1; height: 28px; cursor: pointer; touch-action: none;
 }
 .ds .ds-slider-rail {
-  position: absolute; left: 0; right: 0; top: 12px; height: 4px; border-radius: 999px; background: var(--ledOff);
+  position: absolute; left: 0; right: 0; top: 12px; height: 4px; border-radius: var(--radius-pill, 999px); background: var(--ledOff);
 }
 .ds .ds-slider-fill {
-  position: absolute; left: 0; top: 12px; height: 4px; border-radius: 999px; background: var(--primary);
+  position: absolute; left: 0; top: 12px; height: 4px; border-radius: var(--radius-pill, 999px); background: var(--primary);
 }
 .ds .ds-slider-thumb {
-  position: absolute; top: 5px; width: 18px; height: 18px; border-radius: 999px; padding: 0;
+  position: absolute; top: 5px; width: 18px; height: 18px; border-radius: var(--radius-pill, 999px); padding: 0;
   background: var(--ledOn); border: none; box-shadow: var(--ledGlow); cursor: grab; pointer-events: none;
-  transition: transform 120ms ease, background-color 120ms ease;
+  transition: transform var(--motion-hover-durationMs, var(--motion-hover-durationMs, 120ms)) ease, background-color 120ms ease;
 }
 .ds .ds-slider-track:hover .ds-slider-thumb:not(:disabled) { background: var(--primaryPressed); }
 .ds .ds-slider-thumb:active:not(:disabled) { transform: scale(0.96); cursor: grabbing; }
 .ds .ds-slider-thumb:disabled { background: var(--disabledText); box-shadow: none; cursor: not-allowed; }
 .ds.ds-reduced .ds-slider-thumb:active:not(:disabled) { transform: none; }
-.ds .ds-slider-value { width: 40px; text-align: right; font-variant-numeric: tabular-nums; font-size: 14px; color: var(--textSecondary); }
+.ds .ds-slider-value { width: 40px; text-align: right; font-variant-numeric: tabular-nums; font-size: var(--font-size-label-size, 14px); color: var(--textSecondary); }

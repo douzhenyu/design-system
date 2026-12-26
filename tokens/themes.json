@@ -139,7 +139,11 @@
         "reducedMotion": {
           "opacity": 0.5
         }
-      }
+      },
+      "color.scrim": "rgba(0, 0, 0, 0.48)",
+      "color.scrimSoft": "rgba(0, 0, 0, 0.40)",
+      "color.kuroInk": "#F3EEE6",
+      "color.kuroEye": "#0A0A0A"
     },
     "light": {
       "color.primary": "#0A0A0A",
@@ -274,7 +278,11 @@
         "reducedMotion": {
           "opacity": 0.475
         }
-      }
+      },
+      "color.scrim": "rgba(0, 0, 0, 0.42)",
+      "color.scrimSoft": "rgba(0, 0, 0, 0.32)",
+      "color.kuroInk": "#111111",
+      "color.kuroEye": "#FFFFFF"
     }
   },
   "roles": {
